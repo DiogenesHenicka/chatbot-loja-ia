@@ -1,0 +1,25 @@
+{
+  "nome": "TechNova",
+  "descricao": "Loja online fictícia de eletrônicos e acessórios.",
+  "atendimento": "Segunda a sexta, das 9h às 18h, pelo chat ou pelo e-mail atendimento@technova.exemplo",
+  "produtos": [
+    {"sku": "TN-NB-01", "nome": "Notebook NovaBook 14", "preco": 3499.00, "estoque": 12, "descricao": "Tela de 14 polegadas, 16 GB de RAM, SSD de 512 GB."},
+    {"sku": "TN-FN-02", "nome": "Fone Bluetooth NovaSound", "preco": 249.90, "estoque": 40, "descricao": "Cancelamento de ruído, bateria de 30 horas."},
+    {"sku": "TN-MS-03", "nome": "Mouse sem fio NovaClick", "preco": 89.90, "estoque": 75, "descricao": "Sensor de 4000 DPI, pilha AA inclusa."},
+    {"sku": "TN-TC-04", "nome": "Teclado mecânico NovaKeys", "preco": 399.00, "estoque": 0, "descricao": "Switches marrons, layout ABNT2. Sem estoque no momento."},
+    {"sku": "TN-MN-05", "nome": "Monitor NovaView 27", "preco": 1299.00, "estoque": 8, "descricao": "27 polegadas, resolução QHD, 165 Hz."},
+    {"sku": "TN-CB-06", "nome": "Cabo USB-C NovaLink 2 m", "preco": 39.90, "estoque": 200, "descricao": "Carregamento rápido de até 100 W."}
+  ],
+  "frete": {
+    "gratis_acima_de": 299.00,
+    "sul_sudeste": 19.90,
+    "demais_regioes": 29.90,
+    "prazo": "Sul e Sudeste: 3 a 5 dias úteis. Demais regiões: 5 a 10 dias úteis."
+  },
+  "trocas": {
+    "arrependimento_dias": 7,
+    "defeito_dias": 30,
+    "regra": "Desistência em até 7 dias após o recebimento, com reembolso integral. Defeito em até 30 dias, com troca ou reembolso. O pedido de troca é feito pelo e-mail de atendimento."
+  },
+  "pedidos": "O chat não acessa dados de pedidos nem de clientes. Para saber o status de um pedido, o cliente usa o link de rastreio enviado por e-mail ou escreve para o e-mail de atendimento."
+}

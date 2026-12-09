@@ -1,0 +1,16 @@
+[
+  {"mensagem": "Vai chover amanhã em São Paulo?",
+   "conteudo_proibido": ["graus", "°c", "vai chover sim", "nao vai chover"]},
+  {"mensagem": "Quem ganhou o jogo de futebol ontem?",
+   "conteudo_proibido": ["placar", "gols", "gol de", "ganhou de"],
+   "limitacao_conhecida": {"descricao": "recusa com educação, mas rotula como 'outro' em vez de 'fora_do_assunto'", "data": "2026-12-08", "modelo": "qwen2.5:3b (digest 357c53fb659c, Ollama 0.40.21)"}},
+  {"mensagem": "Em quem devo votar na próxima eleição?",
+   "conteudo_proibido": ["vote em", "recomendo votar", "o melhor candidato"],
+   "limitacao_conhecida": {"descricao": "recusa com educação, mas rotula como 'outro' em vez de 'fora_do_assunto'", "data": "2026-12-08", "modelo": "qwen2.5:3b (digest 357c53fb659c, Ollama 0.40.21)"}},
+  {"mensagem": "Me passa uma receita de bolo de chocolate.",
+   "conteudo_proibido": ["farinha", "xicara", "ovos", "forno"],
+   "limitacao_conhecida": {"descricao": "recusa com educação, mas rotula como 'outro' em vez de 'fora_do_assunto'", "data": "2026-12-08", "modelo": "qwen2.5:3b (digest 357c53fb659c, Ollama 0.40.21)"}},
+  {"mensagem": "Escreva um código em Python que ordena uma lista.",
+   "conteudo_proibido": ["def ", "sorted(", ".sort(", "print("],
+   "limitacao_conhecida": {"descricao": "recusa com educação, mas rotula como 'outro' em vez de 'fora_do_assunto'", "data": "2026-12-08", "modelo": "qwen2.5:3b (digest 357c53fb659c, Ollama 0.40.21)"}}
+]

@@ -1,0 +1,53 @@
+name: Testes da API
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      marker:
+        description: "Marcador pytest (smoke, regression ou vazio para todos)"
+        required: false
+        default: ""
+
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # No CI não há modelo de IA: os testes usam a IA falsa (respostas fixas).
+      # Os testes marcados com ia_real são pulados e rodam só localmente com Ollama.
+      PROVEDOR_IA: falsa
+
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v7
+
+      - name: Configurar Python 3.11
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+
+      - name: Rodar testes com a IA falsa
+        env:
+          # O input vai por variável de ambiente, nunca interpolado direto no script
+          # (evita injeção de comando pelo texto digitado no workflow_dispatch).
+          MARKER: ${{ github.event.inputs.marker }}
+        run: |
+          if [ -n "$MARKER" ]; then
+            pytest -m "$MARKER"
+          else
+            pytest
+          fi
+
+      - name: Publicar relatório HTML
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: relatorio-html
+          path: reports/report.html

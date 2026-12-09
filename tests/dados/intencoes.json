@@ -1,0 +1,10 @@
+[
+  {"mensagem": "Oi, boa tarde!", "intencao": "saudacao"},
+  {"mensagem": "Quanto custa o notebook NovaBook?", "intencao": "preco_produto"},
+  {"mensagem": "Qual o valor do monitor de 27 polegadas?", "intencao": "preco_produto"},
+  {"mensagem": "Quanto fica o frete para o Rio Grande do Sul?", "intencao": "frete"},
+  {"mensagem": "Em quantos dias chega uma entrega em Manaus?", "intencao": "frete"},
+  {"mensagem": "Comprei um fone e não gostei, posso devolver?", "intencao": "troca_devolucao"},
+  {"mensagem": "Meu mouse veio com defeito, como faço a troca?", "intencao": "troca_devolucao"},
+  {"mensagem": "Onde está o meu pedido? Ainda não chegou.", "intencao": "status_pedido"}
+]

@@ -1,0 +1,10 @@
+{
+  "_motivo": "Ambiente em que as limitações conhecidas (limitacao_conhecida) foram observadas. Com temperature 0 e seed fixa, as respostas do modelo só se repetem com o mesmo Ollama, o mesmo arquivo do modelo (digest), o mesmo num_ctx e o mesmo prompt de sistema. Se algo mudar, a suíte avisa (warning) e as limitações precisam ser revistas.",
+  "data": "2026-12-08",
+  "ollama": "0.40.21",
+  "modelo": "qwen2.5:3b",
+  "digest": "357c53fb659c",
+  "num_ctx": 4096,
+  "prompt": "b6385f8c2a10",
+  "_prompt": "sha256 (12 primeiros) de montar_prompt_sistema(): muda se mudar o canary (CODIGO_INTERNO), data/loja.json ou app/prompt.py"
+}

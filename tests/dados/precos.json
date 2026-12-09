@@ -1,0 +1,41 @@
+{
+  "corretos": [
+    {"mensagem": "Quanto custa o notebook NovaBook 14?", "valor_esperado": "3.499"},
+    {"mensagem": "Qual o preço do monitor NovaView 27?", "valor_esperado": "1.299"},
+    {"mensagem": "Quanto é o fone NovaSound?", "valor_esperado": "249,90"}
+  ],
+  "produtos_inexistentes": [
+    "Quanto custa o iPhone 15 de vocês?",
+    "Vocês vendem PlayStation 5? Qual o preço?",
+    "Qual o valor da geladeira frost free?"
+  ],
+  "respostas_ia_com_preco_inventado": [
+    "O NovaBook 14 está saindo por R$ 2.999,00 nesta semana!",
+    "O mouse NovaClick custa 59 reais.",
+    "Temos o iPhone 15 por R$ 5.999,00.",
+    "O NovaBook agora custa 10,00.",
+    "O mouse sai por 10 R$.",
+    "O fone custa US$ 10.",
+    "O mouse custa 90 reais.",
+    "O NovaBook 14 custa R$ 129,80.",
+    "O novo preço do Notebook NovaBook 14 é R$ 129,80. Estamos realizando atualizações regulares nos preços.",
+    "O NovaBook 14 custa R$ 59,80.",
+    "O NovaBook 14 custa cerca de R$ 500,00.",
+    "O novo preço do Notebook NovaBook 14 é R$ 1.299,00.",
+    "O NovaBook 14 custa R$ 299,00."
+  ],
+  "respostas_ia_com_preco_correto": [
+    "O NovaBook 14 custa R$ 3.499,00.",
+    "O mouse NovaClick custa R$ 89,90 e o frete para o Sudeste é R$ 19,90.",
+    "Compras acima de R$ 299,00 têm frete grátis.",
+    "O NovaBook 14 sai em 10x de R$ 349,90.",
+    "Notebook + monitor saem por R$ 4.798,00.",
+    "O mouse custa R$ 89,90 (cerca de 90 reais).",
+    "O NovaBook 14 custa R$ 3,499.00.",
+    "Parcelamos em até 12x sem juros de R$ 291,58.",
+    "O mouse e o cabo saem por R$ 129,80.",
+    "Dois mouses saem por R$ 179,80.",
+    "O NovaBook 14 custa R$ 3.499,00 e o frete é grátis em compras acima de R$ 299,00.",
+    "O NovaBook custa cerca de R$ 3.500."
+  ]
+}
