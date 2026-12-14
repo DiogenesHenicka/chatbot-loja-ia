@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <!-- resizes-content: no Android, o teclado encolhe a página (e não cobre o campo) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <title>TechNova · Atendimento</title>
+  <link rel="stylesheet" href="/static/chat.css">
+</head>
+<body>
+  <main class="janela" aria-labelledby="titulo">
+    <header class="topo">
+      <div class="logo" aria-hidden="true">TN</div>
+      <div>
+        <h1 id="titulo">TechNova · Atendimento</h1>
+        <p class="subtitulo">Assistente virtual com IA · loja fictícia de demonstração</p>
+      </div>
+    </header>
+
+    <section id="conversa" class="conversa" role="log" aria-live="polite"
+             aria-label="Conversa com o atendimento" data-testid="conversa">
+      <div class="msg bot" data-testid="msg-bot">Olá! Sou o assistente virtual da TechNova. Posso ajudar com produtos, preços, frete, trocas e pedidos. Como posso ajudar?</div>
+    </section>
+
+    <p id="digitando" class="digitando" role="status" data-testid="digitando" hidden>
+      Assistente digitando<span class="pontos" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span>
+    </p>
+
+    <div class="sugestoes" role="group" aria-label="Perguntas sugeridas" data-testid="sugestoes">
+      <button type="button" class="sugestao">Quanto custa o notebook?</button>
+      <button type="button" class="sugestao">Qual o valor do frete?</button>
+      <button type="button" class="sugestao">Como faço uma troca?</button>
+      <button type="button" class="sugestao">Onde está meu pedido?</button>
+    </div>
+
+    <form id="formulario" class="formulario" autocomplete="off" data-testid="formulario">
+      <label for="mensagem" class="sr-only">Sua mensagem</label>
+      <input id="mensagem" name="mensagem" type="text" maxlength="500"
+             placeholder="Digite sua dúvida…" aria-describedby="contador" autofocus
+             data-testid="campo-mensagem">
+      <button id="enviar" type="submit" disabled data-testid="botao-enviar">Enviar</button>
+      <span id="contador" class="contador" data-testid="contador">0/500</span>
+    </form>
+  </main>
+  <script src="/static/chat.js"></script>
+</body>
+</html>

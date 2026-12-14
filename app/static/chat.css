@@ -1,0 +1,179 @@
+* { box-sizing: border-box; }
+
+:root {
+  --fundo: #eef1f6;
+  --cartao: #ffffff;
+  --primaria: #1f4fd1;
+  --primaria-escura: #173c9f;
+  --texto: #1c2333;
+  --suave: #5b6478;
+  --bolha-bot: #f1f3f8;
+  --erro-fundo: #fdecec;
+  --erro-texto: #8a1c1c;
+  --aviso-fundo: #fff4d6;
+  --aviso-texto: #6b4b00;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh; /* dvh: altura visível de verdade no celular; vh fica de reserva */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.janela {
+  width: min(720px, 100%);
+  height: min(780px, 100vh);
+  height: min(780px, 100dvh);
+  display: flex;
+  flex-direction: column;
+  background: var(--cartao);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(20, 30, 60, .12);
+  overflow: hidden;
+}
+
+.topo {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 16px 20px;
+  background: var(--primaria);
+  color: #fff;
+}
+.topo h1 { margin: 0; font-size: 1.15rem; }
+.subtitulo { margin: 2px 0 0; font-size: .85rem; opacity: .9; }
+.logo {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #fff; color: var(--primaria); font-weight: 700;
+}
+
+.conversa {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.msg {
+  max-width: 80%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.msg.usuario {
+  align-self: flex-end;
+  background: var(--primaria);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+.msg.bot {
+  align-self: flex-start;
+  background: var(--bolha-bot);
+  border-bottom-left-radius: 4px;
+}
+.msg.erro {
+  align-self: flex-start;
+  background: var(--erro-fundo);
+  color: var(--erro-texto);
+  border-bottom-left-radius: 4px;
+}
+
+.selo {
+  display: block;
+  margin-top: 6px;
+  padding: 2px 8px;
+  width: fit-content;
+  border-radius: 999px;
+  background: var(--aviso-fundo);
+  color: var(--aviso-texto);
+  font-size: .78rem;
+  white-space: normal;
+}
+
+.digitando { margin: 0 20px 8px; color: var(--suave); font-size: .9rem; }
+.pontos i { font-style: normal; animation: piscar 1.2s infinite; }
+.pontos i:nth-child(2) { animation-delay: .2s; }
+.pontos i:nth-child(3) { animation-delay: .4s; }
+@keyframes piscar { 0%, 100% { opacity: .2; } 50% { opacity: 1; } }
+
+.sugestoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 20px 10px;
+}
+.sugestao {
+  border: 1px solid #c8d1e6;
+  background: #fff;
+  color: var(--primaria-escura);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: .88rem;
+  cursor: pointer;
+}
+.sugestao:hover:not(:disabled) { background: #eef3ff; }
+
+.formulario {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 10px;
+  padding: 12px 20px 14px;
+  border-top: 1px solid #e3e7ef;
+}
+.formulario input {
+  min-width: 0;
+  padding: 11px 14px;
+  border: 1px solid #c8d1e6;
+  border-radius: 10px;
+  font: inherit;
+}
+.formulario input:focus-visible { outline: 2px solid var(--primaria); outline-offset: 1px; }
+.formulario button {
+  padding: 0 20px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--primaria);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.formulario button:disabled, .sugestao:disabled { opacity: .5; cursor: not-allowed; }
+.contador { grid-column: 1; font-size: .75rem; color: var(--suave); text-align: right; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+@media (max-width: 480px) {
+  body { align-items: stretch; }
+  .janela { height: 100vh; height: 100dvh; border-radius: 0; }
+  .msg { max-width: 90%; }
+}
+
+/* Tela pequena ou baixa (celular, teclado aberto, paisagem): a conversa é prioridade.
+   Sugestões numa linha só (rolagem lateral dentro dela) e escondidas após a 1ª pergunta. */
+@media (max-width: 480px), (max-height: 500px) {
+  .sugestoes { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .sugestao { flex: none; white-space: nowrap; }
+  .conversa-iniciada .sugestoes { display: none; }
+}
+@media (max-height: 500px) {
+  .topo { padding: 8px 16px; }
+  .subtitulo { display: none; }
+  .conversa { padding: 12px 16px; }
+  .formulario { padding: 8px 16px 10px; }
+}

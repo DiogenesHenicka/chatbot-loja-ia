@@ -3,8 +3,11 @@ import json
 from contextlib import asynccontextmanager
 from typing import Annotated
 
+from pathlib import Path
+
 from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, StringConstraints
 
 from app import protecoes
@@ -37,7 +40,37 @@ async def ciclo_de_vida(app: FastAPI):
     yield
 
 
-app = FastAPI(title="Chatbot TechNova", version="1.0.0", lifespan=ciclo_de_vida)
+app = FastAPI(title="Chatbot TechNova", version="1.1.0", lifespan=ciclo_de_vida)
+
+# Página de chat (Parte 2): HTML/CSS/JS estáticos que conversam com POST /chat.
+PASTA_SITE = Path(__file__).resolve().parent / "static"
+
+# Defesa em profundidade para a página (o JS já usa só textContent): a CSP impede script
+# inline/de fora e a página dentro de iframe. Fica só na página e nos estáticos: o /docs
+# do FastAPI usa script inline e CDN e quebraria com ela.
+CABECALHOS_PAGINA = {
+    "Content-Security-Policy": ("default-src 'self'; script-src 'self'; style-src 'self'; "
+                                "img-src 'self'; connect-src 'self'; object-src 'none'; "
+                                "base-uri 'none'; form-action 'self'; frame-ancestors 'none'"),
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "no-referrer",
+}
+
+
+class _ArquivosDoSite(StaticFiles):
+    def file_response(self, *args, **kwargs):
+        resposta = super().file_response(*args, **kwargs)
+        resposta.headers["X-Content-Type-Options"] = "nosniff"
+        return resposta
+
+
+app.mount("/static", _ArquivosDoSite(directory=PASTA_SITE), name="static")
+
+
+@app.get("/", include_in_schema=False)
+def pagina_de_chat():
+    return FileResponse(PASTA_SITE / "index.html", headers=CABECALHOS_PAGINA)
 
 
 def _ia(request: Request) -> ProvedorIA:
