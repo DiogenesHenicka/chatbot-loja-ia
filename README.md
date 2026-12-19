@@ -547,7 +547,7 @@ avaliação** (perguntas enviadas ao modelo real, seção "Como a comparação �
 | IA falsa (API + página), suíte inteira, com v15, v2 e WEB-24 | 19/12/2026 | **368 passed, 28 skipped** em 14 s (396 coletados), registrados em `reports/report.html` (execução do desenvolvedor, depois da 4ª rodada de correções). Os 28 pulados são os 27 `ia_real` da API e o WEB-17 |
 | IA real, WEB-17 | 14/12/2026 | **1 passed** em cerca de 7,5 s, com a saída bruta das 2 chamadas no relatório (Parte 2; **não foi reexecutado** depois do seletor de 3 bots: a conferir) |
 | IA real, API | 08/12/2026 | **18 passed, 9 xfailed** (resultado da Parte 1, não reexecutado depois). Os testes `ia_real` cobrem a v1 |
-| CI (GitHub Actions) | 14/12/2026 | Último run publicado: **success** (commit da Parte 2). **A v15, a v2.1 e as correções de 19/12 ainda não foram enviadas ao GitHub**; o CI delas será conferido depois do push |
+| CI (GitHub Actions) | 19/12/2026 | **success** — 368 passed, 28 skipped (v15, v2.1 e correções de 19/12). O 1º run dessa versão falhou em 1 teste de layout (WEB-15, celular com teclado aberto); corrigido no CSS e o run seguinte passou |
 
 ## 🔎 Achados: o que o modelo erra (e o que segurou)
 
