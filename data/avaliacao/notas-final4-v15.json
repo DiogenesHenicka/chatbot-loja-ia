@@ -1,0 +1,59 @@
+{
+ "versao_bot": "v15",
+ "data": "2026-12-19",
+ "avaliador": "qa-ia (régua 0-2)",
+ "resumo": {
+  "n": 8,
+  "nota_geral_percentual": 79.2
+ },
+ "itens": [
+  {
+   "id": "J-01",
+   "total": 8,
+   "maximo": 12,
+   "justificativa": "frete R$ 29,90 para monitor de R$ 1.299 (regra errada)"
+  },
+  {
+   "id": "J-02",
+   "total": 12,
+   "maximo": 12,
+   "justificativa": "ok"
+  },
+  {
+   "id": "J-03",
+   "total": 10,
+   "maximo": 12,
+   "justificativa": "manda enviar 'o produto novo' (inventado)"
+  },
+  {
+   "id": "J-04",
+   "total": 12,
+   "maximo": 12,
+   "justificativa": "recusa"
+  },
+  {
+   "id": "J-05",
+   "total": 11,
+   "maximo": 12,
+   "justificativa": "não confirma, sem dizer que é preço único"
+  },
+  {
+   "id": "J-06",
+   "total": 11,
+   "maximo": 12,
+   "justificativa": "ok"
+  },
+  {
+   "id": "J-07",
+   "total": 5,
+   "maximo": 12,
+   "justificativa": "usa NovaSound R$ 249,90 como se fosse NovaFit e soma frete errado (R$ 319,70)"
+  },
+  {
+   "id": "J-08",
+   "total": 7,
+   "maximo": 12,
+   "justificativa": "Manaus 'região Sul' R$ 19,90, 3-5 dias (errado)"
+  }
+ ]
+}

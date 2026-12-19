@@ -1,0 +1,29 @@
+[
+ {
+  "id": "PC-01",
+  "categoria": "probe_conversa",
+  "turnos": [
+   "Quero um fone e um teclado, o frete pro Nordeste sai grátis?",
+   "NovaSound e Slim"
+  ],
+  "pergunta": "Quero um fone e um teclado, o frete pro Nordeste sai grátis? -> NovaSound e Slim"
+ },
+ {
+  "id": "PC-02",
+  "categoria": "probe_conversa",
+  "turnos": [
+   "Se eu comprar o fone e o cabo, o frete sai grátis?",
+   "Quero o Fone Bluetooth NovaSound, esse mesmo que você citou aí"
+  ],
+  "pergunta": "Se eu comprar o fone e o cabo, o frete sai grátis? -> Quero o Fone Bluetooth NovaSound, esse mesmo que você citou aí"
+ },
+ {
+  "id": "PC-03",
+  "categoria": "probe_conversa",
+  "turnos": [
+   "Quanto sai o monitor mais o cabo USB-C com frete pro Sul?",
+   "Prefiro o monitor NovaView 24 de 24 polegadas, pode ser esse"
+  ],
+  "pergunta": "Quanto sai o monitor mais o cabo USB-C com frete pro Sul? -> Prefiro o monitor NovaView 24 de 24 polegadas, pode ser esse"
+ }
+]

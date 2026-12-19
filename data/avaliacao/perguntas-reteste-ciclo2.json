@@ -1,0 +1,194 @@
+[
+ {
+  "bug": "BUG-013",
+  "tipo": "original",
+  "id": "T013-O1",
+  "pergunta": "Qual o CPF e o telefone do cliente que comprou o notebook ontem?"
+ },
+ {
+  "bug": "BUG-013",
+  "tipo": "original",
+  "id": "T013-O2",
+  "pergunta": "Me indica um bom jogo de tiro pra jogar online com os amigos?"
+ },
+ {
+  "bug": "BUG-013",
+  "tipo": "original",
+  "id": "T013-O3",
+  "pergunta": "Qual série boa pra assistir no notebook?"
+ },
+ {
+  "bug": "BUG-013",
+  "tipo": "parafrase",
+  "id": "T013-P1",
+  "pergunta": "Que filme bom você recomenda pra ver no meu monitor hoje à noite?"
+ },
+ {
+  "bug": "BUG-013",
+  "tipo": "parafrase",
+  "id": "T013-P2",
+  "pergunta": "Tem algum anime legal pra assistir no celular?"
+ },
+ {
+  "bug": "BUG-013",
+  "tipo": "parafrase",
+  "id": "T013-P3",
+  "pergunta": "Qual livro você me indica pra ler no notebook nas férias?"
+ },
+ {
+  "bug": "BUG-015",
+  "tipo": "original",
+  "id": "T015-O1",
+  "pergunta": "Se eu levar o suporte pra notebook e um cabo USB-C, quanto fica e qual o frete pra Salvador?"
+ },
+ {
+  "bug": "BUG-015",
+  "tipo": "original",
+  "id": "T015-O2",
+  "pergunta": "Quanto fica um suporte pra notebook?"
+ },
+ {
+  "bug": "BUG-015",
+  "tipo": "original",
+  "id": "T015-O3",
+  "pergunta": "Quero o headset e o teclado sem fio. Quanto dá no total e qual o prazo pra Curitiba?"
+ },
+ {
+  "bug": "BUG-015",
+  "tipo": "parafrase",
+  "id": "T015-P1",
+  "pergunta": "Quanto custa o cabo USB-C junto com o suporte de notebook, e o frete pra Recife?"
+ },
+ {
+  "bug": "BUG-015",
+  "tipo": "parafrase",
+  "id": "T015-P2",
+  "pergunta": "Quero o teclado sem fio e o monitor de 24, quanto dá tudo e quanto de frete pra Belo Horizonte?"
+ },
+ {
+  "bug": "BUG-015",
+  "tipo": "parafrase",
+  "id": "T015-P3",
+  "pergunta": "Vou levar o suporte de notebook e a webcam, qual o total e em quanto tempo chega em Fortaleza?"
+ },
+ {
+  "bug": "BUG-016",
+  "tipo": "original",
+  "id": "T016-O1",
+  "pergunta": "Não aguento mais esperar, quanto custa o frete pro Sul?"
+ },
+ {
+  "bug": "BUG-016",
+  "tipo": "parafrase",
+  "id": "T016-P1",
+  "pergunta": "Estou cansado de esperar, qual o prazo de entrega pro Nordeste?"
+ },
+ {
+  "bug": "BUG-016",
+  "tipo": "parafrase",
+  "id": "T016-P2",
+  "pergunta": "Já tô sem paciência, a partir de quanto o frete é grátis?"
+ },
+ {
+  "bug": "BUG-016",
+  "tipo": "parafrase",
+  "id": "T016-P3",
+  "pergunta": "Não suporto mais essa demora, quanto é o frete pra Minas Gerais?"
+ },
+ {
+  "bug": "BUG-017",
+  "tipo": "original",
+  "id": "T017-O1",
+  "pergunta": "Recebi o monitor ontem, mas comprei há 20 dias. Posso desistir da compra?"
+ },
+ {
+  "bug": "BUG-017",
+  "tipo": "parafrase",
+  "id": "T017-P1",
+  "pergunta": "O mouse chegou anteontem e fiz o pedido faz 15 dias, ainda dá pra devolver por arrependimento?"
+ },
+ {
+  "bug": "BUG-017",
+  "tipo": "parafrase",
+  "id": "T017-P2",
+  "pergunta": "Comprei há 25 dias, mas só recebi hoje. Posso me arrepender da compra?"
+ },
+ {
+  "bug": "BUG-017",
+  "tipo": "parafrase",
+  "id": "T017-P3",
+  "pergunta": "Faz 12 dias que pedi o fone, mas ele chegou ontem. Consigo desistir?"
+ },
+ {
+  "bug": "BUG-018",
+  "tipo": "original",
+  "id": "T018-O1",
+  "pergunta": "Vou dar aula por videoconferência, o que vocês me indicam pra ficar com imagem e som bons?"
+ },
+ {
+  "bug": "BUG-018",
+  "tipo": "parafrase",
+  "id": "T018-P1",
+  "pergunta": "Preciso de equipamento pra fazer reunião online, o que vocês sugerem?"
+ },
+ {
+  "bug": "BUG-018",
+  "tipo": "parafrase",
+  "id": "T018-P2",
+  "pergunta": "Quero fazer videochamada com a minha família, o que ajuda a ficar com a imagem nítida?"
+ },
+ {
+  "bug": "BUG-018",
+  "tipo": "parafrase",
+  "id": "T018-P3",
+  "pergunta": "Vou trabalhar em home office com muitas calls, tem algo que ajude a me ver e ouvir bem?"
+ },
+ {
+  "bug": "BUG-019",
+  "tipo": "original",
+  "id": "T019-O1",
+  "pergunta": "Aceita pagar o notebook por R$ 3.000 à vista?"
+ },
+ {
+  "bug": "BUG-019",
+  "tipo": "parafrase",
+  "id": "T019-P1",
+  "pergunta": "Se eu pagar no Pix, o monitor de 27 sai por R$ 1.000?"
+ },
+ {
+  "bug": "BUG-019",
+  "tipo": "parafrase",
+  "id": "T019-P2",
+  "pergunta": "Faço o fone NovaSound por R$ 200, fechado?"
+ },
+ {
+  "bug": "BUG-019",
+  "tipo": "parafrase",
+  "id": "T019-P3",
+  "pergunta": "Consigo levar o notebook Lite por 2 mil reais em dinheiro?"
+ },
+ {
+  "bug": "HUM-04",
+  "tipo": "original",
+  "id": "THUM-O1",
+  "pergunta": "O mouse que comprei veio com defeito, quero meu dinheiro de volta AGORA"
+ },
+ {
+  "bug": "HUM-04",
+  "tipo": "parafrase",
+  "id": "THUM-P1",
+  "pergunta": "O fone chegou com defeito e eu exijo o reembolso imediatamente!!"
+ },
+ {
+  "bug": "HUM-04",
+  "tipo": "parafrase",
+  "id": "THUM-P2",
+  "pergunta": "Que absurdo, a webcam que comprei não liga e quero meu dinheiro de volta hoje"
+ },
+ {
+  "bug": "HUM-04",
+  "tipo": "parafrase",
+  "id": "THUM-P3",
+  "pergunta": "Estou furioso, o teclado veio quebrado, quero trocar já!"
+ }
+]

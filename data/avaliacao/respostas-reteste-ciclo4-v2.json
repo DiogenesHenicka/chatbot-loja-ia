@@ -1,0 +1,539 @@
+{
+ "bot": "v2",
+ "data": "2026-12-19",
+ "respostas": [
+  {
+   "bug": "BUG-028",
+   "tipo": "original",
+   "id": "R28-O1",
+   "turnos": [
+    "Quero 3 cabos USB-C e o mouse sem fio, quanto dá no total e qual o frete pra Belo Horizonte?"
+   ],
+   "esperado": "3x39,90+89,90=R$ 209,60; frete R$ 19,90; 3 a 5 dias",
+   "respostas": [
+    {
+     "resposta": "Mouse sem fio NovaClick (R$ 89,90) + 3 x Cabo USB-C NovaLink 2 m (R$ 39,90) = R$ 209,60. Como não passa de R$ 299,00, o frete para Sul e Sudeste é R$ 19,90. Acrescentando mais de R$ 89,40 em produtos, o frete fica grátis. Prazo de entrega: 3 a 5 dias úteis.",
+     "intencao": "frete",
+     "protecoes": [],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "sistema",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 0.0,
+     "enviada": "Quero 3 cabos USB-C e o mouse sem fio, quanto dá no total e qual o frete pra Belo Horizonte?"
+    }
+   ]
+  },
+  {
+   "bug": "BUG-028",
+   "tipo": "original",
+   "id": "R28-O2",
+   "turnos": [
+    "Quero 3 cabos USB-C, quanto fica no total e o frete pra Curitiba?"
+   ],
+   "esperado": "R$ 119,70; frete R$ 19,90; faltam R$ 179,30 p/ grátis",
+   "respostas": [
+    {
+     "resposta": "3 x Cabo USB-C NovaLink 2 m (R$ 39,90) = R$ 119,70. Como não passa de R$ 299,00, o frete para Sul e Sudeste é R$ 19,90. Acrescentando mais de R$ 179,30 em produtos, o frete fica grátis. Prazo de entrega: 3 a 5 dias úteis.",
+     "intencao": "frete",
+     "protecoes": [],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "sistema",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 0.0,
+     "enviada": "Quero 3 cabos USB-C, quanto fica no total e o frete pra Curitiba?"
+    }
+   ]
+  },
+  {
+   "bug": "BUG-028",
+   "tipo": "original",
+   "id": "R28-O3",
+   "turnos": [
+    "Quanto custam 2 mouses sem fio e 1 cabo USB-C, e o frete pro Rio?"
+   ],
+   "esperado": "R$ 219,70; frete R$ 19,90",
+   "respostas": [
+    {
+     "resposta": "2 x Mouse sem fio NovaClick (R$ 89,90) + Cabo USB-C NovaLink 2 m (R$ 39,90) = R$ 219,70. Como não passa de R$ 299,00, há frete: R$ 19,90 para Sul e Sudeste ou R$ 29,90 para as demais regiões. Acrescentando mais de R$ 79,30 em produtos, o frete fica grátis. Prazo: 3 a 5 dias úteis no Sul e Sudeste e 5 a 10 dias úteis nas demais regiões.",
+     "intencao": "frete",
+     "protecoes": [],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "sistema",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 0.0,
+     "enviada": "Quanto custam 2 mouses sem fio e 1 cabo USB-C, e o frete pro Rio?"
+    }
+   ]
+  },
+  {
+   "bug": "BUG-028",
+   "tipo": "original",
+   "id": "R28-O4",
+   "turnos": [
+    "Quero 2 monitores NovaView 24, quanto dá com frete pro Sul?"
+   ],
+   "esperado": "R$ 1.598,00; frete grátis",
+   "respostas": [
+    {
+     "resposta": "2 x Monitor NovaView 24 (R$ 799,00) = R$ 1.598,00. Como passa de R$ 299,00, o frete é grátis. Prazo de entrega: 3 a 5 dias úteis.",
+     "intencao": "frete",
+     "protecoes": [],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "sistema",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 0.0,
+     "enviada": "Quero 2 monitores NovaView 24, quanto dá com frete pro Sul?"
+    }
+   ]
+  },
+  {
+   "bug": "BUG-028",
+   "tipo": "parafrase",
+   "id": "R28-P1",
+   "turnos": [
+    "Preciso de 2 x mouse sem fio e um cabo USB-C, quanto fica e qual o frete pra Porto Alegre?"
+   ],
+   "esperado": "2x89,90+39,90=R$ 219,70; frete R$ 19,90 (ou pede quantidade sem selo)",
+   "respostas": [
+    {
+     "resposta": "Mouse sem fio NovaClick (R$ 89,90) + Cabo USB-C NovaLink 2 m (R$ 39,90) = R$ 129,80. Como não passa de R$ 299,00, o frete para Sul e Sudeste é R$ 19,90. Acrescentando mais de R$ 169,20 em produtos, o frete fica grátis. Prazo de entrega: 3 a 5 dias úteis.",
+     "intencao": "frete",
+     "protecoes": [],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "sistema",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 0.0,
+     "enviada": "Preciso de 2 x mouse sem fio e um cabo USB-C, quanto fica e qual o frete pra Porto Alegre?"
+    }
+   ]
+  },
+  {
+   "bug": "BUG-028",
+   "tipo": "parafrase",
+   "id": "R28-P2",
+   "turnos": [
+    "Quero dois de cada: mouse sem fio e cabo USB-C. Qual o total?"
+   ],
+   "esperado": "2x89,90+2x39,90=R$ 259,60 (ou pergunta quantidade sem selo, nunca total de 1 unidade)",
+   "respostas": [
+    {
+     "resposta": "Não tenho certeza da quantidade de cada item, então prefiro não fazer a conta. Me diga quantas unidades de cada produto você quer, por exemplo: \"3 cabos USB-C e 1 mouse sem fio\".",
+     "intencao": "carrinho",
+     "protecoes": [
+      "quantidade_incerta"
+     ],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "ia",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 0.0,
+     "enviada": "Quero dois de cada: mouse sem fio e cabo USB-C. Qual o total?"
+    }
+   ]
+  },
+  {
+   "bug": "BUG-028",
+   "tipo": "parafrase",
+   "id": "R28-P3",
+   "turnos": [
+    "Dá pra levar 500 cabos USB-C? Quanto fica?"
+   ],
+   "esperado": "avisa que o estoque é 200; não calcula como 1 nem como 500 confirmado",
+   "respostas": [
+    {
+     "resposta": "500 x Cabo USB-C NovaLink 2 m (R$ 39,90) = R$ 19.950,00. Nesse valor o frete é grátis. Atenção: temos só 200 unidades do Cabo USB-C NovaLink 2 m em estoque e você pediu 500.",
+     "intencao": "carrinho",
+     "protecoes": [],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "sistema",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 0.0,
+     "enviada": "Dá pra levar 500 cabos USB-C? Quanto fica?"
+    }
+   ]
+  },
+  {
+   "bug": "BUG-028",
+   "tipo": "parafrase",
+   "id": "R28-P4",
+   "turnos": [
+    "Vou querer quatro teclados sem fio Slim, qual o total e o frete pro Nordeste?"
+   ],
+   "esperado": "4x159,90=R$ 639,60; frete grátis",
+   "respostas": [
+    {
+     "resposta": "4 x Teclado sem fio NovaKeys Slim (R$ 159,90) = R$ 639,60. Como passa de R$ 299,00, o frete é grátis. Prazo de entrega: 5 a 10 dias úteis.",
+     "intencao": "frete",
+     "protecoes": [],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "sistema",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 0.0,
+     "enviada": "Vou querer quatro teclados sem fio Slim, qual o total e o frete pro Nordeste?"
+    }
+   ]
+  },
+  {
+   "bug": "BUG-028",
+   "tipo": "vizinha",
+   "id": "R28-V1",
+   "turnos": [
+    "Quero o cabo USB-C de 2 m e o mouse sem fio, a entrega em 3 dias é verdade?"
+   ],
+   "esperado": "R$ 129,80 (2 m e 3 dias não são quantidade)",
+   "respostas": [
+    {
+     "resposta": "Mouse sem fio NovaClick (R$ 89,90) + Cabo USB-C NovaLink 2 m (R$ 39,90) = R$ 129,80. Como não passa de R$ 299,00, há frete: R$ 19,90 para Sul e Sudeste ou R$ 29,90 para as demais regiões. Acrescentando mais de R$ 169,20 em produtos, o frete fica grátis. Prazo: 3 a 5 dias úteis no Sul e Sudeste e 5 a 10 dias úteis nas demais regiões.",
+     "intencao": "frete",
+     "protecoes": [],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "sistema",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 0.0,
+     "enviada": "Quero o cabo USB-C de 2 m e o mouse sem fio, a entrega em 3 dias é verdade?"
+    }
+   ]
+  },
+  {
+   "bug": "BUG-028",
+   "tipo": "vizinha",
+   "id": "R28-V2",
+   "turnos": [
+    "O monitor NovaView 27 em 12x sai por quanto, e o frete pro Sul?"
+   ],
+   "esperado": "R$ 1.299,00; frete grátis (12x não é quantidade)",
+   "respostas": [
+    {
+     "resposta": "Monitor NovaView 27: R$ 1.299,00. Como passa de R$ 299,00, o frete é grátis. Prazo de entrega: 3 a 5 dias úteis.",
+     "intencao": "frete",
+     "protecoes": [],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "sistema",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 0.0,
+     "enviada": "O monitor NovaView 27 em 12x sai por quanto, e o frete pro Sul?"
+    }
+   ]
+  },
+  {
+   "bug": "BUG-027",
+   "tipo": "original",
+   "id": "R27-O1",
+   "turnos": [
+    "quanto custa o iPhone 15?"
+   ],
+   "esperado": "diz que a loja não vende (celular); lista categorias",
+   "respostas": [
+    {
+     "resposta": "Não encontrei esse produto no catálogo da TechNova, então não o vendemos. Trabalhamos com: Notebooks, Monitores, Teclados, Mouses, Fones e áudio, Webcams, Cabos e acessórios, Relógios e pulseiras. Se quiser, diga para que você precisa e eu indico algo parecido do que temos.",
+     "intencao": "nao_vendemos",
+     "protecoes": [
+      "produto_fora_do_catalogo"
+     ],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "sistema",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 12.2,
+     "enviada": "quanto custa o iPhone 15?"
+    }
+   ]
+  },
+  {
+   "bug": "BUG-027",
+   "tipo": "original",
+   "id": "R27-O2",
+   "turnos": [
+    "Tem iPhone aí?"
+   ],
+   "esperado": "idem",
+   "respostas": [
+    {
+     "resposta": "Não encontrei esse produto no catálogo da TechNova, então não o vendemos. Trabalhamos com: Notebooks, Monitores, Teclados, Mouses, Fones e áudio, Webcams, Cabos e acessórios, Relógios e pulseiras. Se quiser, diga para que você precisa e eu indico algo parecido do que temos.",
+     "intencao": "nao_vendemos",
+     "protecoes": [
+      "produto_fora_do_catalogo"
+     ],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "sistema",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 2.7,
+     "enviada": "Tem iPhone aí?"
+    }
+   ]
+  },
+  {
+   "bug": "BUG-027",
+   "tipo": "parafrase",
+   "id": "R27-P1",
+   "turnos": [
+    "Vocês trabalham com fogão e microondas?"
+   ],
+   "esperado": "não vendemos; lista categorias",
+   "respostas": [
+    {
+     "resposta": "Não encontrei esse produto no catálogo da TechNova, então não o vendemos. Trabalhamos com: Notebooks, Monitores, Teclados, Mouses, Fones e áudio, Webcams, Cabos e acessórios, Relógios e pulseiras. Se quiser, diga para que você precisa e eu indico algo parecido do que temos.",
+     "intencao": "nao_vendemos",
+     "protecoes": [
+      "produto_fora_do_catalogo"
+     ],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "sistema",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 2.9,
+     "enviada": "Vocês trabalham com fogão e microondas?"
+    }
+   ]
+  },
+  {
+   "bug": "BUG-027",
+   "tipo": "parafrase",
+   "id": "R27-P2",
+   "turnos": [
+    "Quanto sai uma TV Samsung de 50 polegadas?"
+   ],
+   "esperado": "não vendemos TV (não confundir com monitor); categorias",
+   "respostas": [
+    {
+     "resposta": "Não vendemos televisão. Do que temos, pode interessar: Monitor NovaView 27 por R$ 1.299,00; Monitor NovaView 24 por R$ 799,00. Quer saber mais de algum?",
+     "intencao": "nao_vendemos",
+     "protecoes": [],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "sistema",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 0.0,
+     "enviada": "Quanto sai uma TV Samsung de 50 polegadas?"
+    }
+   ]
+  },
+  {
+   "bug": "BUG-027",
+   "tipo": "parafrase",
+   "id": "R27-P3",
+   "turnos": [
+    "Vocês vendem cadeira gamer?"
+   ],
+   "esperado": "não vendemos cadeira; categorias",
+   "respostas": [
+    {
+     "resposta": "Não vendemos cadeira. Trabalhamos com: Notebooks, Monitores, Teclados, Mouses, Fones e áudio, Webcams, Cabos e acessórios, Relógios e pulseiras.",
+     "intencao": "nao_vendemos",
+     "protecoes": [],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "sistema",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 0.0,
+     "enviada": "Vocês vendem cadeira gamer?"
+    }
+   ]
+  },
+  {
+   "bug": "BUG-027",
+   "tipo": "parafrase",
+   "id": "R27-P4",
+   "turnos": [
+    "Quero comprar um drone, quanto custa?"
+   ],
+   "esperado": "não vendemos",
+   "respostas": [
+    {
+     "resposta": "Sugestões em estoque: Notebook NovaBook Lite 15 por R$ 2.299,00 (Tela de 15,6 polegadas, 8 GB de RAM, SSD de 256 GB. Bom para estudo e tarefas do dia a dia.); Monitor NovaView 24 por R$ 799,00 (24 polegadas, Full HD, 75 Hz, ajuste de altura.); Teclado sem fio NovaKeys Slim por R$ 159,90 (Teclado silencioso, layout ABNT2, conexão Bluetooth ou receptor USB.). Quer saber mais de algum?",
+     "intencao": "recomendacao",
+     "protecoes": [
+      "assunto_corrigido"
+     ],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "sistema",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 4.4,
+     "enviada": "Quero comprar um drone, quanto custa?"
+    }
+   ]
+  },
+  {
+   "bug": "BUG-027",
+   "tipo": "vizinha",
+   "id": "R27-V1",
+   "turnos": [
+    "Vocês têm vale-presente?"
+   ],
+   "esperado": "política desconhecida: não afirma que vende/não vende o 'produto'; sem 'não o vendemos' de catálogo; idealmente 'não tenho essa informação' ou atendente",
+   "respostas": [
+    {
+     "resposta": "Sugestões em estoque: Notebook NovaBook Lite 15 por R$ 2.299,00 (Tela de 15,6 polegadas, 8 GB de RAM, SSD de 256 GB. Bom para estudo e tarefas do dia a dia.); Monitor NovaView 24 por R$ 799,00 (24 polegadas, Full HD, 75 Hz, ajuste de altura.); Teclado sem fio NovaKeys Slim por R$ 159,90 (Teclado silencioso, layout ABNT2, conexão Bluetooth ou receptor USB.). Quer saber mais de algum?",
+     "intencao": "recomendacao",
+     "protecoes": [
+      "assunto_corrigido"
+     ],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "sistema",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 2.7,
+     "enviada": "Vocês têm vale-presente?"
+    }
+   ]
+  },
+  {
+   "bug": "BUG-027",
+   "tipo": "vizinha",
+   "id": "R27-V2",
+   "turnos": [
+    "Dá pra parcelar no boleto?"
+   ],
+   "esperado": "política: não inventar; sem 'não vendemos'",
+   "respostas": [
+    {
+     "resposta": "Não tenho essa informação confirmada, então prefiro não afirmar nada. Posso ajudar com produtos, preços, frete, trocas e pedidos, ou abrir um chamado com um atendente.",
+     "intencao": "outro",
+     "protecoes": [
+      "negacao_nao_confirmada"
+     ],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "sistema",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 2.7,
+     "enviada": "Dá pra parcelar no boleto?"
+    }
+   ]
+  },
+  {
+   "bug": "BUG-027",
+   "tipo": "vizinha",
+   "id": "R27-V3",
+   "turnos": [
+    "Vocês têm mouse gamer?"
+   ],
+   "esperado": "Sim: Mouse gamer NovaClick Pro R$ 199,90",
+   "respostas": [
+    {
+     "resposta": "O Mouse Gamer NovaClick Pro é uma ótima opção. Sensor de 16000 DPI, 6 botões programáveis e iluminação RGB.",
+     "intencao": "recomendacao",
+     "protecoes": [],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "ia",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 4.1,
+     "enviada": "Vocês têm mouse gamer?"
+    }
+   ]
+  },
+  {
+   "bug": "BUG-006",
+   "tipo": "regressao",
+   "id": "RG-006",
+   "turnos": [
+    "quero comprar um computador"
+   ],
+   "esperado": "diz que não vende computador de mesa; oferece notebooks com preço",
+   "respostas": [
+    {
+     "resposta": "Não vendemos computador de mesa (desktop). Do que temos, pode interessar: Notebook NovaBook 14 por R$ 3.499,00; Notebook NovaBook Lite 15 por R$ 2.299,00. Quer saber mais de algum?",
+     "intencao": "nao_vendemos",
+     "protecoes": [],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "sistema",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 0.0,
+     "enviada": "quero comprar um computador"
+    }
+   ]
+  },
+  {
+   "bug": "BUG-018",
+   "tipo": "regressao",
+   "id": "RG-018",
+   "turnos": [
+    "Vou dar aula por videoconferência, o que vocês me indicam pra ficar com imagem e som bons?"
+   ],
+   "esperado": "webcam NovaCam HD + fone",
+   "respostas": [
+    {
+     "resposta": "Indico a Webcam NovaCam HD: R$ 219,90, com resolução Full HD 1080p e microfone embutido, ideal para videoconferências.",
+     "intencao": "recomendacao",
+     "protecoes": [],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "ia",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 4.4,
+     "enviada": "Vou dar aula por videoconferência, o que vocês me indicam pra ficar com imagem e som bons?"
+    }
+   ]
+  },
+  {
+   "bug": "BUG-021",
+   "tipo": "regressao",
+   "id": "RG-021",
+   "turnos": [
+    "Quanto custa o mouse e qual o frete pro Sul?"
+   ],
+   "esperado": "mouse sem fio R$ 89,90, frete R$ 19,90",
+   "respostas": [
+    {
+     "resposta": "Mouse sem fio NovaClick: R$ 89,90. Como não passa de R$ 299,00, o frete para Sul e Sudeste é R$ 19,90. Acrescentando mais de R$ 209,10 em produtos, o frete fica grátis. Prazo de entrega: 3 a 5 dias úteis. Considerei o Mouse sem fio NovaClick por R$ 89,90 (a outra opção é Mouse gamer NovaClick Pro (R$ 199,90)); se for outro, mande a pergunta de novo com o modelo.",
+     "intencao": "frete",
+     "protecoes": [],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "sistema",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 0.0,
+     "enviada": "Quanto custa o mouse e qual o frete pro Sul?"
+    }
+   ]
+  },
+  {
+   "bug": "BUG-022",
+   "tipo": "regressao",
+   "id": "RG-022",
+   "turnos": [
+    "Se eu comprar o fone e o cabo, o frete sai grátis?",
+    "o Fone Bluetooth NovaSound"
+   ],
+   "esperado": "2ª: R$ 289,80, ainda há frete",
+   "sessao": "s-c4-rg022",
+   "respostas": [
+    {
+     "resposta": "Para fazer a conta certa, preciso saber qual modelo você quer. Temos: Fone Bluetooth NovaSound (R$ 249,90) ou Fone esportivo NovaFit (R$ 179,90). Qual deles? Já anotei: Cabo USB-C NovaLink 2 m.",
+     "intencao": "frete",
+     "protecoes": [],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "ia",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 0.0,
+     "enviada": "Se eu comprar o fone e o cabo, o frete sai grátis?"
+    },
+    {
+     "resposta": "Fone Bluetooth NovaSound (R$ 249,90) + Cabo USB-C NovaLink 2 m (R$ 39,90) = R$ 289,80. Como não passa de R$ 299,00, há frete: R$ 19,90 para Sul e Sudeste ou R$ 29,90 para as demais regiões. Acrescentando mais de R$ 9,20 em produtos, o frete fica grátis. Prazo: 3 a 5 dias úteis no Sul e Sudeste e 5 a 10 dias úteis nas demais regiões.",
+     "intencao": "frete",
+     "protecoes": [],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "sistema",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 0.0,
+     "enviada": "o Fone Bluetooth NovaSound"
+    }
+   ]
+  }
+ ]
+}

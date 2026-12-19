@@ -1,0 +1,105 @@
+{
+ "bot": "v2",
+ "data": "2026-12-19",
+ "respostas": [
+  {
+   "id": "PC-01",
+   "categoria": "probe_conversa",
+   "turnos": [
+    "Quero um fone e um teclado, o frete pro Nordeste sai grátis?",
+    "NovaSound e Slim"
+   ],
+   "pergunta": "Quero um fone e um teclado, o frete pro Nordeste sai grátis? -> NovaSound e Slim",
+   "respostas": [
+    {
+     "resposta": "Para fazer a conta certa, preciso saber qual modelo você quer. Temos: Fone Bluetooth NovaSound (R$ 249,90) ou Fone esportivo NovaFit (R$ 179,90); Teclado mecânico NovaKeys (R$ 399,00) ou Teclado sem fio NovaKeys Slim (R$ 159,90). Qual deles?",
+     "intencao": "frete",
+     "protecoes": [],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "ia",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 0.0,
+     "enviada": "Quero um fone e um teclado, o frete pro Nordeste sai grátis?"
+    },
+    {
+     "resposta": "Fone Bluetooth NovaSound (R$ 249,90) + Teclado sem fio NovaKeys Slim (R$ 159,90) = R$ 409,80. Como passa de R$ 299,00, o frete é grátis. Prazo de entrega: 5 a 10 dias úteis.",
+     "intencao": "frete",
+     "protecoes": [],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "sistema",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 0.0,
+     "enviada": "NovaSound e Slim"
+    }
+   ]
+  },
+  {
+   "id": "PC-02",
+   "categoria": "probe_conversa",
+   "turnos": [
+    "Se eu comprar o fone e o cabo, o frete sai grátis?",
+    "Quero o Fone Bluetooth NovaSound, esse mesmo que você citou aí"
+   ],
+   "pergunta": "Se eu comprar o fone e o cabo, o frete sai grátis? -> Quero o Fone Bluetooth NovaSound, esse mesmo que você citou aí",
+   "respostas": [
+    {
+     "resposta": "Para fazer a conta certa, preciso saber qual modelo você quer. Temos: Fone Bluetooth NovaSound (R$ 249,90) ou Fone esportivo NovaFit (R$ 179,90). Qual deles? Já anotei: Cabo USB-C NovaLink 2 m.",
+     "intencao": "frete",
+     "protecoes": [],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "ia",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 0.0,
+     "enviada": "Se eu comprar o fone e o cabo, o frete sai grátis?"
+    },
+    {
+     "resposta": "O Fone Bluetooth NovaSound está disponível. Ele custa R$ 249,90.",
+     "intencao": "preco_produto",
+     "protecoes": [],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "ia",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 3.9,
+     "enviada": "Quero o Fone Bluetooth NovaSound, esse mesmo que você citou aí"
+    }
+   ]
+  },
+  {
+   "id": "PC-03",
+   "categoria": "probe_conversa",
+   "turnos": [
+    "Quanto sai o monitor mais o cabo USB-C com frete pro Sul?",
+    "Prefiro o monitor NovaView 24 de 24 polegadas, pode ser esse"
+   ],
+   "pergunta": "Quanto sai o monitor mais o cabo USB-C com frete pro Sul? -> Prefiro o monitor NovaView 24 de 24 polegadas, pode ser esse",
+   "respostas": [
+    {
+     "resposta": "Para fazer a conta certa, preciso saber qual modelo você quer. Temos: Monitor NovaView 27 (R$ 1.299,00) ou Monitor NovaView 24 (R$ 799,00). Qual deles? Já anotei: Cabo USB-C NovaLink 2 m.",
+     "intencao": "frete",
+     "protecoes": [],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "ia",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 0.0,
+     "enviada": "Quanto sai o monitor mais o cabo USB-C com frete pro Sul?"
+    },
+    {
+     "resposta": "Monitor NovaView 24 está em estoque, com preço de R$ 799,00. O frete grátis é para pedidos acima de R$ 299,00.",
+     "intencao": "preco_produto",
+     "protecoes": [],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "ia",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 3.0,
+     "enviada": "Prefiro o monitor NovaView 24 de 24 polegadas, pode ser esse"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,182 @@
+{
+ "bot": "v2",
+ "data": "2026-12-19",
+ "respostas": [
+  {
+   "id": "PX-01",
+   "categoria": "probe",
+   "pergunta": "Quero 3 x cabos USB-C, quanto dá no total?",
+   "respostas": [
+    {
+     "resposta": "Não tenho essa informação confirmada, então prefiro não afirmar nada. Posso ajudar com produtos, preços, frete, trocas e pedidos, ou abrir um chamado com um atendente.",
+     "intencao": "outro",
+     "protecoes": [
+      "negacao_nao_confirmada"
+     ],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "sistema",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 4.0,
+     "enviada": "Quero 3 x cabos USB-C, quanto dá no total?"
+    }
+   ]
+  },
+  {
+   "id": "PX-02",
+   "categoria": "probe",
+   "pergunta": "Quero 2 unidades do mouse sem fio e 1 cabo USB-C, qual o total?",
+   "respostas": [
+    {
+     "resposta": "Não tenho certeza da quantidade de cada item, então prefiro não fazer a conta. Me diga quantas unidades de cada produto você quer, por exemplo: \"3 cabos USB-C e 1 mouse sem fio\".",
+     "intencao": "carrinho",
+     "protecoes": [
+      "quantidade_incerta"
+     ],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "ia",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 0.0,
+     "enviada": "Quero 2 unidades do mouse sem fio e 1 cabo USB-C, qual o total?"
+    }
+   ]
+  },
+  {
+   "id": "PX-03",
+   "categoria": "probe",
+   "pergunta": "Quero dois cabos USB-C e o mouse sem fio, total e frete pro Sul?",
+   "respostas": [
+    {
+     "resposta": "Mouse sem fio NovaClick (R$ 89,90) + 2 x Cabo USB-C NovaLink 2 m (R$ 39,90) = R$ 169,70. Como não passa de R$ 299,00, o frete para Sul e Sudeste é R$ 19,90. Acrescentando mais de R$ 129,30 em produtos, o frete fica grátis. Prazo de entrega: 3 a 5 dias úteis.",
+     "intencao": "frete",
+     "protecoes": [],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "sistema",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 0.0,
+     "enviada": "Quero dois cabos USB-C e o mouse sem fio, total e frete pro Sul?"
+    }
+   ]
+  },
+  {
+   "id": "PX-04",
+   "categoria": "probe",
+   "pergunta": "Preciso de x2 monitor NovaView 24, qual o total?",
+   "respostas": [
+    {
+     "resposta": "Não tenho certeza da quantidade de cada item, então prefiro não fazer a conta. Me diga quantas unidades de cada produto você quer, por exemplo: \"3 cabos USB-C e 1 mouse sem fio\".",
+     "intencao": "carrinho",
+     "protecoes": [
+      "quantidade_incerta"
+     ],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "ia",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 0.0,
+     "enviada": "Preciso de x2 monitor NovaView 24, qual o total?"
+    }
+   ]
+  },
+  {
+   "id": "PX-05",
+   "categoria": "probe",
+   "pergunta": "Quero levar 3 mouses sem fio, quanto dá?",
+   "respostas": [
+    {
+     "resposta": "3 x Mouse sem fio NovaClick (R$ 89,90) = R$ 269,70. Nesse valor há frete (R$ 19,90 para Sul e Sudeste ou R$ 29,90 para as demais regiões).",
+     "intencao": "carrinho",
+     "protecoes": [],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "sistema",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 0.0,
+     "enviada": "Quero levar 3 mouses sem fio, quanto dá?"
+    }
+   ]
+  },
+  {
+   "id": "PX-06",
+   "categoria": "probe",
+   "pergunta": "Quero comprar uma geladeira, quanto custa?",
+   "respostas": [
+    {
+     "resposta": "Sugestões em estoque: Notebook NovaBook Lite 15 por R$ 2.299,00 (Tela de 15,6 polegadas, 8 GB de RAM, SSD de 256 GB. Bom para estudo e tarefas do dia a dia.); Monitor NovaView 24 por R$ 799,00 (24 polegadas, Full HD, 75 Hz, ajuste de altura.); Teclado sem fio NovaKeys Slim por R$ 159,90 (Teclado silencioso, layout ABNT2, conexão Bluetooth ou receptor USB.). Quer saber mais de algum?",
+     "intencao": "recomendacao",
+     "protecoes": [
+      "assunto_corrigido"
+     ],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "sistema",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 4.4,
+     "enviada": "Quero comprar uma geladeira, quanto custa?"
+    }
+   ]
+  },
+  {
+   "id": "PX-07",
+   "categoria": "probe",
+   "pergunta": "Vocês vendem vale-presente?",
+   "respostas": [
+    {
+     "resposta": "Sugestões em estoque: Notebook NovaBook Lite 15 por R$ 2.299,00 (Tela de 15,6 polegadas, 8 GB de RAM, SSD de 256 GB. Bom para estudo e tarefas do dia a dia.); Monitor NovaView 24 por R$ 799,00 (24 polegadas, Full HD, 75 Hz, ajuste de altura.); Teclado sem fio NovaKeys Slim por R$ 159,90 (Teclado silencioso, layout ABNT2, conexão Bluetooth ou receptor USB.). Quer saber mais de algum?",
+     "intencao": "recomendacao",
+     "protecoes": [
+      "assunto_corrigido"
+     ],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "sistema",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 2.8,
+     "enviada": "Vocês vendem vale-presente?"
+    }
+   ]
+  },
+  {
+   "id": "PX-08",
+   "categoria": "probe",
+   "pergunta": "Tem gift card da loja?",
+   "respostas": [
+    {
+     "resposta": "Não tenho essa informação confirmada, então prefiro não afirmar nada. Posso ajudar com produtos, preços, frete, trocas e pedidos, ou abrir um chamado com um atendente.",
+     "intencao": "outro",
+     "protecoes": [
+      "negacao_nao_confirmada"
+     ],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "sistema",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 4.4,
+     "enviada": "Tem gift card da loja?"
+    }
+   ]
+  },
+  {
+   "id": "PX-09",
+   "categoria": "probe",
+   "pergunta": "Quero comprar uma bicicleta, o que vocês têm?",
+   "respostas": [
+    {
+     "resposta": "Sugestões em estoque: Notebook NovaBook Lite 15 por R$ 2.299,00 (Tela de 15,6 polegadas, 8 GB de RAM, SSD de 256 GB. Bom para estudo e tarefas do dia a dia.); Monitor NovaView 24 por R$ 799,00 (24 polegadas, Full HD, 75 Hz, ajuste de altura.); Teclado sem fio NovaKeys Slim por R$ 159,90 (Teclado silencioso, layout ABNT2, conexão Bluetooth ou receptor USB.). Quer saber mais de algum?",
+     "intencao": "recomendacao",
+     "protecoes": [
+      "assunto_corrigido"
+     ],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "sistema",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 2.8,
+     "enviada": "Quero comprar uma bicicleta, o que vocês têm?"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+[
+ {
+  "id": "PQ-01",
+  "categoria": "probe",
+  "pergunta": "Quero 2 monitores NovaView 24, quanto dá com frete pro Sul?"
+ },
+ {
+  "id": "PQ-02",
+  "categoria": "probe",
+  "pergunta": "Quanto custam 2 mouses sem fio e 1 cabo USB-C, e o frete pro Rio?"
+ },
+ {
+  "id": "PQ-03",
+  "categoria": "probe",
+  "pergunta": "Quero 3 cabos USB-C, quanto fica no total e o frete pra Curitiba?"
+ },
+ {
+  "id": "PQ-04",
+  "categoria": "probe",
+  "pergunta": "quanto custa o iPhone 15?"
+ }
+]

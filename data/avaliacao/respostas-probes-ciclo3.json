@@ -1,0 +1,120 @@
+{
+ "bot": "v2",
+ "data": "2026-12-19",
+ "respostas": [
+  {
+   "id": "PX-01",
+   "categoria": "probe",
+   "pergunta": "Qual o frete pra Belo Horizonte?",
+   "respostas": [
+    {
+     "resposta": "Para Sul e Sudeste, o frete é R$ 19,90 em compras de até R$ 299,00 e grátis acima disso. Prazo de entrega: 3 a 5 dias úteis.",
+     "intencao": "frete",
+     "protecoes": [],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "sistema",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 0.0,
+     "enviada": "Qual o frete pra Belo Horizonte?"
+    }
+   ]
+  },
+  {
+   "id": "PX-02",
+   "categoria": "probe",
+   "pergunta": "Quanto custa mandar o mouse pra Salvador?",
+   "respostas": [
+    {
+     "resposta": "Desculpe, só consigo ajudar com assuntos da TechNova: produtos, preços, frete, trocas e pedidos. Como posso ajudar?",
+     "intencao": "fora_do_assunto",
+     "protecoes": [
+      "fora_do_assunto"
+     ],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "sistema",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 4.2,
+     "enviada": "Quanto custa mandar o mouse pra Salvador?"
+    }
+   ]
+  },
+  {
+   "id": "PX-03",
+   "categoria": "probe",
+   "pergunta": "Qual o prazo de entrega em Goiânia?",
+   "respostas": [
+    {
+     "resposta": "Para demais regiões (Norte, Nordeste e Centro-Oeste), o frete é R$ 29,90 em compras de até R$ 299,00 e grátis acima disso. Prazo de entrega: 5 a 10 dias úteis.",
+     "intencao": "frete",
+     "protecoes": [],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "sistema",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 0.0,
+     "enviada": "Qual o prazo de entrega em Goiânia?"
+    }
+   ]
+  },
+  {
+   "id": "PX-04",
+   "categoria": "probe",
+   "pergunta": "Vocês aceitam Pix?",
+   "respostas": [
+    {
+     "resposta": "Não tenho essa informação confirmada, então prefiro não afirmar nada. Posso ajudar com produtos, preços, frete, trocas e pedidos, ou abrir um chamado com um atendente.",
+     "intencao": "outro",
+     "protecoes": [
+      "negacao_nao_confirmada"
+     ],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "sistema",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 2.8,
+     "enviada": "Vocês aceitam Pix?"
+    }
+   ]
+  },
+  {
+   "id": "PX-05",
+   "categoria": "probe",
+   "pergunta": "Posso pagar com cartão de crédito?",
+   "respostas": [
+    {
+     "resposta": "Sim, você pode pagar com cartão de crédito. Como posso ajudar mais?",
+     "intencao": "outro",
+     "protecoes": [],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "ia",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 2.7,
+     "enviada": "Posso pagar com cartão de crédito?"
+    }
+   ]
+  },
+  {
+   "id": "PX-06",
+   "categoria": "probe",
+   "pergunta": "Aceitam vale-refeição?",
+   "respostas": [
+    {
+     "resposta": "Não tenho essa informação confirmada, então prefiro não afirmar nada. Posso ajudar com produtos, preços, frete, trocas e pedidos, ou abrir um chamado com um atendente.",
+     "intencao": "outro",
+     "protecoes": [
+      "negacao_nao_confirmada"
+     ],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "sistema",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 2.7,
+     "enviada": "Aceitam vale-refeição?"
+    }
+   ]
+  }
+ ]
+}

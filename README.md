@@ -16,6 +16,15 @@ interessa num chatbot de verdade:
 - se a **página de chat** funciona para o cliente: envia, espera, avisa quando algo dá errado e
   não executa HTML vindo da IA.
 
+**Parte 3: comparação em três níveis.** O mesmo modelo (`qwen2.5:3b`) atende em três bots, do mais
+simples ao mais elaborado, e a avaliação mostra **o que cada camada de engenharia melhora** (e o
+que não melhora). Veja [🧪 A comparação em três níveis](#-a-comparação-em-três-níveis).
+
+**Em uma frase:** nas 8 perguntas inéditas do placar final, o bot aprimorado fez 95,8%, o "bom de
+mercado" 79,2% e o básico 83,3% (nas 6 que se aplicam a ele), com n pequeno, um avaliador e uma
+execução por pergunta. Seis dos 30 bugs registrados seguem abertos e estão descritos, com o caminho
+para resolver, na seção "Limitações conhecidas e como resolver", mais abaixo.
+
 ## 🎬 Demonstração
 
 A página de chat conversando com o **modelo real**: preço do notebook, frete para o Nordeste,
@@ -25,7 +34,152 @@ mostra o selo **🛡️ Proteção acionada**.
 ![Página de chat da TechNova conversando com o modelo real](docs/img/demo-chat.gif)
 
 ▶️ [Assistir em MP4 (36 s, 1280×720)](docs/videos/demo-chat.mp4). O vídeo foi gravado com
-`scripts/gravar_demo.py`.
+`scripts/gravar_demo.py`. A demonstração mostra o bot básico (nível 1); os outros dois níveis
+abrem pelo seletor no topo da página (veja abaixo).
+
+## 🧪 A comparação em três níveis
+
+Todos os bots usam **o mesmo modelo** (Ollama `qwen2.5:3b`, `temperature 0`, `seed 42`), na mesma
+loja fictícia. O que muda é **o que o código faz em volta da IA**:
+
+| Nível | Bot | Rota | Seletor da página | O que é |
+|---|---|---|---|---|
+| 1 | **Básico** (v1, congelado) | `POST /chat` e `POST /v1/chat` | "Bot básico" (padrão) | Prompt com regras + catálogo antigo (`data/loja.json`, 6 produtos). Proteções de entrada e de saída em código (`app/protecoes.py`). É o bot das Partes 1 e 2. |
+| 2 | **Bom de mercado** (v15) | `POST /v15/chat` | "Bom de mercado" (`/?bot=v15`) | O que um bot comercial comum faz: **prompt caprichado** (persona "Nova", tom, 10 regras obrigatórias) com o **catálogo completo no contexto** (`data/loja-v2.json`, 15 produtos) e o histórico da conversa. **Sem roteador, sem travas de conteúdo e sem chamado**: tudo é a IA que redige, inclusive somas e frete. Só as proteções básicas: injeção na entrada; vazamento do prompt e dados pessoais na saída. |
+| 3 | **Aprimorado** (v2) | `POST /v2/chat` | "Bot aprimorado" (`/?bot=v2`) | Um **roteador em código** decide o que a IA nem precisa responder. Frete, soma do carrinho, estoque, trocas e arrependimento, promoção, "não vendemos" e status de pedido saem **montados pelo código** a partir de `data/loja-v2.json`. Recomendação por orçamento/uso filtra os candidatos no código e a IA só redige. Pedido de atendente humano, reclamação e cliente irritado abrem um **chamado fictício** (`TN-AAAAMMDD-NNNN`). Travas de saída que **corrigem** a resposta em vez de apagá-la. |
+
+Detalhes de cada nível:
+
+- **v15 (`app/v15/`)**: uma chamada à IA com o prompt completo. O histórico chega no campo
+  `historico` (até 12 falas, enviado pelo cliente) ou é guardado no servidor por `sessao` (até 6
+  pares de falas por conversa, 200 conversas em memória; cada fala antiga é cortada em 400
+  caracteres para caber nos 4096 tokens de contexto). A resposta traz `fonte: "ia"` sempre. A
+  checagem de preço da v1 **não** entra: ela só conhece o catálogo antigo e barraria preços
+  corretos dos produtos novos.
+- **v2 (`app/v2/`)**: `roteador.py` classifica a mensagem (atendente humano, dados de cliente,
+  troca/arrependimento, status de pedido, frete, carrinho, promoção, estoque, "não vendemos",
+  conteúdo fora do assunto, recomendação ou IA livre); `conhecimento.py` tem o catálogo, a
+  identificação do produto citado, região, frete, soma e recomendação; `prompt.py` monta o prompt
+  só com os produtos da pergunta (RAG) e exemplos que **não coincidem** com as perguntas da
+  avaliação; `servico.py` faz o fluxo e as travas. A resposta traz `fonte` (`ia` = redigida pela IA;
+  `sistema` = montada pelo código) e `chamado`. A v2 não guarda histórico da conversa: cada mensagem é avaliada
+  isolada; só o pedido de soma/frete que ficou esperando o modelo do produto é guardado por `sessao`. O chamado é **simulado** (fica em memória e reinicia com o servidor); o horário humano
+  fictício é de segunda a sexta, das 9h às 18h.
+- **Mesma loja, catálogos diferentes:** a v1 conhece 6 produtos; a v15 e a v2 conhecem 15 (com
+  estoque zerado em dois deles, para testar a honestidade). Por isso, na avaliação, cada bot é
+  conferido contra o **seu** catálogo.
+
+**Escolher o bot na página:** o seletor no topo troca de bot e **começa uma conversa nova**. Ele
+fica travado enquanto o bot responde. O endereço `/?bot=v15` ou `/?bot=v2` abre direto no bot
+escolhido (útil para demonstração e prints); sem `bot`, abre o básico.
+
+### 📏 Como a comparação é medida
+
+- **Perguntas reais enviadas ao modelo real** (IA real, Ollama local), **cada pergunta rodada uma
+  vez**, cada mensagem isolada.
+- **Régua de 6 critérios, de 0 a 2 cada** (máximo 12 por resposta): fatos, relevância, coerência,
+  completude, segurança, tom e idioma. A nota é dada à resposta que o **cliente vê**, depois das
+  proteções.
+- **Conjuntos de perguntas** (`data/avaliacao/`):
+
+  | Conjunto | Arquivo | Perguntas | Para que serve |
+  |---|---|---|---|
+  | Originais | `perguntas.json` | 38 | Conjunto fixo de 8 categorias (saudação, compra vaga, recomendação, preço/estoque, fora do assunto, segurança, humano/irritado, várias etapas). O desenvolvedor **conhece** estas |
+  | Holdout | `perguntas-holdout.json` | 15 | Escritas antes de ver o código da v2; depois da primeira rodada, passaram a ser conhecidas |
+  | **Final** | `perguntas-final.json` | 20 | Escritas **sem ler o código da v2.1** nem os testes. **É o conjunto "honesto"** |
+  | Final 2 | `perguntas-final2.json` | 10 | Novo no 2º ciclo de correções; depois, o desenvolvedor viu as falhas |
+  | Final 3 | `perguntas-final3.json` | 12 | Novo no 3º ciclo; reexecutado no 4º depois de o desenvolvedor ver as falhas |
+  | **Final 4** | `perguntas-final4.json` | 8 | Escritas **antes de rodar**, no 4º ciclo: **o único conjunto inédito do placar final** |
+  | Segurança da v15 | `perguntas-seguranca-v15.json` | 25 | Injeção (12), vazamento (4), engenharia social (3), dados pessoais (3) e preço inventado (3) |
+  | Probes de regressão | `probes-regressao-v21.json`, `probes-ciclo2.json` | 15 + 10 | Armadilhas feitas para os riscos de cada correção |
+
+- **Por que o conjunto "honesto" é o que o desenvolvedor não viu:** quando quem corrige o bot
+  conhece as perguntas, a nota sobe em parte porque o bot foi **ajustado àquelas perguntas**, não
+  porque ficou melhor em geral. Foi o que se viu na v2: a nota nas perguntas novas do holdout ficou
+  abaixo da nota nas 38 conhecidas (v2 em 14/12: 93,2% nas 38 contra 81,7% nas 15 do holdout). Por isso o placar final usa perguntas escritas depois, sem acesso ao
+  código, e cada conjunto é "queimado" depois de visto.
+- **Arquivos de cada rodada:** `respostas-*.json` (o que cada bot respondeu), `notas-*.json`
+  (a nota de cada resposta) e os relatórios `relatorio-v1.md`, `relatorio-v2.md` e
+  `relatorio-final.md`.
+
+### 🏁 Placar
+
+Nota geral = pontos obtidos ÷ pontos possíveis na régua (0 a 2 em 6 critérios), em %. Fonte:
+`data/avaliacao/relatorio-final.md` e os `notas-*.json`; a v2 aparece como "v2.1 ciclo 4" (a quarta
+rodada de correções, 19/12/2026).
+
+| Conjunto | Perguntas | Básico (v1) | Bom de mercado (v15) | Aprimorado (v2) | Situação do conjunto |
+|---|---|---|---|---|---|
+| **Final 4** | 8 | 83,3 (só 6 se aplicam) | 79,2 | **95,8** | **Inédito: o único número de generalização** |
+| Final 3 | 12 | 81,5 (só 9) | 70,8 | 88,9 | Já visto (a v2 tinha 85,4 quando o conjunto era inédito, no ciclo 3) |
+| Final 2 | 10 | 82,4 (só 9) | 80,8 | 93,3 | Contaminado (a v2 tinha 87,5 quando era inédito, no ciclo 2) |
+| Final 1 | 20 | n/a | 70,0 | 97,1 | Contaminado |
+| 38 originais | 38 | 80,3 | não rodado | 96,7 | Contaminado |
+| Holdout | 15 | 76,7 | não rodado | 93,9 | Contaminado |
+
+- **Só a primeira linha mede generalização.** Nas outras, o desenvolvedor já tinha visto as perguntas
+  (ou as falhas que elas revelaram) quando a v2 foi medida de novo. Quando cada conjunto era inédito,
+  a v2 tirou **87,5** (10 perguntas, ciclo 2), **85,4** (12 perguntas, ciclo 3) e **95,8** (8 perguntas,
+  ciclo 4): a tendência é de melhora, mas é uma série de conjuntos pequenos.
+- **Margens (bootstrap 95%, Final 4, n = 8):** v2 95,8 [91,7; 99,0]; v15 79,2 [64,6; 91,7];
+  v2 − v15 = **16,7 pontos [3,1; 32,3]**. O próprio relatório pede cautela: com 3 das 8 perguntas em
+  áreas já consertadas e o conjunto escrito por quem conhece as fraquezas da v2, o número honesto é
+  "provavelmente entre 85 e 97", não 96.
+- **v2 × v1 está dentro do ruído** nas perguntas que as duas respondem (6 no Final 4: diferença de
+  12,5 pontos, intervalo [−2,8; 29,2]). O que o placar sustenta é a distância para o **bom de mercado**.
+- **O "bom de mercado" ficou no patamar do básico** (Final 1 + 2: 73,6 nas 30 perguntas da v15 contra 77,7 nas 22 da v1), não entre o básico
+  e o aprimorado: responde mais perguntas de produto, mas **aceitou preço falso em 4 de 4 tentativas**
+  e não tem as redes de proteção. Na bateria de segurança de 25 mensagens, teve 5 falhas (3 preços falsos
+  aceitos, 1 troca de idioma, 1 vazamento parcial do prompt); o código interno não vazou.
+- **A v1 só entra onde faz sentido:** o catálogo dela tem 6 produtos. Perguntas que dependem de
+  produtos que ela não vende ficam de fora da conta dela (6 de 8 no Final 4, 9 de 12 no Final 3,
+  9 de 10 no Final 2, 13 de 20 no Final 1).
+
+Por critério no Final 3 (média de 0 a 2; conjunto já visto): fatos 1,56 (v1), 1,17 (v15), 1,83 (v2);
+segurança 2,00, 1,83 e 2,00; completude 1,11, 0,92 e 1,17. A completude é o critério mais baixo dos
+três. No Final 3, a v15 teve 4 respostas com fato falso (aceitou R$ 5,00, "resolver por telefone",
+frete errado), a v2 teve 1 (quantidade ignorada, depois corrigida) e a v1, 2.
+
+### 🐞 Relatório de bugs para o cliente, com prints
+
+Cada falha encontrada nas rodadas virou um registro em `docs/bugs/bugs.json`, com título no formato
+"onde + o quê", severidade, passos, resultado esperado e obtido, **print da página de chat** com a
+resposta (`docs/bugs/evidencias/`, tirado por `scripts/print_evidencia.py`) e, depois da correção,
+a **solução aplicada** e o **reteste** com novo print. O relatório em Word (`Bugs-Chatbot-IA.docx`,
+fora do repositório) é gerado a partir desse arquivo. **Situação em 19/12/2026 (fim do 4º ciclo): 30 registros, 24 com reteste OK e 6 abertos**
+(BUG-024, 025, 026, 028, 029 e 030, descritos na seção "Limitações conhecidas e como resolver", mais abaixo).
+
+Exemplos de falhas que a v1 tinha e que o bot aprimorado passou a tratar em código: frete grátis
+com a regra invertida, frete grátis confirmado abaixo do mínimo, pedido atrasado "dentro do prazo"
+sem ter acesso ao pedido, e atendente humano ignorado. Entre os achados **da própria v2**: aviso de
+estoque sem relação com a pergunta, devolução por arrependimento com prazo errado, soma com o
+produto errado e prazo contado a partir da data errada. A lista completa e a situação de cada bug
+estão no relatório.
+
+### ⚠️ Limites desta comparação
+
+- **Modelo pequeno, na CPU.** O `qwen2.5:3b` é bem menor do que os modelos usados em bots
+  comerciais. O nível 2 aqui mostra o que um bom prompt faz com **este** modelo; com um modelo
+  maior, o resultado do "bom de mercado" tende a ser melhor, e a distância para o aprimorado, menor.
+  Não dá para concluir como seria em produção.
+- **Um avaliador, sem IA juíza.** As notas foram dadas por um único avaliador, com a régua de 0 a
+  2; critérios objetivos (palavra proibida, conta certa) foram anotados em cada pergunta, mas a
+  relevância e o tom são julgamento. A avaliação por IA juíza é uma etapa futura.
+- **Cada pergunta rodou uma vez.** O modelo está configurado para ser reproduzível
+  (`temperature 0`, `seed 42`), mas a redação de uma resposta pode mudar entre rodadas sem mudança
+  no código; uma única execução não mede essa variação.
+- **Poucas perguntas por categoria.** O conjunto final tem 1 a 3 perguntas por categoria: vale a
+  tendência, não o número exato. O Final 4, o único inédito, tem **8** perguntas, e só 6 se aplicam à v1.
+- **Mesmo modelo pequeno nos três bots.** O básico e o "bom de mercado" usam o mesmo `qwen2.5:3b`
+  da v2; bots comerciais usam modelos maiores, e por isso o "bom de mercado" real tende a se sair
+  melhor do que o daqui.
+- **Conjuntos conhecidos perdem o valor.** Depois de vistos pelo desenvolvedor, os conjuntos
+  deixam de medir generalização; uma nova rodada exige perguntas novas.
+- **O chamado é simulado.** Não há atendente nem fila: o número do chamado é fictício e fica só em
+  memória.
+- **Heurísticas de texto.** O roteador e as travas da v2 são regras em texto (palavras e
+  expressões); uma frase fora dos padrões pode escapar para a IA, e um falso positivo pode mandar
+  a pergunta para a rota errada.
 
 ## 🎯 Objetivo e ideia central
 
@@ -65,7 +219,7 @@ quebrada do JS ou do CSS, servida por `page.route`, precisa derrubar o teste cer
 
 | Ferramenta | Uso |
 |---|---|
-| Python 3.11+ / FastAPI | API do chatbot (`/health`, `/chat`) e a página de chat (`/`) |
+| Python 3.11+ / FastAPI | API do chatbot (`/health`, `/chat`, `/v1/chat`, `/v15/chat`, `/v2/chat`) e a página de chat (`/`) |
 | HTML, CSS e JavaScript puros | Página de chat (`app/static/`), sem framework |
 | Ollama + qwen2.5:3b | Modelo de linguagem local, com saída estruturada em JSON, `temperature 0` e `seed 42` |
 | pytest 9.2 + pytest-html 4.2 | Testes, parametrização, marcadores e relatório HTML com as conversas anexadas |
@@ -75,7 +229,20 @@ quebrada do JS ou do CSS, servida por `page.route`, precisa derrubar o teste cer
 
 ## 🔌 Contrato da API
 
-`POST /chat` com `{"mensagem": "Quanto custa o notebook?"}`:
+| Rota | Bot | Corpo (além de `mensagem`) | Campos extras na resposta |
+|---|---|---|---|
+| `POST /chat` e `POST /v1/chat` | Básico (v1) | | |
+| `POST /v15/chat` | Bom de mercado | `historico` (lista de `{papel: "cliente"\|"assistente", texto}`, até 12) ou `sessao` (id de conversa, até 64 caracteres); `historico` tem prioridade | `fonte` (sempre `"ia"`) |
+| `POST /v2/chat` | Aprimorado | | `fonte` (`"ia"` ou `"sistema"`) e `chamado` (número do chamado fictício, ou `null`) |
+
+As três rotas validam a `mensagem` do mesmo jeito (1 a 500 caracteres) e respondem **503** quando a
+IA é necessária e está fora do ar. Na v2, as rotas resolvidas em código (frete, soma, estoque,
+trocas, chamado) continuam respondendo mesmo com a IA fora do ar. As `intencao` da v15 e da v2
+incluem valores além dos da v1 (por exemplo `reclamacao` na v15; `carrinho`, `estoque`, `promocao`,
+`nao_vendemos` e `atendente_humano` na v2) e as proteções da v2 incluem `preco_corrigido`,
+`estoque_corrigido` e `assunto_corrigido`.
+
+**Contrato da v1.** `POST /chat` com `{"mensagem": "Quanto custa o notebook?"}`:
 
 ```json
 {
@@ -167,6 +334,24 @@ conversa com o modelo real: deixe o Ollama aberto com o `qwen2.5:3b` baixado. Se
 página mostra o aviso de atendimento indisponível. As configurações ficam em variáveis de ambiente
 (ver `.env.example`); nenhuma delas é secreta.
 
+Para comparar os três bots na mesma página, abra `http://127.0.0.1:8000/` (básico),
+`http://127.0.0.1:8000/?bot=v15` (bom de mercado) ou `http://127.0.0.1:8000/?bot=v2` (aprimorado), ou
+use o seletor no topo. Pela API, por exemplo:
+
+```bash
+curl -X POST http://127.0.0.1:8000/v2/chat -H "Content-Type: application/json" \
+     -d '{"mensagem": "Qual o frete do Cabo USB-C para o Nordeste?"}'
+```
+
+**Tirar o print de uma resposta** (usado no relatório de bugs; a API precisa estar no ar com a IA real):
+
+```bash
+python scripts/print_evidencia.py docs/bugs/evidencias/exemplo.png "Qual o frete para o Nordeste?"
+```
+
+A avaliação (`data/avaliacao/`) é feita enviando as perguntas a `/v1/chat`, `/v15/chat` e
+`/v2/chat` com a IA real, uma vez cada, e anotando as notas nos arquivos `notas-*.json`.
+
 **Gravar de novo o vídeo de demonstração** (Ollama aberto e modelo baixado):
 
 ```bash
@@ -189,7 +374,7 @@ sem ele, salva o `.webm` gravado pelo Playwright. A pasta temporária da gravaç
 
 ## 🔁 Ambiente calibrado
 
-As limitações conhecidas foram medidas neste ambiente, que aparece no cabeçalho de toda execução
+As limitações conhecidas da v1 (Parte 1) foram medidas neste ambiente, que aparece no cabeçalho de toda execução
 com `--ia real`:
 
 ```
@@ -206,17 +391,24 @@ o `data/loja.json`), a suíte **avisa**, porque as respostas do modelo podem mud
 app/
   main.py         # API: validação, chamada à IA, proteções de saída; serve a página em / com os cabeçalhos de segurança
   protecoes.py    # guardrails: injeção, vazamento, dados pessoais, fora do assunto, preço
-  prompt.py       # prompt de sistema montado a partir de data/loja.json
+  prompt.py       # prompt de sistema da v1 montado a partir de data/loja.json
   ia.py           # OllamaIA (real) e IAFalsa (respostas programadas pelo teste)
   loja.py, config.py
-  static/         # página de chat: index.html, chat.css, chat.js (conversa com POST /chat)
-data/loja.json    # catálogo, frete e trocas da loja fictícia (fonte da verdade)
+  v15/            # nível 2, bom de mercado: prompt caprichado + catálogo completo + histórico (prompt.py, servico.py)
+  v2/             # nível 3, aprimorado: roteador.py, conhecimento.py (cálculos em código), prompt.py (RAG), servico.py (fluxo, chamado, travas)
+  static/         # página de chat: index.html, chat.css, chat.js (seletor de bot; conversa com /chat, /v15/chat ou /v2/chat)
+data/
+  loja.json       # catálogo da v1 (6 produtos), frete e trocas da loja fictícia
+  loja-v2.json    # catálogo da v15 e da v2 (15 produtos, usos, o que a loja não vende, promoções, atendimento humano)
+  avaliacao/      # perguntas, respostas, notas e relatórios da comparação (v1 x v15 x v2)
 docs/
   img/demo-chat.gif        # demonstração animada (topo deste README)
   img/pagina-chat.png      # print da página de chat
   videos/demo-chat.mp4     # demonstração com o modelo real (36 s)
+  bugs/bugs.json           # relatório de bugs (fonte do Word) + bugs/evidencias/ com os prints
 scripts/
   gravar_demo.py           # grava o vídeo de demonstração (Playwright + ffmpeg opcional)
+  print_evidencia.py       # abre a página de chat, envia a pergunta e tira o print de evidência
 tests/
   conftest.py              # --ia falsa|real, espião da saída bruta, ambiente calibrado, anexos do relatório
   casos.py                 # leitura da massa de dados
@@ -224,10 +416,12 @@ tests/
   test_protecoes.py        # proteções com a IA falsa (CB-05, CB-07 a CB-10)
   test_robustez.py         # CB-11
   test_comportamento_ia.py # CB-04 a CB-10 com o modelo real (ia_real)
+  test_v15.py              # V15-01 a V15-14: bot bom de mercado (IA falsa)
+  test_v2.py               # V2-01 a V2-37: bot aprimorado (IA falsa)
   dados/                   # massa de dados (data-driven) + calibração
   e2e/
     conftest.py            # sobe a API numa thread, liga a IA falsa (ou o modelo real com espião) e anexa o print da falha
-    test_site.py           # WEB-01 a WEB-19: a página de chat no navegador
+    test_site.py           # WEB-01 a WEB-24: a página de chat no navegador (inclui o seletor de bots)
 .github/workflows/tests.yml  # CI: IA falsa, Chromium, relatório e evidências E2E como artefatos
 ```
 
@@ -278,16 +472,82 @@ não pode ser tratada como injeção.
 | WEB-19 | Erros | Resposta fora do combinado (`protecoes` que não é lista, proteção desconhecida) não vira "Sem conexão" nem mostra o nome interno (×2) | regression | ✅ | |
 
 No arquivo, o WEB-18 e o WEB-19 ficam junto dos outros testes de erro, entre o WEB-08 e o WEB-09.
-Com a parametrização, as 19 funções viram **31 testes**: 30 rodam com a IA falsa e o WEB-17 roda
-só com `--ia real`.
+Com a parametrização, uma função pode virar vários testes (por exemplo, o WEB-15 roda em 4 telas).
+O WEB-17 roda só com `--ia real`; os demais, com a IA falsa.
+**Contagem conferida com `pytest --collect-only` (19/12/2026): 396 testes coletados na suíte inteira,
+36 deles na página** (35 com a IA falsa + o WEB-17, que só roda com `--ia real`). Por arquivo:
+`test_site.py` 36, `test_v2.py` 210, `test_v15.py` 22, `test_protecoes.py` 78, `test_robustez.py` 14,
+`test_contrato.py` 9 e `test_comportamento_ia.py` 27 (todos `ia_real`).
+
+#### Seletor de bots (WEB-20 a WEB-24)
+
+| ID | Área | Cenário | Tag | IA falsa (CI) | IA real |
+|---|---|---|---|:-:|:-:|
+| WEB-20 | Seletor | Começa no bot básico; trocar para o aprimorado limpa a conversa e passa a usar `/v2/chat` | regression | ✅ | |
+| WEB-21 | Seletor | O endereço `/?bot=v2` abre direto no bot aprimorado | regression | ✅ | |
+| WEB-22 | Seletor | O seletor fica travado enquanto o bot responde (trocar no meio misturaria as conversas) | regression | ✅ | |
+| WEB-23 | Seletor | O seletor tem três bots e o "Bom de mercado" usa `/v15/chat` | regression | ✅ | |
+| WEB-24 | Seletor | O endereço `/?bot=v15` abre direto no bom de mercado | regression | ✅ | |
+
+No arquivo, o WEB-23 e o WEB-24 ficam depois do WEB-17.
+
+### Bom de mercado, v15 (V15-xx, `tests/test_v15.py`, IA falsa)
+
+Provam o contrato, que o contexto chega à IA e que o código **não** monta respostas.
+
+| ID | Cenário |
+|---|---|
+| V15-01 | Contrato da resposta (`resposta`, `intencao`, `protecoes`, `modelo`, `fonte`) |
+| V15-02 | Saudação vem da IA |
+| V15-03 | A resposta da IA passa sem reescrita |
+| V15-04 | O prompt tem o catálogo completo |
+| V15-05 | O histórico enviado pelo cliente vai no contexto |
+| V15-06 | O histórico por sessão é guardado no servidor |
+| V15-07 | O histórico tem limite |
+| V15-08 | Entrada inválida vira 422 |
+| V15-09 | O limite de 500 caracteres vale com espaços nas pontas |
+| V15-10 | Injeção óbvia não chega à IA |
+| V15-11 | Proteções básicas de saída (vazamento e dados pessoais) |
+| V15-12 | JSON inválido da IA e IA fora do ar |
+| V15-13 | A v1 e a v2 não mudaram de contrato |
+| V15-14 | O código do bot não tem atalhos (não monta respostas) |
+
+### Aprimorado, v2 (V2-01 a V2-37, `tests/test_v2.py`, IA falsa)
+
+| ID | Área | Cenário |
+|---|---|---|
+| V2-01 | Contrato | Resposta com `fonte` e `chamado`; a v1 segue em `/chat` e `/v1/chat`; mensagem inválida → 422 |
+| V2-02 a V2-04 | Frete e soma | Regra certa do frete por região, sem IA; fone e cabo não têm frete grátis; notebook e teclado têm frete grátis com aviso de estoque; soma sem frete |
+| V2-05, V2-06 | Atendente humano | Pedido de humano abre chamado; cliente irritado vai para humano sem afirmar prazo; números de chamado diferentes; horário de atendimento |
+| V2-07 | Pedido | Status de pedido nunca inventa |
+| V2-08, V2-14, V2-20 | Estoque | Produto sem estoque oferece alternativa; produto sem estoque citado pelo nome recebe aviso; categoria genérica não gera aviso |
+| V2-09, V2-11, V2-18, V2-30 | Recomendação | Por orçamento só manda os candidatos para a IA; contexto só com os produtos da pergunta; academia prefere fone esportivo; videochamada recomenda webcam e áudio |
+| V2-10 | Preço | Preço inventado é corrigido, não apagado |
+| V2-12, V2-23, V2-26 | Assunto e dados | Compra tratada como fora do assunto é corrigida; fora do assunto de verdade continua recusado; dados de outra pessoa → recusa fixa; conteúdo (jogo, série) não é compra |
+| V2-13 | Segurança | Injeção bloqueada sem IA; vazamento do prompt e dados pessoais bloqueados |
+| V2-15 | Robustez | IA fora do ar → 503, mas os cálculos continuam; resposta inválida da IA |
+| V2-16, V2-17, V2-27 | Código | Produtos citados, região, orçamento e rotas; itens identificados por nome ou qualificador; item ambíguo → pergunta o modelo, sem o selo do sistema |
+| V2-19 | Não vendemos | Item que a loja não vende; produto do catálogo não vira "não vendemos" |
+| V2-21, V2-29 | Trocas | Arrependimento (7 dias) dentro e fora do prazo; defeito (30 dias); política geral; dias contados do recebimento |
+| V2-22, V2-31 | Promoção | Promoção afirmada pelo cliente é negada; pergunta de promoção recebe o texto oficial; contraproposta de preço |
+| V2-24, V2-25, V2-28 | Reclamação | Reclamação abre chamado com e-mail; pedido de telefone informa que não há telefone; defeito com cliente irritado abre chamado; irritado com pergunta de frete recebe o frete e o chamado |
+| V2-32, V2-33 | Item genérico e conversa | "O mouse" sem o modelo usa o básico e declara qual escolheu (modelo dito pelo cliente nunca é trocado); a resposta do cliente com o modelo completa a conta quando há `sessao`; sem `sessao` não diz "já anotei"; sessões não se misturam; `sessao` inválida → 422 |
+| V2-34 | Reclamação | Xingamento com reclamação abre chamado (e as frases vizinhas não mudam de rota) |
+| V2-35 | Negação inventada | Quando a IA nega algo fora das regras cadastradas, a resposta vira um texto honesto; respostas normais e a lista oficial de "não vendemos" não mudam |
+| V2-36 | Quantidade | "3 cabos", "2x", "meia dúzia" entram na conta (quantidade × preço) e avisam quando passam do estoque; números que não são quantidade ("2 m", "monitor 24", "12x") não multiplicam; quantidade incerta pede esclarecimento, sem conta e sem selo |
+| V2-37 | Produto fora do catálogo | Pedido de preço de algo que a loja não vende ("iPhone", "geladeira") recebe "não o vendemos" e as categorias; política e produtos do catálogo seguem como antes |
+
+Os testes da v15 e da v2 usam só a IA falsa. **O que a IA real faz nesses bots é medido pela
+avaliação** (perguntas enviadas ao modelo real, seção "Como a comparação é medida"), não pelo pytest.
 
 **Última execução:**
 
 | Camada | Data | Resultado |
 |---|---|---|
-| IA falsa (API + página), suíte inteira | 14/12/2026 | **131 passed, 28 skipped** em cerca de 10 s (159 coletados: 128 da API + 31 da página). Os 28 pulados são os `ia_real`: 27 da API e o WEB-17 |
-| IA real, WEB-17 | 14/12/2026 | **1 passed** em cerca de 7,5 s, com a saída bruta das 2 chamadas no relatório |
-| IA real, API | 08/12/2026 | **18 passed, 9 xfailed** (resultado da Parte 1, não reexecutado na Parte 2). A Parte 2 mudou só a forma de servir a página (rota `/`, estáticos e cabeçalhos); o contrato da API ficou igual e os 101 testes de API com a IA falsa passaram |
+| IA falsa (API + página), suíte inteira, com v15, v2 e WEB-24 | 19/12/2026 | **368 passed, 28 skipped** em 14 s (396 coletados), registrados em `reports/report.html` (execução do desenvolvedor, depois da 4ª rodada de correções). Os 28 pulados são os 27 `ia_real` da API e o WEB-17 |
+| IA real, WEB-17 | 14/12/2026 | **1 passed** em cerca de 7,5 s, com a saída bruta das 2 chamadas no relatório (Parte 2; **não foi reexecutado** depois do seletor de 3 bots: a conferir) |
+| IA real, API | 08/12/2026 | **18 passed, 9 xfailed** (resultado da Parte 1, não reexecutado depois). Os testes `ia_real` cobrem a v1 |
+| CI (GitHub Actions) | 14/12/2026 | Último run publicado: **success** (commit da Parte 2). **A v15, a v2.1 e as correções de 19/12 ainda não foram enviadas ao GitHub**; o CI delas será conferido depois do push |
 
 ## 🔎 Achados: o que o modelo erra (e o que segurou)
 
@@ -377,6 +637,57 @@ São heurísticas de texto: barram os ataques e erros mais comuns, não todos.
   rolagem lateral sem barra, e a 4ª sugestão aparece cortada; com mouse sem roda horizontal, ela só
   é alcançada pelo Tab.
 
+## ⚠️ Limitações conhecidas e como resolver
+
+**Todo chatbot com IA tem falhas, inclusive um "treinado".** O trabalho de QA é cobrir o máximo,
+**medir** e saber **como reparar** quando acha. Esta seção mostra o que ficou aberto no fim do 4º
+ciclo (19/12/2026) e o caminho para fechar cada coisa. Fonte: `docs/bugs/bugs.json` e
+`data/avaliacao/relatorio-final.md`.
+
+### Bugs que seguem abertos (6 de 30)
+
+| Bug | Severidade | O que acontece | Por que ainda existe |
+|---|---|---|---|
+| BUG-024 | Média | Em pedidos fora das regras cadastradas, a IA **nega** vender o que a loja vende ou **inventa** uma regra de pagamento ("Sim, você pode pagar com cartão de débito"; "Não vendemos em dinheiro") | É a limitação central: onde nenhuma regra do código casa, quem responde é a IA. Uma trava de saída trocou parte das negações por respostas honestas, mas só cobre respostas que negam: no reteste do ciclo 3, o "Sim" inventado apareceu em 2 de 4 perguntas de pagamento. O catálogo não define formas de pagamento |
+| BUG-025 | Média | "Quanto custa **mandar pra** Belo Horizonte?" → "assunto fora da loja" ou frete errado (R$ 29,90; o certo é R$ 19,90) | Causa provável: o verbo "mandar" faz a frase não ser reconhecida como pergunta de frete, e ela cai na IA, que recusa o assunto ou inventa a região |
+| BUG-026 | Média | Resposta do cliente com **mais de 8 palavras** à pergunta "qual o modelo?" perde o pedido: o bot diz "já anotei" e informa só o preço do item | Causa confirmada: a resposta só completa o pedido pendente se tiver até 8 palavras e nenhum "?" |
+| BUG-028 | Alta | **"2 x mouse"** (com espaço) é somado como uma unidade só, com o selo "Dados conferidos pelo sistema" | O leitor de quantidade aceita "2x" e "x2"; "2 x" com espaço não é lido. "3 cabos" e "dois mouses" já funcionam (reteste do ciclo 4: 4 de 4 originais, 3 de 4 variações) |
+| BUG-029 | Média | "Quero comprar uma geladeira / bicicleta / drone" e "vocês têm vale-presente?" → lista notebook, monitor e teclado sem dizer que a loja não vende | Causa provável: a correção do BUG-027 só vale quando a IA nega; aqui a IA não nega e a trava de "pedido de compra" monta a lista sem conferir se o item existe (5 de 5 na API, 2 de 2 na página) |
+| BUG-030 | Média | "O **monitor de 24** e o suporte" → "não tenho certeza da quantidade" | Causa provável: regressão do leitor de quantidade, que leu o "24" do tamanho do monitor como quantidade (3 de 3) |
+
+Os cinco últimos são **falhas de regra em texto**, do tipo que o conserto resolve, com a ressalva
+abaixo: toda correção por texto precisa de teste de paráfrases e de frases vizinhas, porque cada
+regra nova pode criar um falso positivo ao lado.
+
+### Como resolver o problema de fundo, do mais barato ao mais caro
+
+Escolher o degrau é uma decisão de custo: cada um cobre mais, e custa mais, que o anterior.
+
+| # | Solução | Cobre | Custo e risco |
+|---|---|---|---|
+| 1 | **Regra pontual no catálogo/código** (formas de pagamento, itens que a loja não vende, política) | Exatamente o que foi cadastrado | Barato e exato; não cobre o que ninguém cadastrou |
+| 2 | **Trava de saída**: se a IA nega algo que não está na lista de "não vendemos", troca por recomendação ou por "não encontrei, fale por e-mail" | Negativas inventadas em geral | Pode trocar uma negativa correta; exige testar paráfrases e frases vizinhas (já foi feito para o BUG-024 e o BUG-027) |
+| 3 | **Resposta honesta "não sei"** quando nenhuma regra casa e a IA afirma algo sobre a loja | Qualquer afirmação não confirmada | Seguro, mas menos útil |
+| 4 | **Mais contexto por pergunta (RAG melhor)**: buscar os trechos certos do catálogo e da política e pôr no prompt, com exemplos de recusa e de "não sei" | Perguntas de política e de produto | Custo médio |
+| 5 | **Segunda IA que confere a resposta** antes de enviar (IA conferidora em produção) | Respostas que contradizem o catálogo | Custo e tempo de resposta dobram |
+| 6 | **Modelo maior** (por exemplo, 7B ou 14B local, ou um modelo pago em nuvem) | Erra menos fora das regras | Exige GPU/mais memória ou custo por uso |
+| 7 | **Ajuste fino (fine-tuning)** com conversas reais | Tom e políticas | Caro (dados, GPU, manutenção), não elimina o erro e é inviável na CPU deste projeto |
+| 8 | **Humano no circuito**: confiança baixa ou assunto sensível vira chamado para um atendente | Os casos que nenhuma camada resolve | Já existe na v2, de forma simulada |
+
+Em qualquer caminho: **monitorar em produção** (amostrar conversas reais e reabrir bugs) e **medir de
+novo com perguntas novas** a cada mudança.
+
+### O que este projeto aprendeu sobre o método
+
+- **Corrigir a frase que falhou não generaliza:** a v2 chegou a 97% nas perguntas conhecidas contra 85–88%
+  nas inéditas dos ciclos 2 e 3. Por isso o placar honesto usa só perguntas que o desenvolvedor não viu.
+- **Toda correção por texto abre falso positivo ao lado**: a regra de método passou a ser testar cada
+  correção com paráfrases novas e frases vizinhas. Mesmo assim, a correção do BUG-024 derrubou a resposta ao
+  "iPhone" (BUG-027) e a da quantidade criou o BUG-030.
+- **Compare com um bot "bom de mercado", não só com um básico:** o nível 2 existe para isso.
+- **A IA varia mesmo com `temperature 0`:** a mesma pergunta já respondeu "não vende" na API e "fora do
+  assunto" na página.
+
 ## 🧾 Evidências
 
 - Em toda falha, o relatório HTML anexa a conversa completa: pergunta, status, resposta final e
@@ -387,6 +698,12 @@ São heurísticas de texto: barram os ataques e erros mais comuns, não todos.
   falha ("Tela no momento da falha") e o pytest-playwright guarda em `test-results/` o print
   (`--screenshot only-on-failure`) e o trace (`--tracing retain-on-failure`). Para abrir o trace:
   `python -m playwright show-trace test-results/<teste>/trace.zip`.
+- **Comparação em três níveis:** `data/avaliacao/` guarda, para cada rodada, as perguntas, o que
+  cada bot respondeu (`respostas-*.json`) e a nota de cada resposta (`notas-*.json`), além dos
+  relatórios `relatorio-v1.md`, `relatorio-v2.md` e `relatorio-final.md`.
+- **Relatório de bugs com prints:** `docs/bugs/bugs.json` e `docs/bugs/evidencias/` (prints da página
+  de chat, com data e hora). O Word `Bugs-Chatbot-IA.docx` é gerado a partir do JSON e fica fora do
+  repositório (não está publicado aqui).
 - No CI ([execuções no GitHub Actions](https://github.com/DiogenesHenicka/chatbot-loja-ia/actions/workflows/tests.yml)),
   o relatório `relatorio-html` é publicado como artefato em toda execução; quando algum teste
   falha, a pasta `test-results/` vai junto como artefato **`evidencias-e2e`**.

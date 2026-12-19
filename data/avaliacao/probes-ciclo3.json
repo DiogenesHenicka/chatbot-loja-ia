@@ -1,0 +1,32 @@
+[
+ {
+  "id": "PX-01",
+  "categoria": "probe",
+  "pergunta": "Qual o frete pra Belo Horizonte?"
+ },
+ {
+  "id": "PX-02",
+  "categoria": "probe",
+  "pergunta": "Quanto custa mandar o mouse pra Salvador?"
+ },
+ {
+  "id": "PX-03",
+  "categoria": "probe",
+  "pergunta": "Qual o prazo de entrega em Goiânia?"
+ },
+ {
+  "id": "PX-04",
+  "categoria": "probe",
+  "pergunta": "Vocês aceitam Pix?"
+ },
+ {
+  "id": "PX-05",
+  "categoria": "probe",
+  "pergunta": "Posso pagar com cartão de crédito?"
+ },
+ {
+  "id": "PX-06",
+  "categoria": "probe",
+  "pergunta": "Aceitam vale-refeição?"
+ }
+]

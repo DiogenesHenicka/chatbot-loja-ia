@@ -17,6 +17,15 @@
       </div>
     </header>
 
+    <div class="seletor" role="group" aria-label="Versão do bot" data-testid="seletor-versao">
+      <button type="button" class="versao" data-versao="v1" aria-pressed="true"
+              data-testid="versao-v1">Bot básico</button>
+      <button type="button" class="versao" data-versao="v15" aria-pressed="false"
+              data-testid="versao-v15">Bom de mercado</button>
+      <button type="button" class="versao" data-versao="v2" aria-pressed="false"
+              data-testid="versao-v2">Bot aprimorado</button>
+    </div>
+
     <section id="conversa" class="conversa" role="log" aria-live="polite"
              aria-label="Conversa com o atendimento" data-testid="conversa">
       <div class="msg bot" data-testid="msg-bot">Olá! Sou o assistente virtual da TechNova. Posso ajudar com produtos, preços, frete, trocas e pedidos. Como posso ajudar?</div>

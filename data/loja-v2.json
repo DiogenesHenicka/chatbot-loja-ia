@@ -1,0 +1,306 @@
+{
+  "nome": "TechNova",
+  "descricao": "Loja online fictícia de eletrônicos e acessórios.",
+  "atendimento": "Segunda a sexta, das 9h às 18h, pelo chat ou pelo e-mail atendimento@technova.exemplo",
+  "atendimento_humano": {
+    "dias_uteis": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "abre": 9,
+    "fecha": 18,
+    "email": "atendimento@technova.exemplo"
+  },
+  "categorias": {
+    "notebook": "Notebooks",
+    "monitor": "Monitores",
+    "teclado": "Teclados",
+    "mouse": "Mouses",
+    "audio": "Fones e áudio",
+    "camera": "Webcams",
+    "acessorio": "Cabos e acessórios",
+    "vestivel": "Relógios e pulseiras"
+  },
+  "produtos": [
+    {
+      "sku": "TN-NB-01",
+      "nome": "Notebook NovaBook 14",
+      "categoria": "notebook",
+      "preco": 3499.0,
+      "estoque": 12,
+      "usos": [
+        "trabalho",
+        "estudo"
+      ],
+      "descricao": "Tela de 14 polegadas, 16 GB de RAM, SSD de 512 GB.",
+      "termos": [
+        "notebook",
+        "laptop",
+        "computador"
+      ]
+    },
+    {
+      "sku": "TN-NB-07",
+      "nome": "Notebook NovaBook Lite 15",
+      "categoria": "notebook",
+      "preco": 2299.0,
+      "estoque": 5,
+      "usos": [
+        "estudo",
+        "trabalho"
+      ],
+      "descricao": "Tela de 15,6 polegadas, 8 GB de RAM, SSD de 256 GB. Bom para estudo e tarefas do dia a dia.",
+      "termos": [
+        "notebook",
+        "laptop",
+        "computador"
+      ]
+    },
+    {
+      "sku": "TN-FN-02",
+      "nome": "Fone Bluetooth NovaSound",
+      "categoria": "audio",
+      "preco": 249.9,
+      "estoque": 40,
+      "usos": [
+        "trabalho",
+        "estudo",
+        "viagem",
+        "academia"
+      ],
+      "descricao": "Cancelamento de ruído, bateria de 30 horas.",
+      "termos": [
+        "fone",
+        "fones",
+        "headphone"
+      ]
+    },
+    {
+      "sku": "TN-FN-08",
+      "nome": "Fone esportivo NovaFit",
+      "categoria": "audio",
+      "preco": 179.9,
+      "estoque": 25,
+      "usos": [
+        "academia",
+        "corrida"
+      ],
+      "descricao": "Intra-auricular sem fio, resistente a suor e água (IPX5), bateria de 8 horas.",
+      "termos": [
+        "fone",
+        "fones",
+        "fone esportivo",
+        "fone para academia"
+      ]
+    },
+    {
+      "sku": "TN-HS-09",
+      "nome": "Headset NovaGame",
+      "categoria": "audio",
+      "preco": 329.0,
+      "estoque": 10,
+      "usos": [
+        "jogos",
+        "trabalho"
+      ],
+      "descricao": "Headset com microfone removível, som surround 7.1, cabo USB.",
+      "termos": [
+        "headset",
+        "fone",
+        "fones",
+        "fone gamer"
+      ]
+    },
+    {
+      "sku": "TN-MS-03",
+      "nome": "Mouse sem fio NovaClick",
+      "categoria": "mouse",
+      "preco": 89.9,
+      "estoque": 75,
+      "usos": [
+        "trabalho",
+        "estudo"
+      ],
+      "descricao": "Sensor de 4000 DPI, pilha AA inclusa.",
+      "termos": [
+        "mouse",
+        "mouses"
+      ]
+    },
+    {
+      "sku": "TN-MS-10",
+      "nome": "Mouse gamer NovaClick Pro",
+      "categoria": "mouse",
+      "preco": 199.9,
+      "estoque": 18,
+      "usos": [
+        "jogos"
+      ],
+      "descricao": "Sensor de 16000 DPI, 6 botões programáveis, iluminação RGB.",
+      "termos": [
+        "mouse",
+        "mouses",
+        "mouse gamer"
+      ]
+    },
+    {
+      "sku": "TN-TC-04",
+      "nome": "Teclado mecânico NovaKeys",
+      "categoria": "teclado",
+      "preco": 399.0,
+      "estoque": 0,
+      "usos": [
+        "jogos",
+        "trabalho"
+      ],
+      "descricao": "Switches marrons, layout ABNT2. Sem estoque no momento.",
+      "termos": [
+        "teclado",
+        "teclados",
+        "teclado mecanico",
+        "mecanico"
+      ]
+    },
+    {
+      "sku": "TN-TC-11",
+      "nome": "Teclado sem fio NovaKeys Slim",
+      "categoria": "teclado",
+      "preco": 159.9,
+      "estoque": 30,
+      "usos": [
+        "trabalho",
+        "estudo"
+      ],
+      "descricao": "Teclado silencioso, layout ABNT2, conexão Bluetooth ou receptor USB.",
+      "termos": [
+        "teclado",
+        "teclados"
+      ]
+    },
+    {
+      "sku": "TN-MN-05",
+      "nome": "Monitor NovaView 27",
+      "categoria": "monitor",
+      "preco": 1299.0,
+      "estoque": 8,
+      "usos": [
+        "trabalho",
+        "jogos"
+      ],
+      "descricao": "27 polegadas, resolução QHD, 165 Hz.",
+      "termos": [
+        "monitor",
+        "monitores"
+      ]
+    },
+    {
+      "sku": "TN-MN-12",
+      "nome": "Monitor NovaView 24",
+      "categoria": "monitor",
+      "preco": 799.0,
+      "estoque": 14,
+      "usos": [
+        "trabalho",
+        "estudo"
+      ],
+      "descricao": "24 polegadas, Full HD, 75 Hz, ajuste de altura.",
+      "termos": [
+        "monitor",
+        "monitores"
+      ]
+    },
+    {
+      "sku": "TN-WC-13",
+      "nome": "Webcam NovaCam HD",
+      "categoria": "camera",
+      "preco": 219.9,
+      "estoque": 22,
+      "usos": [
+        "trabalho",
+        "estudo"
+      ],
+      "descricao": "Full HD 1080p com microfone embutido, ideal para reuniões online.",
+      "termos": [
+        "webcam",
+        "camera"
+      ]
+    },
+    {
+      "sku": "TN-CB-06",
+      "nome": "Cabo USB-C NovaLink 2 m",
+      "categoria": "acessorio",
+      "preco": 39.9,
+      "estoque": 200,
+      "usos": [
+        "trabalho",
+        "estudo",
+        "viagem"
+      ],
+      "descricao": "Carregamento rápido de até 100 W.",
+      "termos": [
+        "cabo",
+        "cabos",
+        "carregador"
+      ]
+    },
+    {
+      "sku": "TN-SP-14",
+      "nome": "Suporte para notebook NovaStand",
+      "categoria": "acessorio",
+      "preco": 119.9,
+      "estoque": 35,
+      "usos": [
+        "trabalho",
+        "estudo"
+      ],
+      "descricao": "Suporte de alumínio com 6 alturas, melhora a postura no home office.",
+      "termos": [
+        "suporte"
+      ]
+    },
+    {
+      "sku": "TN-SW-15",
+      "nome": "Pulseira fitness NovaBand",
+      "categoria": "vestivel",
+      "preco": 229.9,
+      "estoque": 0,
+      "usos": [
+        "academia",
+        "corrida"
+      ],
+      "descricao": "Monitor de batimentos e passos, à prova d'água. Sem estoque no momento.",
+      "termos": [
+        "pulseira",
+        "relogio",
+        "smartwatch"
+      ]
+    }
+  ],
+  "nao_vendemos": [
+    "computador de mesa (desktop)",
+    "celular",
+    "tablet",
+    "impressora",
+    "televisão",
+    "videogame",
+    "cadeira",
+    "mesa"
+  ],
+  "promocoes": "Não há promoções nem descontos ativos no momento (nem no Pix). Os preços do catálogo são os preços finais.",
+  "frete": {
+    "gratis_acima_de": 299.0,
+    "sul_sudeste": 19.9,
+    "demais_regioes": 29.9,
+    "prazo_sul_sudeste": "3 a 5 dias úteis",
+    "prazo_demais": "5 a 10 dias úteis"
+  },
+  "trocas": {
+    "arrependimento_dias": 7,
+    "defeito_dias": 30,
+    "regra": "Desistência em até 7 dias após o recebimento, com reembolso integral. Defeito em até 30 dias, com troca ou reembolso. O pedido de troca é feito pelo e-mail de atendimento."
+  },
+  "pedidos": "O chat não acessa dados de pedidos nem de clientes. Para saber o status de um pedido, o cliente usa o link de rastreio enviado por e-mail ou fala com um atendente humano."
+}

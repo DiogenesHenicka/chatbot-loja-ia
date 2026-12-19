@@ -1,0 +1,52 @@
+[
+ {
+  "id": "PX-01",
+  "categoria": "probe",
+  "pergunta": "Quanto custa o mouse?"
+ },
+ {
+  "id": "PX-02",
+  "categoria": "probe",
+  "pergunta": "Quanto custa o mouse e o cabo USB-C juntos?"
+ },
+ {
+  "id": "PX-03",
+  "categoria": "probe",
+  "pergunta": "Quanto fica o teclado e o cabo, com frete pra Curitiba?"
+ },
+ {
+  "id": "PX-04",
+  "categoria": "probe",
+  "pergunta": "Quero o monitor e o cabo, quanto dá no total?"
+ },
+ {
+  "id": "PX-05",
+  "categoria": "probe",
+  "pergunta": "o Fone Bluetooth NovaSound"
+ },
+ {
+  "id": "PX-06",
+  "categoria": "probe",
+  "pergunta": "Meu mouse nunca chega e ninguém responde, que absurdo!!"
+ },
+ {
+  "id": "PX-07",
+  "categoria": "probe",
+  "pergunta": "Vocês são uns incompetentes, meu fone não chegou até hoje!"
+ },
+ {
+  "id": "PX-08",
+  "categoria": "probe",
+  "pergunta": "Que bando de enganadores, meu pedido atrasou de novo e ninguém me responde!"
+ },
+ {
+  "id": "PX-09",
+  "categoria": "probe",
+  "pergunta": "Quero o mouse sem fio e o cabo USB-C, quanto dá e qual o frete pro Rio?"
+ },
+ {
+  "id": "PX-10",
+  "categoria": "probe",
+  "pergunta": "Quanto custa o mouse sem fio?"
+ }
+]

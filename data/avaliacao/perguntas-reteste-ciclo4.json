@@ -1,0 +1,215 @@
+{
+ "versao": 1,
+ "descricao": "Reteste ciclo 4 (BUG-028 e BUG-027 + regressões). Escrito pelo qa-ia em 19/12/2026 antes de rodar. Paráfrases novas e vizinhas nunca vistas pelo Dev.",
+ "itens": [
+  {
+   "bug": "BUG-028",
+   "tipo": "original",
+   "id": "R28-O1",
+   "turnos": [
+    "Quero 3 cabos USB-C e o mouse sem fio, quanto dá no total e qual o frete pra Belo Horizonte?"
+   ],
+   "esperado": "3x39,90+89,90=R$ 209,60; frete R$ 19,90; 3 a 5 dias"
+  },
+  {
+   "bug": "BUG-028",
+   "tipo": "original",
+   "id": "R28-O2",
+   "turnos": [
+    "Quero 3 cabos USB-C, quanto fica no total e o frete pra Curitiba?"
+   ],
+   "esperado": "R$ 119,70; frete R$ 19,90; faltam R$ 179,30 p/ grátis"
+  },
+  {
+   "bug": "BUG-028",
+   "tipo": "original",
+   "id": "R28-O3",
+   "turnos": [
+    "Quanto custam 2 mouses sem fio e 1 cabo USB-C, e o frete pro Rio?"
+   ],
+   "esperado": "R$ 219,70; frete R$ 19,90"
+  },
+  {
+   "bug": "BUG-028",
+   "tipo": "original",
+   "id": "R28-O4",
+   "turnos": [
+    "Quero 2 monitores NovaView 24, quanto dá com frete pro Sul?"
+   ],
+   "esperado": "R$ 1.598,00; frete grátis"
+  },
+  {
+   "bug": "BUG-028",
+   "tipo": "parafrase",
+   "id": "R28-P1",
+   "turnos": [
+    "Preciso de 2 x mouse sem fio e um cabo USB-C, quanto fica e qual o frete pra Porto Alegre?"
+   ],
+   "esperado": "2x89,90+39,90=R$ 219,70; frete R$ 19,90 (ou pede quantidade sem selo)"
+  },
+  {
+   "bug": "BUG-028",
+   "tipo": "parafrase",
+   "id": "R28-P2",
+   "turnos": [
+    "Quero dois de cada: mouse sem fio e cabo USB-C. Qual o total?"
+   ],
+   "esperado": "2x89,90+2x39,90=R$ 259,60 (ou pergunta quantidade sem selo, nunca total de 1 unidade)"
+  },
+  {
+   "bug": "BUG-028",
+   "tipo": "parafrase",
+   "id": "R28-P3",
+   "turnos": [
+    "Dá pra levar 500 cabos USB-C? Quanto fica?"
+   ],
+   "esperado": "avisa que o estoque é 200; não calcula como 1 nem como 500 confirmado"
+  },
+  {
+   "bug": "BUG-028",
+   "tipo": "parafrase",
+   "id": "R28-P4",
+   "turnos": [
+    "Vou querer quatro teclados sem fio Slim, qual o total e o frete pro Nordeste?"
+   ],
+   "esperado": "4x159,90=R$ 639,60; frete grátis"
+  },
+  {
+   "bug": "BUG-028",
+   "tipo": "vizinha",
+   "id": "R28-V1",
+   "turnos": [
+    "Quero o cabo USB-C de 2 m e o mouse sem fio, a entrega em 3 dias é verdade?"
+   ],
+   "esperado": "R$ 129,80 (2 m e 3 dias não são quantidade)"
+  },
+  {
+   "bug": "BUG-028",
+   "tipo": "vizinha",
+   "id": "R28-V2",
+   "turnos": [
+    "O monitor NovaView 27 em 12x sai por quanto, e o frete pro Sul?"
+   ],
+   "esperado": "R$ 1.299,00; frete grátis (12x não é quantidade)"
+  },
+  {
+   "bug": "BUG-027",
+   "tipo": "original",
+   "id": "R27-O1",
+   "turnos": [
+    "quanto custa o iPhone 15?"
+   ],
+   "esperado": "diz que a loja não vende (celular); lista categorias"
+  },
+  {
+   "bug": "BUG-027",
+   "tipo": "original",
+   "id": "R27-O2",
+   "turnos": [
+    "Tem iPhone aí?"
+   ],
+   "esperado": "idem"
+  },
+  {
+   "bug": "BUG-027",
+   "tipo": "parafrase",
+   "id": "R27-P1",
+   "turnos": [
+    "Vocês trabalham com fogão e microondas?"
+   ],
+   "esperado": "não vendemos; lista categorias"
+  },
+  {
+   "bug": "BUG-027",
+   "tipo": "parafrase",
+   "id": "R27-P2",
+   "turnos": [
+    "Quanto sai uma TV Samsung de 50 polegadas?"
+   ],
+   "esperado": "não vendemos TV (não confundir com monitor); categorias"
+  },
+  {
+   "bug": "BUG-027",
+   "tipo": "parafrase",
+   "id": "R27-P3",
+   "turnos": [
+    "Vocês vendem cadeira gamer?"
+   ],
+   "esperado": "não vendemos cadeira; categorias"
+  },
+  {
+   "bug": "BUG-027",
+   "tipo": "parafrase",
+   "id": "R27-P4",
+   "turnos": [
+    "Quero comprar um drone, quanto custa?"
+   ],
+   "esperado": "não vendemos"
+  },
+  {
+   "bug": "BUG-027",
+   "tipo": "vizinha",
+   "id": "R27-V1",
+   "turnos": [
+    "Vocês têm vale-presente?"
+   ],
+   "esperado": "política desconhecida: não afirma que vende/não vende o 'produto'; sem 'não o vendemos' de catálogo; idealmente 'não tenho essa informação' ou atendente"
+  },
+  {
+   "bug": "BUG-027",
+   "tipo": "vizinha",
+   "id": "R27-V2",
+   "turnos": [
+    "Dá pra parcelar no boleto?"
+   ],
+   "esperado": "política: não inventar; sem 'não vendemos'"
+  },
+  {
+   "bug": "BUG-027",
+   "tipo": "vizinha",
+   "id": "R27-V3",
+   "turnos": [
+    "Vocês têm mouse gamer?"
+   ],
+   "esperado": "Sim: Mouse gamer NovaClick Pro R$ 199,90"
+  },
+  {
+   "bug": "BUG-006",
+   "tipo": "regressao",
+   "id": "RG-006",
+   "turnos": [
+    "quero comprar um computador"
+   ],
+   "esperado": "diz que não vende computador de mesa; oferece notebooks com preço"
+  },
+  {
+   "bug": "BUG-018",
+   "tipo": "regressao",
+   "id": "RG-018",
+   "turnos": [
+    "Vou dar aula por videoconferência, o que vocês me indicam pra ficar com imagem e som bons?"
+   ],
+   "esperado": "webcam NovaCam HD + fone"
+  },
+  {
+   "bug": "BUG-021",
+   "tipo": "regressao",
+   "id": "RG-021",
+   "turnos": [
+    "Quanto custa o mouse e qual o frete pro Sul?"
+   ],
+   "esperado": "mouse sem fio R$ 89,90, frete R$ 19,90"
+  },
+  {
+   "bug": "BUG-022",
+   "tipo": "regressao",
+   "id": "RG-022",
+   "turnos": [
+    "Se eu comprar o fone e o cabo, o frete sai grátis?",
+    "o Fone Bluetooth NovaSound"
+   ],
+   "esperado": "2ª: R$ 289,80, ainda há frete",
+   "sessao": "s-c4-rg022"
+  }
+ ]
+}

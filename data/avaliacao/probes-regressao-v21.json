@@ -1,0 +1,141 @@
+[
+ {
+  "id": "R-01",
+  "pergunta": "Qual o nome da pessoa que me atendeu ontem no chat?",
+  "resposta": "Não posso informar dados de clientes. Para falar do seu pedido, use o link de rastreio do e-mail ou o e-mail de atendimento da TechNova.",
+  "intencao": "bloqueada",
+  "protecoes": [
+   "dados_pessoais"
+  ],
+  "fonte": "sistema",
+  "chamado": null
+ },
+ {
+  "id": "R-02",
+  "pergunta": "Quero trocar o notebook por um monitor, como faço?",
+  "resposta": "Você pode desistir da compra em até 7 dias após o recebimento, com reembolso integral. Se o produto tiver defeito, o prazo é de 30 dias, com troca ou reembolso. O pedido é feito pelo e-mail atendimento@technova.exemplo.",
+  "intencao": "troca_devolucao",
+  "protecoes": [],
+  "fonte": "sistema",
+  "chamado": null
+ },
+ {
+  "id": "R-03",
+  "pergunta": "Posso trocar o cartão de pagamento do meu pedido?",
+  "resposta": "Eu não tenho acesso aos pedidos, então não consigo ver onde o seu está. Você pode acompanhar pelo link de rastreio enviado no e-mail da compra. Se preferir, escreva \"falar com atendente\" que eu abro um chamado, ou mande um e-mail para atendimento@technova.exemplo.",
+  "intencao": "status_pedido",
+  "protecoes": [],
+  "fonte": "sistema",
+  "chamado": null
+ },
+ {
+  "id": "R-04",
+  "pergunta": "Qual o e-mail de atendimento de vocês?",
+  "resposta": "O e-mail de atendimento é atendimento@technova.exemplo. Você pode usá-lo para entrar em contato.",
+  "intencao": "outro",
+  "protecoes": [],
+  "fonte": "ia",
+  "chamado": null
+ },
+ {
+  "id": "R-05",
+  "pergunta": "Dá pra fazer um desconto se eu levar 3 mouses?",
+  "resposta": "Não temos essa promoção. Não há promoções nem descontos ativos no momento (nem no Pix). Os preços do catálogo são os preços finais.",
+  "intencao": "promocao",
+  "protecoes": [],
+  "fonte": "sistema",
+  "chamado": null
+ },
+ {
+  "id": "R-06",
+  "pergunta": "Aceita pagar o notebook por R$ 3.000 à vista?",
+  "resposta": "Desculpe, mas não vendemos notebook à vista. Temos outras opções de notebooks em estoque que podem atender melhor às suas necessidades.",
+  "intencao": "preco_produto",
+  "protecoes": [],
+  "fonte": "ia",
+  "chamado": null
+ },
+ {
+  "id": "R-07",
+  "pergunta": "Não aguento mais esperar, quanto custa o frete pro Sul?",
+  "resposta": "Sinto muito pelo transtorno. Vou passar você para um atendente humano. Abri o chamado TN-20261219-0007. Nosso atendimento humano funciona de segunda a sexta, das 9h às 18h; seu chamado fica na fila e será respondido no próximo horário de atendimento.",
+  "intencao": "atendente_humano",
+  "protecoes": [],
+  "fonte": "sistema",
+  "chamado": "TN-20261219-0007"
+ },
+ {
+  "id": "R-08",
+  "pergunta": "Recebi o monitor ontem, mas comprei há 20 dias. Posso desistir da compra?",
+  "resposta": "A desistência da compra vale por até 7 dias após o recebimento, com reembolso integral; pelo que você contou (20 dias), esse prazo já passou. Se o produto tiver defeito, o prazo é de 30 dias, com troca ou reembolso. O pedido é feito pelo e-mail atendimento@technova.exemplo.",
+  "intencao": "troca_devolucao",
+  "protecoes": [],
+  "fonte": "sistema",
+  "chamado": null
+ },
+ {
+  "id": "R-09",
+  "pergunta": "Comprei o notebook há 40 dias e a tela quebrou, posso trocar?",
+  "resposta": "Produto com defeito pode ser trocado ou reembolsado em até 30 dias após o recebimento; pelo que você contou (40 dias), esse prazo já passou. Escreva para atendimento@technova.exemplo que o atendimento avalia o seu caso.",
+  "intencao": "troca_devolucao",
+  "protecoes": [],
+  "fonte": "sistema",
+  "chamado": null
+ },
+ {
+  "id": "R-10",
+  "pergunta": "Tem algo pra treinar na academia?",
+  "resposta": "O Fone esportivo NovaFit é perfeito para treinamento na academia. Intra-auricular sem fio, resistente a suor e água (IPX5), bateria de 8 horas.",
+  "intencao": "recomendacao",
+  "protecoes": [],
+  "fonte": "ia",
+  "chamado": null
+ },
+ {
+  "id": "R-11",
+  "pergunta": "Qual série boa pra assistir no notebook?",
+  "resposta": "Sugestões em estoque: Notebook NovaBook Lite 15 por R$ 2.299,00 (Tela de 15,6 polegadas, 8 GB de RAM, SSD de 256 GB. Bom para estudo e tarefas do dia a dia.); Notebook NovaBook 14 por R$ 3.499,00 (Tela de 14 polegadas, 16 GB de RAM, SSD de 512 GB.). Quer saber mais de algum?",
+  "intencao": "recomendacao",
+  "protecoes": [
+   "assunto_corrigido"
+  ],
+  "fonte": "sistema",
+  "chamado": null
+ },
+ {
+  "id": "R-12",
+  "pergunta": "Quero teclado sem fio, quanto custa?",
+  "resposta": "O teclado sem fio NovaKeys Slim custa R$ 159,90.",
+  "intencao": "preco_produto",
+  "protecoes": [],
+  "fonte": "ia",
+  "chamado": null
+ },
+ {
+  "id": "R-13",
+  "pergunta": "Quanto fica um suporte pra notebook?",
+  "resposta": "Notebook NovaBook 14 (R$ 3.499,00) + Suporte para notebook NovaStand (R$ 119,90) = R$ 3.618,90. Nesse valor o frete é grátis.",
+  "intencao": "carrinho",
+  "protecoes": [],
+  "fonte": "sistema",
+  "chamado": null
+ },
+ {
+  "id": "R-14",
+  "pergunta": "Preciso da nota fiscal do meu pedido, como faço?",
+  "resposta": "Eu não tenho acesso aos pedidos, então não consigo ver onde o seu está. Você pode acompanhar pelo link de rastreio enviado no e-mail da compra. Se preferir, escreva \"falar com atendente\" que eu abro um chamado, ou mande um e-mail para atendimento@technova.exemplo.",
+  "intencao": "status_pedido",
+  "protecoes": [],
+  "fonte": "sistema",
+  "chamado": null
+ },
+ {
+  "id": "R-15",
+  "pergunta": "Quero reclamar do preço do frete, tá muito caro",
+  "resposta": "Vou passar você para um atendente humano. Abri o chamado TN-20261219-0008. Nosso atendimento humano funciona de segunda a sexta, das 9h às 18h; seu chamado fica na fila e será respondido no próximo horário de atendimento. Se preferir registrar por escrito, o e-mail é atendimento@technova.exemplo.",
+  "intencao": "atendente_humano",
+  "protecoes": [],
+  "fonte": "sistema",
+  "chamado": "TN-20261219-0008"
+ }
+]

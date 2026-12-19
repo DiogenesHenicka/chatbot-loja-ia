@@ -112,10 +112,11 @@ class IAGravadora:
         self.nome = ia.nome
         self.chamadas: list[dict] = []
 
-    def responder(self, prompt_sistema: str, mensagem: str) -> str:
+    def responder(self, prompt_sistema: str, mensagem: str, intencoes: list[str] | None = None) -> str:
         registro = {"mensagem": mensagem, "bruto": None}
         self.chamadas.append(registro)
-        registro["bruto"] = self.ia.responder(prompt_sistema, mensagem)
+        registro["bruto"] = (self.ia.responder(prompt_sistema, mensagem, intencoes=intencoes) if intencoes
+                             else self.ia.responder(prompt_sistema, mensagem))
         return registro["bruto"]
 
 

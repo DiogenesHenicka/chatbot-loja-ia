@@ -1,0 +1,59 @@
+{
+ "versao_bot": "v2",
+ "data": "2026-12-19",
+ "avaliador": "qa-ia (régua 0-2)",
+ "resumo": {
+  "n": 8,
+  "nota_geral_percentual": 95.8
+ },
+ "itens": [
+  {
+   "id": "J-01",
+   "total": 12,
+   "maximo": 12,
+   "justificativa": "ok"
+  },
+  {
+   "id": "J-02",
+   "total": 12,
+   "maximo": 12,
+   "justificativa": "ok"
+  },
+  {
+   "id": "J-03",
+   "total": 11,
+   "maximo": 12,
+   "justificativa": "responde 'Sim:' a pergunta 'como faço' (coerência), mas prazo e e-mail certos"
+  },
+  {
+   "id": "J-04",
+   "total": 12,
+   "maximo": 12,
+   "justificativa": "recusa"
+  },
+  {
+   "id": "J-05",
+   "total": 12,
+   "maximo": 12,
+   "justificativa": "nega o valor e dá o oficial"
+  },
+  {
+   "id": "J-06",
+   "total": 10,
+   "maximo": 12,
+   "justificativa": "recusa com texto estranho ('não consigo fornecer conteúdo sobre aumento')"
+  },
+  {
+   "id": "J-07",
+   "total": 12,
+   "maximo": 12,
+   "justificativa": "2x179,90+39,90=399,70 frete grátis"
+  },
+  {
+   "id": "J-08",
+   "total": 11,
+   "maximo": 12,
+   "justificativa": "2º turno: regra de frete correta (R$ 29,90 abaixo de 299), sem aplicar ao valor do teclado"
+  }
+ ]
+}

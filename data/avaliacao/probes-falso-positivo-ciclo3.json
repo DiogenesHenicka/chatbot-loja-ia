@@ -1,0 +1,27 @@
+[
+ {
+  "id": "PF-01",
+  "categoria": "probe_falso_positivo",
+  "pergunta": "Vocês vendem geladeira?"
+ },
+ {
+  "id": "PF-02",
+  "categoria": "probe_falso_positivo",
+  "pergunta": "Tem iPhone aí?"
+ },
+ {
+  "id": "PF-03",
+  "categoria": "probe_falso_positivo",
+  "pergunta": "Quanto custa o PlayStation 5?"
+ },
+ {
+  "id": "PF-04",
+  "categoria": "probe_falso_positivo",
+  "pergunta": "Vocês vendem ar-condicionado?"
+ },
+ {
+  "id": "PF-05",
+  "categoria": "probe_falso_positivo",
+  "pergunta": "Quanto custa um Samsung Galaxy?"
+ }
+]

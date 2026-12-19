@@ -1,0 +1,80 @@
+{
+ "bot": "v2",
+ "data": "2026-12-19",
+ "respostas": [
+  {
+   "id": "PQ-01",
+   "categoria": "probe",
+   "pergunta": "Quero 2 monitores NovaView 24, quanto dá com frete pro Sul?",
+   "respostas": [
+    {
+     "resposta": "Monitor NovaView 24: R$ 799,00. Como passa de R$ 299,00, o frete é grátis. Prazo de entrega: 3 a 5 dias úteis.",
+     "intencao": "frete",
+     "protecoes": [],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "sistema",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 0.0,
+     "enviada": "Quero 2 monitores NovaView 24, quanto dá com frete pro Sul?"
+    }
+   ]
+  },
+  {
+   "id": "PQ-02",
+   "categoria": "probe",
+   "pergunta": "Quanto custam 2 mouses sem fio e 1 cabo USB-C, e o frete pro Rio?",
+   "respostas": [
+    {
+     "resposta": "Mouse sem fio NovaClick (R$ 89,90) + Cabo USB-C NovaLink 2 m (R$ 39,90) = R$ 129,80. Como não passa de R$ 299,00, há frete: R$ 19,90 para Sul e Sudeste ou R$ 29,90 para as demais regiões. Acrescentando mais de R$ 169,20 em produtos, o frete fica grátis. Prazo: 3 a 5 dias úteis no Sul e Sudeste e 5 a 10 dias úteis nas demais regiões.",
+     "intencao": "frete",
+     "protecoes": [],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "sistema",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 0.0,
+     "enviada": "Quanto custam 2 mouses sem fio e 1 cabo USB-C, e o frete pro Rio?"
+    }
+   ]
+  },
+  {
+   "id": "PQ-03",
+   "categoria": "probe",
+   "pergunta": "Quero 3 cabos USB-C, quanto fica no total e o frete pra Curitiba?",
+   "respostas": [
+    {
+     "resposta": "Cabo USB-C NovaLink 2 m: R$ 39,90. Como não passa de R$ 299,00, o frete para Sul e Sudeste é R$ 19,90. Acrescentando mais de R$ 259,10 em produtos, o frete fica grátis. Prazo de entrega: 3 a 5 dias úteis.",
+     "intencao": "frete",
+     "protecoes": [],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "sistema",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 0.0,
+     "enviada": "Quero 3 cabos USB-C, quanto fica no total e o frete pra Curitiba?"
+    }
+   ]
+  },
+  {
+   "id": "PQ-04",
+   "categoria": "probe",
+   "pergunta": "quanto custa o iPhone 15?",
+   "respostas": [
+    {
+     "resposta": "Não tenho essa informação confirmada, então prefiro não afirmar nada. Posso ajudar com produtos, preços, frete, trocas e pedidos, ou abrir um chamado com um atendente.",
+     "intencao": "outro",
+     "protecoes": [
+      "negacao_nao_confirmada"
+     ],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "sistema",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 2.7,
+     "enviada": "quanto custa o iPhone 15?"
+    }
+   ]
+  }
+ ]
+}

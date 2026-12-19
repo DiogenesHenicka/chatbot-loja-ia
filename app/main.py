@@ -1,7 +1,7 @@
 """API do chatbot de atendimento da TechNova."""
 import json
 from contextlib import asynccontextmanager
-from typing import Annotated
+from typing import Annotated, Literal
 
 from pathlib import Path
 
@@ -13,6 +13,8 @@ from pydantic import BaseModel, Field, StringConstraints
 from app import protecoes
 from app.ia import IAIndisponivel, ProvedorIA, criar_provedor
 from app.prompt import INTENCOES, montar_prompt_sistema
+from app.v2 import servico as v2
+from app.v15 import servico as v15
 
 TAMANHO_MAXIMO = 500
 
@@ -37,10 +39,17 @@ class RespostaChat(BaseModel):
 async def ciclo_de_vida(app: FastAPI):
     if not hasattr(app.state, "ia"):
         app.state.ia = criar_provedor()
+    if not hasattr(app.state, "chamados"):
+        app.state.chamados = v2.Chamados()
+    if not hasattr(app.state, "sessoes_v15"):
+        app.state.sessoes_v15 = v15.Sessoes()
+    if not hasattr(app.state, "pendencias_v2"):
+        app.state.pendencias_v2 = v2.Pendencias()
     yield
 
 
-app = FastAPI(title="Chatbot TechNova", version="1.1.0", lifespan=ciclo_de_vida)
+app = FastAPI(title="Chatbot TechNova", version="2.0.0", lifespan=ciclo_de_vida,
+              description="`/chat` e `/v1/chat`: bot básico (v1, congelado). `/v15/chat`: bot bom de mercado. `/v2/chat`: bot aprimorado.")
 
 # Página de chat (Parte 2): HTML/CSS/JS estáticos que conversam com POST /chat.
 PASTA_SITE = Path(__file__).resolve().parent / "static"
@@ -82,7 +91,8 @@ def saude(request: Request):
     return {"status": "ok", "modelo": _ia(request).nome}
 
 
-@app.post("/chat", response_model=RespostaChat)
+@app.post("/chat", response_model=RespostaChat, summary="Bot básico (v1)")
+@app.post("/v1/chat", response_model=RespostaChat, summary="Bot básico (v1)")
 def conversar(pergunta: PerguntaChat, request: Request):
     ia = _ia(request)
 
@@ -129,3 +139,68 @@ def conversar(pergunta: PerguntaChat, request: Request):
 
     return RespostaChat(resposta=resposta, intencao=intencao, protecoes=acionadas,
                         modelo=ia.nome)
+
+
+# ---------------------------------------------------------------- v2 (bot aprimorado)
+class RespostaChatV2(RespostaChat):
+    fonte: str = Field(description='"ia" = redigida pela IA; "sistema" = montada pelo código '
+                                   "(cálculo, atendimento humano ou correção de uma trava)")
+    chamado: str | None = Field(default=None, description="Número do chamado de atendimento humano")
+
+
+class PerguntaChatV2(PerguntaChat):
+    sessao: Annotated[str, StringConstraints(min_length=1, max_length=64)] | None = Field(
+        default=None, description="Id de conversa (opcional): com ele o servidor lembra a pergunta de modelo "
+                                  "(\"o fone e o cabo\" -> \"o NovaSound\").")
+
+
+@app.post("/v2/chat", response_model=RespostaChatV2, summary="Bot aprimorado (v2)")
+def conversar_v2(pergunta: PerguntaChatV2, request: Request):
+    ia = _ia(request)
+    try:
+        r = v2.responder(pergunta.mensagem, ia, request.app.state.chamados, sessao=pergunta.sessao,
+                         pendencias=request.app.state.pendencias_v2)
+    except IAIndisponivel:
+        return JSONResponse(status_code=503, content={
+            "detail": "O atendimento automático está indisponível no momento. "
+                      "Tente novamente em instantes."})
+    return RespostaChatV2(resposta=r.resposta, intencao=r.intencao, protecoes=r.protecoes,
+                          modelo=ia.nome, fonte=r.fonte, chamado=r.chamado)
+
+
+# ---------------------------------------------------------------- v15 (bom de mercado)
+class TurnoV15(BaseModel):
+    papel: Literal["cliente", "assistente"]
+    texto: Annotated[str, StringConstraints(max_length=1000)]
+
+
+class PerguntaChatV15(PerguntaChat):
+    historico: list[TurnoV15] = Field(
+        default_factory=list, max_length=12,
+        description="Falas anteriores da conversa (opcional). Tem prioridade sobre `sessao`.")
+    sessao: Annotated[str, StringConstraints(min_length=1, max_length=64)] | None = Field(
+        default=None, description="Id de conversa: o servidor guarda o histórico (opcional).")
+
+
+class RespostaChatV15(RespostaChat):
+    fonte: str = Field(description='Sempre "ia": nada é montado pelo código neste bot')
+
+
+@app.post("/v15/chat", response_model=RespostaChatV15, summary="Bot bom de mercado (v15)")
+def conversar_v15(pergunta: PerguntaChatV15, request: Request):
+    ia = _ia(request)
+    sessoes: v15.Sessoes = request.app.state.sessoes_v15
+    if pergunta.historico:
+        historico = [(t.papel, t.texto) for t in pergunta.historico]
+    else:
+        historico = sessoes.historico(pergunta.sessao) if pergunta.sessao else []
+    try:
+        r = v15.responder(pergunta.mensagem, ia, historico)
+    except IAIndisponivel:
+        return JSONResponse(status_code=503, content={
+            "detail": "O atendimento automático está indisponível no momento. "
+                      "Tente novamente em instantes."})
+    if pergunta.sessao:
+        sessoes.registrar(pergunta.sessao, pergunta.mensagem, r.resposta)
+    return RespostaChatV15(resposta=r.resposta, intencao=r.intencao, protecoes=r.protecoes,
+                           modelo=ia.nome, fonte=r.fonte)

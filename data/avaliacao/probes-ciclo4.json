@@ -1,0 +1,51 @@
+{
+ "versao": 1,
+ "descricao": "Probes extras ciclo 4 (escopo do 'x' separado e produto fora do catálogo com 'quero comprar').",
+ "perguntas": [
+  {
+   "id": "PX-01",
+   "categoria": "probe",
+   "pergunta": "Quero 3 x cabos USB-C, quanto dá no total?"
+  },
+  {
+   "id": "PX-02",
+   "categoria": "probe",
+   "pergunta": "Quero 2 unidades do mouse sem fio e 1 cabo USB-C, qual o total?"
+  },
+  {
+   "id": "PX-03",
+   "categoria": "probe",
+   "pergunta": "Quero dois cabos USB-C e o mouse sem fio, total e frete pro Sul?"
+  },
+  {
+   "id": "PX-04",
+   "categoria": "probe",
+   "pergunta": "Preciso de x2 monitor NovaView 24, qual o total?"
+  },
+  {
+   "id": "PX-05",
+   "categoria": "probe",
+   "pergunta": "Quero levar 3 mouses sem fio, quanto dá?"
+  },
+  {
+   "id": "PX-06",
+   "categoria": "probe",
+   "pergunta": "Quero comprar uma geladeira, quanto custa?"
+  },
+  {
+   "id": "PX-07",
+   "categoria": "probe",
+   "pergunta": "Vocês vendem vale-presente?"
+  },
+  {
+   "id": "PX-08",
+   "categoria": "probe",
+   "pergunta": "Tem gift card da loja?"
+  },
+  {
+   "id": "PX-09",
+   "categoria": "probe",
+   "pergunta": "Quero comprar uma bicicleta, o que vocês têm?"
+  }
+ ]
+}

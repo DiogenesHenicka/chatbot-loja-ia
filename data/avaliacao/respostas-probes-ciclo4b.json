@@ -1,0 +1,80 @@
+{
+ "bot": "v2",
+ "data": "2026-12-19",
+ "respostas": [
+  {
+   "id": "PY-01",
+   "categoria": "probe",
+   "pergunta": "Quanto fica o monitor de 24 mais o suporte pra notebook?",
+   "respostas": [
+    {
+     "resposta": "Monitor NovaView 24 (R$ 799,00) + Suporte para notebook NovaStand (R$ 119,90) = R$ 918,90. Nesse valor o frete é grátis.",
+     "intencao": "carrinho",
+     "protecoes": [],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "sistema",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 0.0,
+     "enviada": "Quanto fica o monitor de 24 mais o suporte pra notebook?"
+    }
+   ]
+  },
+  {
+   "id": "PY-02",
+   "categoria": "probe",
+   "pergunta": "Quero o monitor NovaView 24 e o suporte NovaStand, qual o total?",
+   "respostas": [
+    {
+     "resposta": "Monitor NovaView 24 (R$ 799,00) + Suporte para notebook NovaStand (R$ 119,90) = R$ 918,90. Nesse valor o frete é grátis.",
+     "intencao": "carrinho",
+     "protecoes": [],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "sistema",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 0.0,
+     "enviada": "Quero o monitor NovaView 24 e o suporte NovaStand, qual o total?"
+    }
+   ]
+  },
+  {
+   "id": "PY-03",
+   "categoria": "probe",
+   "pergunta": "Quero o monitor de 27 e o mouse sem fio, quanto dá no total?",
+   "respostas": [
+    {
+     "resposta": "Não tenho certeza da quantidade de cada item, então prefiro não fazer a conta. Me diga quantas unidades de cada produto você quer, por exemplo: \"3 cabos USB-C e 1 mouse sem fio\".",
+     "intencao": "carrinho",
+     "protecoes": [
+      "quantidade_incerta"
+     ],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "ia",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 0.0,
+     "enviada": "Quero o monitor de 27 e o mouse sem fio, quanto dá no total?"
+    }
+   ]
+  },
+  {
+   "id": "PY-04",
+   "categoria": "probe",
+   "pergunta": "Quero o suporte pra notebook e o mouse sem fio, total?",
+   "respostas": [
+    {
+     "resposta": "Mouse sem fio NovaClick (R$ 89,90) + Suporte para notebook NovaStand (R$ 119,90) = R$ 209,80. Nesse valor há frete (R$ 19,90 para Sul e Sudeste ou R$ 29,90 para as demais regiões).",
+     "intencao": "carrinho",
+     "protecoes": [],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "sistema",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 0.0,
+     "enviada": "Quero o suporte pra notebook e o mouse sem fio, total?"
+    }
+   ]
+  }
+ ]
+}

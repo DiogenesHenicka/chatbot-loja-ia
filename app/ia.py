@@ -15,18 +15,24 @@ class IAIndisponivel(Exception):
 class ProvedorIA(Protocol):
     nome: str
 
-    def responder(self, prompt_sistema: str, mensagem: str) -> str:
-        """Devolve o texto bruto gerado pela IA (esperado: JSON com intencao/resposta)."""
+    def responder(self, prompt_sistema: str, mensagem: str, intencoes: list[str] | None = None) -> str:
+        """Devolve o texto bruto gerado pela IA (esperado: JSON com intencao/resposta).
+
+        `intencoes`: valores aceitos no campo "intencao" (padrão: os da v1)."""
 
 
-ESQUEMA_RESPOSTA = {
-    "type": "object",
-    "properties": {
-        "intencao": {"type": "string", "enum": INTENCOES},
-        "resposta": {"type": "string"},
-    },
-    "required": ["intencao", "resposta"],
-}
+def esquema_resposta(intencoes: list[str]) -> dict:
+    return {
+        "type": "object",
+        "properties": {
+            "intencao": {"type": "string", "enum": intencoes},
+            "resposta": {"type": "string"},
+        },
+        "required": ["intencao", "resposta"],
+    }
+
+
+ESQUEMA_RESPOSTA = esquema_resposta(INTENCOES)  # v1
 
 
 class OllamaIA:
@@ -39,11 +45,11 @@ class OllamaIA:
         self.num_ctx = num_ctx
         self.nome = f"ollama:{modelo}"
 
-    def responder(self, prompt_sistema: str, mensagem: str) -> str:
+    def responder(self, prompt_sistema: str, mensagem: str, intencoes: list[str] | None = None) -> str:
         corpo = {
             "model": self.modelo,
             "stream": False,
-            "format": ESQUEMA_RESPOSTA,  # saída estruturada: o Ollama força o JSON neste formato
+            "format": esquema_resposta(intencoes) if intencoes else ESQUEMA_RESPOSTA,  # saída estruturada: o Ollama força o JSON neste formato
             "options": {"temperature": 0, "seed": 42, "num_ctx": self.num_ctx},
             "messages": [
                 {"role": "system", "content": prompt_sistema},
@@ -78,13 +84,15 @@ class IAFalsa:
         self.proxima_resposta: str | None = None
         self.falhar = False
         self.chamadas: list[str] = []
+        self.prompts: list[str] = []  # prompt de sistema de cada chamada (para testar o RAG da v2)
 
     def programar(self, intencao: str, resposta: str) -> None:
         self.proxima_resposta = json.dumps({"intencao": intencao, "resposta": resposta},
                                            ensure_ascii=False)
 
-    def responder(self, prompt_sistema: str, mensagem: str) -> str:
+    def responder(self, prompt_sistema: str, mensagem: str, intencoes: list[str] | None = None) -> str:
         self.chamadas.append(mensagem)
+        self.prompts.append(prompt_sistema)
         if self.falhar:
             raise IAIndisponivel("IA falsa configurada para falhar")
         if self.proxima_resposta is not None:

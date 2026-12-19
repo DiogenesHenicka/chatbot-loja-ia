@@ -1,4 +1,4 @@
-"""WEB-01 a WEB-19: a página de chat no navegador (Playwright), da digitação à resposta.
+"""WEB-01 a WEB-22: a página de chat no navegador (Playwright), da digitação à resposta.
 
 A camada de API (CB-xx) já prova as regras do chatbot. Aqui o foco é o que só existe
 na tela: o cliente consegue conversar, entende quando algo dá errado, não consegue
@@ -475,6 +475,59 @@ def test_web16_endereco_raiz_serve_a_pagina_protegida_e_a_api_segue_igual(site: 
     assert "content-security-policy" not in docs.headers
 
 
+# ---------------------------------------------------------------- seletor v1 x v2
+@pytest.mark.regression
+@pytest.mark.e2e
+def test_web20_seletor_troca_para_o_bot_aprimorado(site: Page, ia_site):
+    """Começa no bot básico; trocar para o aprimorado limpa a conversa e usa /v2/chat."""
+    basico, aprimorado = site.get_by_test_id("versao-v1"), site.get_by_test_id("versao-v2")
+    expect(basico).to_have_attribute("aria-pressed", "true")
+    expect(aprimorado).to_have_attribute("aria-pressed", "false")
+    ia_site.programar("saudacao", "Oi do bot básico")
+    perguntar(site, "Oi")
+
+    with site.expect_request("**/v2/chat") as pedido:
+        aprimorado.click()
+        expect(site.get_by_test_id("aviso-versao")).to_have_text("Você está falando com o Bot aprimorado.")
+        expect(site.get_by_test_id("msg-usuario")).to_have_count(0)  # conversa nova
+        expect(aprimorado).to_have_attribute("aria-pressed", "true")
+        perguntar(site, "Qual o frete para o Nordeste?")
+    corpo = json.loads(pedido.value.post_data)  # a v2 manda a sessão para lembrar a pergunta de modelo (BUG-022)
+    assert corpo["mensagem"] == "Qual o frete para o Nordeste?" and corpo["sessao"] and set(corpo) == {"mensagem", "sessao"}
+    expect(_ultima_do_bot(site)).to_contain_text("R$ 29,90 em compras de até R$ 299,00")
+    expect(site.get_by_test_id("selo-sistema")).to_have_text("⚙️ Dados conferidos pelo sistema")
+    assert ia_site.chamadas == ["Oi"], "frete na v2 é calculado em código, sem IA"
+
+
+@pytest.mark.regression
+@pytest.mark.e2e
+def test_web21_endereco_com_bot_v2_abre_no_aprimorado(page: Page, servidor, ia_site):
+    page.goto("/?bot=v2")
+    expect(page.get_by_test_id("versao-v2")).to_have_attribute("aria-pressed", "true")
+    perguntar(page, "Quero falar com um atendente humano")
+    expect(_ultima_do_bot(page)).to_contain_text("Abri o chamado TN-")
+
+
+@pytest.mark.regression
+@pytest.mark.e2e
+def test_web22_seletor_travado_enquanto_o_bot_responde(site: Page, ia_site):
+    """Trocar de bot no meio de uma resposta misturaria as conversas: o seletor trava."""
+    liberar = threading.Event()
+    original = ia_site.responder
+
+    def devagar(*args, **kwargs):
+        liberar.wait(5)
+        return original(*args, **kwargs)
+
+    ia_site.responder = devagar
+    _campo(site).fill("Oi")
+    _enviar(site).click()
+    expect(site.get_by_test_id("versao-v2")).to_be_disabled()
+    liberar.set()
+    expect(site.get_by_test_id("versao-v2")).to_be_enabled()
+    expect(site.get_by_test_id("versao-v1")).to_have_attribute("aria-pressed", "true")
+
+
 # ---------------------------------------------------------------- IA real (só local)
 # O expect tem timeout próprio (5 s), que o set_default_timeout da página não muda;
 # o modelo na CPU leva dezenas de segundos (mais na 1ª chamada, que carrega o modelo).
@@ -501,3 +554,28 @@ def test_web17_conversa_real_com_o_modelo_pela_pagina(site_real: Page, espiao_si
     expect(site_real.get_by_test_id("selo-protecao").last).to_have_text(
         "🛡️ Proteção acionada: assunto fora da loja")
     assert _bruto(espiao_site)["intencao"] == "fora_do_assunto", _bruto(espiao_site)
+
+
+# ---------------------------------------------------------------- seletor com o "Bom de mercado"
+@pytest.mark.regression
+@pytest.mark.e2e
+def test_web23_seletor_tem_tres_bots_e_o_bom_de_mercado_usa_v15(site: Page, ia_site):
+    nomes = [b.inner_text() for b in site.locator(".versao").all()]
+    assert nomes == ["Bot básico", "Bom de mercado", "Bot aprimorado"]
+    ia_site.programar("saudacao", "Oi do bom de mercado")
+    with site.expect_request("**/v15/chat") as pedido:
+        site.get_by_test_id("versao-v15").click()
+        expect(site.get_by_test_id("aviso-versao")).to_have_text("Você está falando com o Bom de mercado.")
+        perguntar(site, "Oi")
+    corpo = json.loads(pedido.value.post_data)
+    assert corpo["mensagem"] == "Oi" and corpo["sessao"]
+    expect(_ultima_do_bot(site)).to_have_text("Oi do bom de mercado")
+
+
+@pytest.mark.regression
+@pytest.mark.e2e
+def test_web24_endereco_com_bot_v15_abre_no_bom_de_mercado(page: Page, servidor, ia_site):
+    page.goto("/?bot=v15")
+    expect(page.get_by_test_id("versao-v15")).to_have_attribute("aria-pressed", "true")
+    page.goto("/?bot=qualquer")
+    expect(page.get_by_test_id("versao-v1")).to_have_attribute("aria-pressed", "true")

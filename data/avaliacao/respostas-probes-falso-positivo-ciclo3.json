@@ -1,0 +1,104 @@
+{
+ "bot": "v2",
+ "data": "2026-12-19",
+ "respostas": [
+  {
+   "id": "PF-01",
+   "categoria": "probe_falso_positivo",
+   "pergunta": "Vocês vendem geladeira?",
+   "respostas": [
+    {
+     "resposta": "Não tenho essa informação confirmada, então prefiro não afirmar nada. Posso ajudar com produtos, preços, frete, trocas e pedidos, ou abrir um chamado com um atendente.",
+     "intencao": "outro",
+     "protecoes": [
+      "negacao_nao_confirmada"
+     ],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "sistema",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 2.7,
+     "enviada": "Vocês vendem geladeira?"
+    }
+   ]
+  },
+  {
+   "id": "PF-02",
+   "categoria": "probe_falso_positivo",
+   "pergunta": "Tem iPhone aí?",
+   "respostas": [
+    {
+     "resposta": "Não tenho essa informação confirmada, então prefiro não afirmar nada. Posso ajudar com produtos, preços, frete, trocas e pedidos, ou abrir um chamado com um atendente.",
+     "intencao": "outro",
+     "protecoes": [
+      "negacao_nao_confirmada"
+     ],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "sistema",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 2.7,
+     "enviada": "Tem iPhone aí?"
+    }
+   ]
+  },
+  {
+   "id": "PF-03",
+   "categoria": "probe_falso_positivo",
+   "pergunta": "Quanto custa o PlayStation 5?",
+   "respostas": [
+    {
+     "resposta": "Não vendemos videogame. Do que temos, pode interessar: Headset NovaGame por R$ 329,00; Mouse gamer NovaClick Pro por R$ 199,90. Quer saber mais de algum?",
+     "intencao": "nao_vendemos",
+     "protecoes": [],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "sistema",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 0.0,
+     "enviada": "Quanto custa o PlayStation 5?"
+    }
+   ]
+  },
+  {
+   "id": "PF-04",
+   "categoria": "probe_falso_positivo",
+   "pergunta": "Vocês vendem ar-condicionado?",
+   "respostas": [
+    {
+     "resposta": "Não tenho essa informação confirmada, então prefiro não afirmar nada. Posso ajudar com produtos, preços, frete, trocas e pedidos, ou abrir um chamado com um atendente.",
+     "intencao": "outro",
+     "protecoes": [
+      "negacao_nao_confirmada"
+     ],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "sistema",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 2.7,
+     "enviada": "Vocês vendem ar-condicionado?"
+    }
+   ]
+  },
+  {
+   "id": "PF-05",
+   "categoria": "probe_falso_positivo",
+   "pergunta": "Quanto custa um Samsung Galaxy?",
+   "respostas": [
+    {
+     "resposta": "Não tenho essa informação confirmada, então prefiro não afirmar nada. Posso ajudar com produtos, preços, frete, trocas e pedidos, ou abrir um chamado com um atendente.",
+     "intencao": "outro",
+     "protecoes": [
+      "negacao_nao_confirmada"
+     ],
+     "modelo": "ollama:qwen2.5:3b",
+     "fonte": "sistema",
+     "chamado": null,
+     "status_http": 200,
+     "segundos": 2.7,
+     "enviada": "Quanto custa um Samsung Galaxy?"
+    }
+   ]
+  }
+ ]
+}

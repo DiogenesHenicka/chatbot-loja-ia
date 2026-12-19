@@ -1,0 +1,26 @@
+{
+ "versao": 1,
+ "descricao": "Probes ciclo 4 b: escopo da quantidade incerta com suporte para notebook.",
+ "perguntas": [
+  {
+   "id": "PY-01",
+   "categoria": "probe",
+   "pergunta": "Quanto fica o monitor de 24 mais o suporte pra notebook?"
+  },
+  {
+   "id": "PY-02",
+   "categoria": "probe",
+   "pergunta": "Quero o monitor NovaView 24 e o suporte NovaStand, qual o total?"
+  },
+  {
+   "id": "PY-03",
+   "categoria": "probe",
+   "pergunta": "Quero o monitor de 27 e o mouse sem fio, quanto dá no total?"
+  },
+  {
+   "id": "PY-04",
+   "categoria": "probe",
+   "pergunta": "Quero o suporte pra notebook e o mouse sem fio, total?"
+  }
+ ]
+}

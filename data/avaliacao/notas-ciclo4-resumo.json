@@ -1,0 +1,36 @@
+{
+ "data": "2026-12-19",
+ "regra": "Respostas idênticas às anteriores (exceto número de chamado) mantêm a nota anterior; só as que mudaram foram renotadas.",
+ "v2_ciclo4": {
+  "final3_12": {
+   "pct": 88.9,
+   "mudou": {
+    "G-05": "11->12 (cita 30 dias)",
+    "G-10": "8->12 (3 cabos lido)"
+   }
+  },
+  "38": {
+   "pct": 96.7,
+   "mudou": {
+    "VAG-05": "9->12 (não o vendemos + categorias)"
+   }
+  },
+  "holdout15": {
+   "pct": 93.9,
+   "mudou": {}
+  },
+  "final2_10": {
+   "pct": 93.3,
+   "mudou": {
+    "N-08": "5->12 (chamado, ciclo 3)",
+    "N-09": "9->12 (mouse sem fio declarado, ciclo 3)",
+    "N-10": "12->9 (BUG-030: pede quantidade)"
+   },
+   "obs": "N-08/N-09 corrigidos no ciclo 3 mas só reexecutados agora"
+  },
+  "final1_20": {
+   "pct": 97.1,
+   "mudou": {}
+  }
+ }
+}

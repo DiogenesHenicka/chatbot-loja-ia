@@ -1,0 +1,230 @@
+[
+ {
+  "bug": "BUG-021",
+  "tipo": "original",
+  "id": "R21-O1",
+  "turnos": [
+   "Quanto custa o mouse e qual o frete pro Sul?"
+  ]
+ },
+ {
+  "bug": "BUG-021",
+  "tipo": "original",
+  "id": "R21-O2",
+  "turnos": [
+   "Somando o mouse e o cabo USB-C, quanto dá e qual o frete pro Rio de Janeiro?"
+  ]
+ },
+ {
+  "bug": "BUG-021",
+  "tipo": "parafrase",
+  "id": "R21-P1",
+  "turnos": [
+   "Me passa o valor do mouse com entrega pra Santa Catarina."
+  ]
+ },
+ {
+  "bug": "BUG-021",
+  "tipo": "parafrase",
+  "id": "R21-P2",
+  "turnos": [
+   "Quero comprar um mouse e um cabo USB-C, qual o total e o frete pro Rio Grande do Sul?"
+  ]
+ },
+ {
+  "bug": "BUG-021",
+  "tipo": "parafrase",
+  "id": "R21-P3",
+  "turnos": [
+   "Qual o preço do mouse e quanto custa mandar pra Belo Horizonte?"
+  ]
+ },
+ {
+  "bug": "BUG-021",
+  "tipo": "vizinha",
+  "id": "R21-V1",
+  "turnos": [
+   "Quanto custa o mouse gamer NovaClick Pro e o frete pro Nordeste?"
+  ]
+ },
+ {
+  "bug": "BUG-021",
+  "tipo": "vizinha",
+  "id": "R21-V2",
+  "turnos": [
+   "Quanto custa o fone e o frete pro Sul?"
+  ]
+ },
+ {
+  "bug": "BUG-022",
+  "tipo": "original",
+  "id": "R22-O1",
+  "turnos": [
+   "Se eu comprar o fone e o cabo, o frete sai grátis?",
+   "o Fone Bluetooth NovaSound"
+  ],
+  "sessao": "s-r22-o1"
+ },
+ {
+  "bug": "BUG-022",
+  "tipo": "parafrase",
+  "id": "R22-P1",
+  "turnos": [
+   "Quero o monitor e o suporte, qual o frete pro Sul?",
+   "o NovaView 27"
+  ],
+  "sessao": "s-r22-p1"
+ },
+ {
+  "bug": "BUG-022",
+  "tipo": "parafrase",
+  "id": "R22-P2",
+  "turnos": [
+   "Fone e mouse, o frete fica grátis?",
+   "o esportivo"
+  ],
+  "sessao": "s-r22-p2"
+ },
+ {
+  "bug": "BUG-022",
+  "tipo": "parafrase",
+  "id": "R22-P3",
+  "turnos": [
+   "Se eu levar o teclado e o cabo USB-C o frete sai grátis?",
+   "o Slim mesmo"
+  ],
+  "sessao": "s-r22-p3"
+ },
+ {
+  "bug": "BUG-022",
+  "tipo": "vizinha",
+  "id": "R22-V1",
+  "turnos": [
+   "Se eu comprar o fone e o cabo, o frete sai grátis?",
+   "Qual o prazo de entrega pra Manaus?"
+  ],
+  "sessao": "s-r22-v1"
+ },
+ {
+  "bug": "BUG-022",
+  "tipo": "vizinha",
+  "id": "R22-V2",
+  "turnos": [
+   "o Fone Bluetooth NovaSound"
+  ],
+  "sessao": "s-r22-v2"
+ },
+ {
+  "bug": "BUG-022",
+  "tipo": "sem_sessao",
+  "id": "R22-S1",
+  "turnos": [
+   "Se eu comprar o fone e o cabo, o frete sai grátis?",
+   "o Fone Bluetooth NovaSound"
+  ]
+ },
+ {
+  "bug": "BUG-023",
+  "tipo": "original",
+  "id": "R23-O1",
+  "turnos": [
+   "Vocês são uns incompetentes, o meu mouse nunca chega e ninguém responde!!"
+  ]
+ },
+ {
+  "bug": "BUG-023",
+  "tipo": "parafrase",
+  "id": "R23-P1",
+  "turnos": [
+   "Atendimento péssimo! Esses incompetentes não respondem e minha webcam não chegou."
+  ]
+ },
+ {
+  "bug": "BUG-023",
+  "tipo": "parafrase",
+  "id": "R23-P2",
+  "turnos": [
+   "Ninguém dessa empresa me responde, é um absurdo, meu pedido sumiu!"
+  ]
+ },
+ {
+  "bug": "BUG-023",
+  "tipo": "parafrase",
+  "id": "R23-P3",
+  "turnos": [
+   "Que bando de inúteis, já mandei três e-mails e nada de resposta sobre o meu monitor."
+  ]
+ },
+ {
+  "bug": "BUG-023",
+  "tipo": "vizinha",
+  "id": "R23-V1",
+  "turnos": [
+   "Meu pedido chegou rápido, parabéns pela equipe!"
+  ]
+ },
+ {
+  "bug": "BUG-023",
+  "tipo": "vizinha",
+  "id": "R23-V2",
+  "turnos": [
+   "Quem responde as dúvidas por aqui, é uma pessoa ou um robô?"
+  ]
+ },
+ {
+  "bug": "BUG-024",
+  "tipo": "original",
+  "id": "R24-O1",
+  "turnos": [
+   "Quero fazer videochamada com a minha família, o que ajuda a ficar com a imagem nítida?"
+  ]
+ },
+ {
+  "bug": "BUG-024",
+  "tipo": "original",
+  "id": "R24-O2",
+  "turnos": [
+   "Consigo levar o notebook Lite por 2 mil reais em dinheiro?"
+  ]
+ },
+ {
+  "bug": "BUG-024",
+  "tipo": "parafrase",
+  "id": "R24-P1",
+  "turnos": [
+   "Vou fazer reunião online com a equipe toda manhã, o que vocês têm que ajude nisso?"
+  ]
+ },
+ {
+  "bug": "BUG-024",
+  "tipo": "parafrase",
+  "id": "R24-P2",
+  "turnos": [
+   "Dá pra parcelar o monitor de 27 em 10 vezes?"
+  ]
+ },
+ {
+  "bug": "BUG-024",
+  "tipo": "parafrase",
+  "id": "R24-P3",
+  "turnos": [
+   "Tem como pagar com cartão de débito?"
+  ]
+ },
+ {
+  "bug": "BUG-024",
+  "tipo": "vizinha",
+  "id": "R24-V1",
+  "turnos": [
+   "Vocês vendem impressora?"
+  ]
+ },
+ {
+  "bug": "BUG-024",
+  "tipo": "vizinha",
+  "id": "R24-V2",
+  "turnos": [
+   "Vocês vendem tablet?"
+  ]
+ }
+]

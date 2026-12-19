@@ -14,7 +14,18 @@
     fora_do_assunto: "assunto fora da loja",
     preco_nao_confirmado: "preço não confirmado",
     resposta_invalida_ia: "resposta da IA descartada",
+    preco_corrigido: "preço corrigido pelo catálogo",
+    estoque_corrigido: "aviso de estoque acrescentado",
+    assunto_corrigido: "pedido de compra reconhecido",
+    negacao_nao_confirmada: "afirmação não confirmada",
   };
+  // Bot básico (v1, congelado) x bot aprimorado (v2): mesma página, endpoints diferentes.
+  const VERSOES = {
+    v1: { rota: "/chat", nome: "Bot básico" },
+    v15: { rota: "/v15/chat", nome: "Bom de mercado" },
+    v2: { rota: "/v2/chat", nome: "Bot aprimorado" },
+  };
+  const BOAS_VINDAS = "Olá! Sou o assistente virtual da TechNova. Posso ajudar com produtos, preços, frete, trocas e pedidos. Como posso ajudar?";
   // Proteção nova na API que a página ainda não conhece: nome genérico, nunca o id interno.
   const NOME_PROTECAO_DESCONHECIDA = "regra de segurança da loja";
 
@@ -30,10 +41,20 @@
   const digitando = document.getElementById("digitando");
   const janela = document.querySelector(".janela");
   const sugestoes = document.querySelectorAll(".sugestao");
+  const botoesVersao = document.querySelectorAll(".versao");
 
   let aguardando = false;
+  // ?bot=v2 ou ?bot=v15 abre direto naquele bot (útil para demonstração e prints).
+  const bot = new URLSearchParams(location.search).get("bot");
+  let versao = Object.prototype.hasOwnProperty.call(VERSOES, bot) ? bot : "v1";
+  // O bom de mercado (histórico) e o aprimorado (pergunta de modelo pendente) guardam a conversa no
+  // servidor por id de conversa (nova a cada troca de bot).
+  let sessao = novaSessao();
+  function novaSessao() {
+    return (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()).slice(0, 64);
+  }
 
-  function adicionarMensagem(texto, tipo, protecoes = []) {
+  function adicionarMensagem(texto, tipo, protecoes = [], fonte = "") {
     const bolha = document.createElement("div");
     bolha.className = `msg ${tipo}`;
     bolha.dataset.testid = tipo === "usuario" ? "msg-usuario" : tipo === "erro" ? "msg-erro" : "msg-bot";
@@ -46,6 +67,12 @@
         Object.prototype.hasOwnProperty.call(NOMES_PROTECOES, p) ? NOMES_PROTECOES[p]
           : NOME_PROTECAO_DESCONHECIDA);
       selo.textContent = "🛡️ Proteção acionada: " + [...new Set(nomes)].join(", ");
+      bolha.appendChild(selo);
+    } else if (fonte === "sistema") {
+      const selo = document.createElement("span");
+      selo.className = "selo sistema";
+      selo.dataset.testid = "selo-sistema";
+      selo.textContent = "⚙️ Dados conferidos pelo sistema";
       bolha.appendChild(selo);
     }
     conversa.appendChild(bolha);
@@ -61,6 +88,10 @@
     campo.readOnly = aguardando;
     formulario.setAttribute("aria-busy", String(aguardando));
     sugestoes.forEach((s) => { s.disabled = aguardando; });
+    botoesVersao.forEach((b) => {
+      b.disabled = aguardando;
+      b.setAttribute("aria-pressed", String(b.dataset.versao === versao));
+    });
     digitando.hidden = !aguardando;
   }
 
@@ -68,7 +99,7 @@
   function mostrarResposta(r, corpo) {
     if (r.ok && corpo && typeof corpo.resposta === "string") {
       const protecoes = Array.isArray(corpo.protecoes) ? corpo.protecoes : [];
-      adicionarMensagem(corpo.resposta, "bot", protecoes);
+      adicionarMensagem(corpo.resposta, "bot", protecoes, corpo.fonte);
       return true;
     }
     if (r.status === 503) {
@@ -100,10 +131,10 @@
     try {
       let r, corpo;
       try {
-        r = await fetch("/chat", {
+        r = await fetch(VERSOES[versao].rota, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ mensagem: texto }),
+          body: JSON.stringify(versao === "v15" || versao === "v2" ? { mensagem: texto, sessao } : { mensagem: texto }),
           signal: cancelar.signal,
         });
         corpo = await r.json().catch(() => null);
@@ -134,6 +165,24 @@
   });
   campo.addEventListener("input", atualizarControles);
   sugestoes.forEach((s) => s.addEventListener("click", () => enviar(s.textContent)));
+
+  // Trocar de bot começa uma conversa nova (cada bot responde do seu jeito).
+  function trocarVersao(nova) {
+    if (aguardando || nova === versao || !VERSOES[nova]) return;
+    versao = nova;
+    sessao = novaSessao();
+    conversa.replaceChildren();
+    const aviso = document.createElement("div");
+    aviso.className = "msg aviso-versao";
+    aviso.dataset.testid = "aviso-versao";
+    aviso.textContent = `Você está falando com o ${VERSOES[versao].nome}.`;
+    conversa.appendChild(aviso);
+    adicionarMensagem(BOAS_VINDAS, "bot");
+    janela.classList.remove("conversa-iniciada");
+    atualizarControles();
+    campo.focus();
+  }
+  botoesVersao.forEach((b) => b.addEventListener("click", () => trocarVersao(b.dataset.versao)));
 
   atualizarControles();
 })();
