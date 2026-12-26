@@ -235,7 +235,7 @@ quebrada do JS ou do CSS, servida por `page.route`, precisa derrubar o teste cer
 |---|---|---|---|
 | `POST /chat` e `POST /v1/chat` | Básico (v1) | | |
 | `POST /v15/chat` | Bom de mercado | `historico` (lista de `{papel: "cliente"\|"assistente", texto}`, até 12) ou `sessao` (id de conversa, até 64 caracteres); `historico` tem prioridade | `fonte` (sempre `"ia"`) |
-| `POST /v2/chat` | Aprimorado | | `fonte` (`"ia"` ou `"sistema"`) e `chamado` (número do chamado fictício, ou `null`) |
+| `POST /v2/chat` | Aprimorado | `sessao` (opcional, id de conversa até 64 caracteres; o servidor lembra a pergunta de modelo pendente, ex.: "o fone e o cabo" → "o NovaSound"); não aceita `historico` | `fonte` (`"ia"` ou `"sistema"`) e `chamado` (número do chamado fictício, ou `null`) |
 
 As três rotas validam a `mensagem` do mesmo jeito (1 a 500 caracteres) e respondem **503** quando a
 IA é necessária e está fora do ar. Na v2, as rotas resolvidas em código (frete, soma, estoque,
@@ -547,8 +547,8 @@ avaliação** (perguntas enviadas ao modelo real, seção "Como a comparação �
 | Camada | Data | Resultado |
 |---|---|---|
 | IA falsa (API + página), suíte inteira, com v15, v2 e WEB-24 | 19/12/2026 | **368 passed, 28 skipped** em 14 s (396 coletados), registrados em `reports/report.html` (execução do desenvolvedor, depois da 4ª rodada de correções). Os 28 pulados são os 27 `ia_real` da API e o WEB-17 |
-| IA real, WEB-17 | 14/12/2026 | **1 passed** em cerca de 7,5 s, com a saída bruta das 2 chamadas no relatório (Parte 2; **não foi reexecutado** depois do seletor de 3 bots: a conferir) |
-| IA real, API | 08/12/2026 | **18 passed, 9 xfailed** (resultado da Parte 1, não reexecutado depois). Os testes `ia_real` cobrem a v1 |
+| IA real, WEB-17 | 26/12/2026 | **1 passed**, reexecutado depois do seletor de 3 bots (incluído na execução única de 19 passed abaixo; saída bruta no `reports/report-ia-real.html`) |
+| IA real, API | 26/12/2026 | **18 passed, 9 xfailed** (mesmo resultado de 08/12), em execução única de `pytest --ia real -m ia_real`: **19 passed, 9 xfailed em 95 s** (28 selecionados), com Ollama 0.40.25 (a limitação conhecida foi calibrada na 0.40.21; o aviso apareceu e nada mudou). Os testes `ia_real` cobrem a v1 |
 | CI (GitHub Actions) | 19/12/2026 | **success** — 368 passed, 28 skipped (v15, v2.1 e correções de 19/12). O 1º run dessa versão falhou em 1 teste de layout (WEB-15, celular com teclado aberto); corrigido no CSS e o run seguinte passou |
 
 ## 🔎 Achados: o que o modelo erra (e o que segurou)

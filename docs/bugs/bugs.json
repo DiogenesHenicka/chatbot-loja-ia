@@ -1,6 +1,6 @@
 {
   "titulo": "Relatório de bugs — Chatbot TechNova (v1 → v2.1)",
-  "subtitulo": "Assistente virtual com IA — bugs da versão básica, reteste na aprimorada (v2, v2.1, ciclos 2 e 3) e novos achados",
+  "subtitulo": "Assistente virtual com IA — bugs da versão básica, reteste na aprimorada (v2, v2.1, ciclos 1 a 4) e novos achados",
   "sistema": "Chatbot de atendimento TechNova (API + página de chat com IA local)",
   "cliente": "TechNova (loja fictícia de demonstração)",
   "versao": "v1: 0551d2a · v2: bot aprimorado (14/12/2026) · v2.1: correções (19/12/2026) · v2.1 ciclos 2, 3 e 4 (19/12/2026)",
