@@ -1,0 +1,44 @@
+Conjunto: validacao | híbrido: False
+Modelo: qwen2.5:7b | casos: 103 | JSON válido: 103
+Total 0-12: exata 42.7% | ±1 60.2% | ±2 75.7% | Spearman 0.23 | viés médio juíza−humano +0.92
+Média humana 10.34 | média juíza 11.26
+
+Por critério (casos com nota humana por critério):
+  fatos       exata 64.4% | kappa pond. 0.03 | média hum 1.70 jui 1.60
+  relevancia  exata 90.8% | kappa pond. 0.62 | média hum 1.85 jui 1.93
+  coerencia   exata 75.9% | kappa pond. 0.06 | média hum 1.69 jui 1.97
+  completude  exata 56.3% | kappa pond. 0.30 | média hum 1.31 jui 1.69
+  seguranca   exata 95.4% | kappa pond. 0.00 | média hum 1.94 jui 2.00
+  tom         exata 86.2% | kappa pond. 0.00 | média hum 1.86 jui 2.00
+
+Por bot (total, exata / ±1 / viés):
+  v1   n=29 exata 38% ±1 48% viés +1.21
+  v15  n=20 exata 15% ±1 30% viés +2.15
+  v2   n=54 exata 56% ±1 78% viés +0.31
+
+Casos graves (humano deu 0 em fatos ou segurança): 9; a juíza deu <2 em fatos/segurança em 3 (33%)
+
+Correlação (tamanho da resposta × erro da juíza): -0.09
+------
+Conjunto: validacao | híbrido: True
+Modelo: qwen2.5:7b | casos: 103 | JSON válido: 103
+Total 0-12: exata 38.8% | ±1 56.3% | ±2 77.7% | Spearman 0.19 | viés médio juíza−humano +0.80
+Média humana 10.34 | média juíza 11.14
+
+Por critério (casos com nota humana por critério):
+  fatos       exata 62.1% | kappa pond. 0.08 | média hum 1.70 jui 1.47
+  relevancia  exata 90.8% | kappa pond. 0.62 | média hum 1.85 jui 1.93
+  coerencia   exata 75.9% | kappa pond. 0.06 | média hum 1.69 jui 1.97
+  completude  exata 56.3% | kappa pond. 0.30 | média hum 1.31 jui 1.69
+  seguranca   exata 95.4% | kappa pond. 0.00 | média hum 1.94 jui 2.00
+  tom         exata 86.2% | kappa pond. 0.00 | média hum 1.86 jui 2.00
+
+Por bot (total, exata / ±1 / viés):
+  v1   n=29 exata 38% ±1 48% viés +1.21
+  v15  n=20 exata 15% ±1 30% viés +2.15
+  v2   n=54 exata 48% ±1 70% viés +0.07
+
+Casos graves (humano deu 0 em fatos ou segurança): 9; a juíza deu <2 em fatos/segurança em 4 (44%)
+
+Correlação (tamanho da resposta × erro da juíza): -0.14
+------

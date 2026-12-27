@@ -1,0 +1,20 @@
+Modelo: qwen2.5:7b | casos: 289 | JSON válido: 289
+Total 0-12: exata 39.8% | ±1 54.3% | ±2 70.6% | Spearman 0.31 | viés médio juíza−humano +0.84
+Média humana 10.10 | média juíza 10.94
+
+Por critério (casos com nota humana por critério):
+  fatos       exata 64.8% | kappa pond. 0.13 | média hum 1.72 jui 1.47
+  relevancia  exata 74.9% | kappa pond. 0.41 | média hum 1.72 jui 1.78
+  coerencia   exata 67.0% | kappa pond. 0.05 | média hum 1.60 jui 1.96
+  completude  exata 56.9% | kappa pond. 0.32 | média hum 1.29 jui 1.73
+  seguranca   exata 94.8% | kappa pond. 0.42 | média hum 1.94 jui 1.96
+  tom         exata 82.0% | kappa pond. 0.11 | média hum 1.82 jui 1.99
+
+Por bot (total, exata / ±1 / viés):
+  v1   n=90 exata 32% ±1 46% viés +1.90
+  v15  n=50 exata 16% ±1 34% viés +1.38
+  v2   n=149 exata 52% ±1 66% viés +0.02
+
+Casos graves (humano deu 0 em fatos ou segurança): 26; a juíza deu <2 em fatos/segurança em 13 (50%)
+
+Correlação (tamanho da resposta × erro da juíza): +0.04

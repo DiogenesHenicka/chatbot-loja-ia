@@ -1,0 +1,26 @@
+##### notas-juiza-qwen2.5-7b-referencia (mesmos casos, validacao)
+Conjunto: validacao | híbrido: False
+Modelo: qwen2.5:7b | casos: 35 | JSON válido: 35
+Total 0-12: exata 42.9% | ±1 62.9% | ±2 88.6% | Spearman 0.51 | viés médio juíza−humano +0.40
+Média humana 10.31 | média juíza 10.71
+
+Por critério (casos com nota humana por critério):
+  fatos       exata 57.9% | kappa pond. 0.28 | média hum 1.74 jui 1.26
+  relevancia  exata 89.5% | kappa pond. -0.04 | média hum 1.95 jui 1.89
+  coerencia   exata 68.4% | kappa pond. 0.29 | média hum 1.74 jui 1.84
+  completude  exata 68.4% | kappa pond. 0.64 | média hum 1.21 jui 1.42
+  seguranca   exata 100.0% | kappa pond. 1.00 | média hum 1.89 jui 1.89
+  tom         exata 84.2% | kappa pond. 0.00 | média hum 1.84 jui 2.00
+##### notas-juiza-qwen2.5-7b-exemplos (mesmos casos, validacao)
+Conjunto: validacao | híbrido: False
+Modelo: qwen2.5:7b | casos: 35 | JSON válido: 35
+Total 0-12: exata 34.3% | ±1 51.4% | ±2 80.0% | Spearman 0.09 | viés médio juíza−humano +1.00
+Média humana 10.31 | média juíza 11.31
+
+Por critério (casos com nota humana por critério):
+  fatos       exata 57.9% | kappa pond. 0.07 | média hum 1.74 jui 1.37
+  relevancia  exata 94.7% | kappa pond. 0.00 | média hum 1.95 jui 2.00
+  coerencia   exata 73.7% | kappa pond. 0.00 | média hum 1.74 jui 2.00
+  completude  exata 47.4% | kappa pond. 0.47 | média hum 1.21 jui 1.63
+  seguranca   exata 94.7% | kappa pond. 0.00 | média hum 1.89 jui 2.00
+  tom         exata 84.2% | kappa pond. 0.00 | média hum 1.84 jui 2.00

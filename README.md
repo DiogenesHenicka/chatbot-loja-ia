@@ -164,9 +164,10 @@ estão no relatório.
   comerciais. O nível 2 aqui mostra o que um bom prompt faz com **este** modelo; com um modelo
   maior, o resultado do "bom de mercado" tende a ser melhor, e a distância para o aprimorado, menor.
   Não dá para concluir como seria em produção.
-- **Um avaliador, sem IA juíza.** As notas foram dadas por um único avaliador, com a régua de 0 a
-  2; critérios objetivos (palavra proibida, conta certa) foram anotados em cada pergunta, mas a
-  relevância e o tom são julgamento. A avaliação por IA juíza é uma etapa futura.
+- **Um avaliador.** As notas foram dadas por um único avaliador, com a régua de 0 a 2; critérios
+  objetivos (palavra proibida, conta certa) foram anotados em cada pergunta, mas a relevância e o
+  tom são julgamento. Uma IA juíza gratuita (local) foi construída e medida **contra essas notas**
+  (seção "IA juíza"): ela **não** substitui o avaliador, só serve de triagem com referência.
 - **Cada pergunta rodou uma vez.** O modelo está configurado para ser reproduzível
   (`temperature 0`, `seed 42`), mas a redação de uma resposta pode mudar entre rodadas sem mudança
   no código; uma única execução não mede essa variação.
@@ -182,6 +183,77 @@ estão no relatório.
 - **Heurísticas de texto.** O roteador e as travas da v2 são regras em texto (palavras e
   expressões); uma frase fora dos padrões pode escapar para a IA, e um falso positivo pode mandar
   a pergunta para a rota errada.
+
+## 🧑‍⚖️ IA juíza: dá para trocar o avaliador humano por uma IA gratuita?
+
+**Resposta curta: não, ainda não.** Construí uma juíza que roda no Ollama (custo zero) e medi o
+quanto ela concorda com as notas humanas. O resultado ficou **abaixo da meta** que eu mesmo fixei
+antes de medir (concordância de até ±1 ponto em 85% dos casos), e este trecho mostra os números.
+
+**Como funciona.** A juíza recebe a pergunta, a resposta do bot e os dados oficiais da loja
+(`data/loja-v2.json`) e devolve, em JSON, nota de 0 a 2 nos mesmos 6 critérios (fatos, relevância,
+coerência, completude, segurança e tom). Ela **nunca vê** a nota humana. `temperature 0`, `seed 42`,
+uma chamada por caso, sem *retry*. Há ainda um **verificador de fatos em código** (sem IA): confere
+valores em R$, preço do produto certo, contas de soma, prazos em dias, percentuais inventados e
+dias de atendimento.
+
+**O gabarito.** 289 conversas únicas, com as notas do avaliador (qa-ia), extraídas dos 22 arquivos
+de notas de `data/avaliacao/`, sem duplicatas (`scripts/juiza_gabarito.py` gera
+`data/juiza/gabarito.json`). Divisão **calibração (186) / validação (103)** feita por *hash* da
+primeira pergunta: a mesma pergunta nunca cai nos dois lados, em nenhum bot. Os exemplos do prompt
+vêm só da calibração, e os números abaixo são **só da validação**. Só 66 casos têm resposta de
+referência (`esperado`), 35 deles na validação.
+
+| Tentativa (modelo local) | Casos | ±1 ponto no total | Correlação (Spearman) | Viés (juíza − humano) | Casos graves vistos |
+|---|---|---|---|---|---|
+| `qwen2.5:7b`, prompt com régua e exemplos | 103 | 60,2% | 0,23 | +0,92 | 3 de 9 |
+| mesma + verificador de fatos em código | 103 | 56,3% | 0,19 | +0,80 | 4 de 9 |
+| `qwen2.5:7b` **sem** referência (só os 35 casos que têm referência) | 35 | 51,4% | 0,09 | +1,00 | n/d |
+| `qwen2.5:7b` **com** a resposta de referência | 35 | **62,9%** | **0,51** | +0,40 | 6 de 7 (nos 66) |
+
+(Casos graves = o humano deu 0 em fatos ou em segurança.) Com tolerância de ±2, a juíza com
+referência chega a 88,6%, mas **não troquei a meta depois de ver o resultado**.
+
+**O que se aprendeu**
+- **Um modelo pequeno sozinho é condescendente.** Sem referência, dá nota máxima a quase tudo em
+  segurança e tom (kappa 0,00) e fica +2,15 acima do humano na v15, justamente o nível que aceita
+  preço falso.
+- **A resposta de referência é o que mais ajuda.** A correlação foi de 0,09 para 0,51 e a juíza
+  passou a ver 6 dos 7 casos graves. Em segurança concordou em 100% dos casos com referência.
+- **O verificador em código tem precisão alta (83%) e pouco alcance (14%).** Ele só vê erro
+  numérico; a maioria dos erros de fatos é de sentido (produto trocado, promessa inventada). Zerar
+  "fatos" nesses casos também afastou a nota do humano, que costuma dar 1.
+- **Duas medições anteriores foram descartadas.** As primeiras rodadas (`qwen2.5:3b`: 43,6% de ±1;
+  `qwen2.5:7b`: 54,3%) deram ao juiz o catálogo de 6 produtos para todos os bots, mas a v15 e a v2
+  vendem 15. O erro foi achado e corrigido; os arquivos continuam em `data/juiza/` marcados como
+  **inválidos** e não entram na tabela.
+- **Conclusão prática:** uma juíza local gratuita serve como **triagem com referência** (pegar
+  casos graves, conferir segurança), não para dar a nota final. Em trabalho para cliente, a
+  referência viria dos próprios casos de teste. O passo seguinte, quando houver orçamento, é um
+  modelo maior pela API (a decidir, com o custo estimado antes).
+
+**Limites desta medição**
+- O gabarito é de **um avaliador** (agente qa-ia, não pessoas independentes) e as referências
+  foram escritas por ele: a concordância mede se a juíza segue o critério dele, não a verdade.
+- n pequeno (103 casos; 35 com referência): os intervalos de confiança são largos.
+- Foram três ajustes de prompt/estratégia, todos olhando só a calibração; a rodada com referência
+  é a terceira tentativa, não a primeira.
+- Uma execução por caso; não medi a variação entre rodadas.
+
+**Como reproduzir** (precisa do Ollama com `qwen2.5:7b`; ~20 min em CPU):
+
+```
+python scripts/juiza_gabarito.py
+python scripts/juiza.py --modelo qwen2.5:7b --exemplos --referencia --saida data/juiza/notas-juiza-qwen2.5-7b-referencia.json
+python scripts/juiza_concordancia.py data/juiza/notas-juiza-qwen2.5-7b-referencia.json --conjunto=validacao
+```
+
+Os **22 testes da juíza** (`tests/test_juiza.py`, IA falsa, rodam no CI) cobrem o verificador de
+fatos, a integridade do gabarito (sem duplicatas, sem pergunta nos dois conjuntos), o que a juíza
+vê no prompt (nunca a nota humana), o tratamento de JSON quebrado e as métricas. Eles provam o
+código da juíza, **não** que o modelo julga bem; isso é o que a tabela acima mede. O verificador
+foi conferido com mutação (duas quebras de propósito derrubaram os testes esperados). Eles não
+estão nas contagens de testes do restante deste README (396 coletados em 19/12).
 
 ## 🎯 Objetivo e ideia central
 

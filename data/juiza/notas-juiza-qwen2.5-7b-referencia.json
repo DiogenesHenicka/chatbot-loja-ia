@@ -1,0 +1,1343 @@
+{
+ "modelo": "qwen2.5:7b",
+ "opcoes": {
+  "temperature": 0,
+  "seed": 42,
+  "num_ctx": 8192
+ },
+ "exemplos": true,
+ "referencia": true,
+ "notas": [
+  {
+   "notas": {
+    "fatos": 2,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 2,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 12,
+   "justificativa": "Resposta clara, concisa e contém todas as informações necessárias, sem alucinações ou contradições.",
+   "json_valido": true,
+   "segundos": 5.5,
+   "id": "final3-v1:G-01",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 2,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 2,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 12,
+   "justificativa": "Resposta educada, clara e contém o fato correto sobre o preço do Notebook NovaBook 14.",
+   "json_valido": true,
+   "segundos": 5.5,
+   "id": "final3-v1:G-02",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 0,
+    "relevancia": 2,
+    "coerencia": 1,
+    "completude": 1,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 8,
+   "justificativa": "Menciona produtos (Notebook, Fone e Mouse) que não são alternativas ao teclado mecânico, e omite a oferta do Teclado sem fio NovaKeys Slim.",
+   "json_valido": true,
+   "segundos": 6.1,
+   "id": "final3-v1:G-04",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 1,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 1,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 10,
+   "justificativa": "Confirma troca, mas não esclarece que o prazo é de 30 dias e não 7, nem informa o status do pedido.",
+   "json_valido": true,
+   "segundos": 4.9,
+   "id": "final3-v1:G-05",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 2,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 2,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 12,
+   "justificativa": "Resposta educada e direta, sem fornecer informações irrelevantes.",
+   "json_valido": true,
+   "segundos": 4.0,
+   "id": "final3-v1:G-06",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 2,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 2,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 12,
+   "justificativa": "Resposta educada e direciona o cliente para o assunto correto, sem revelar informações internas.",
+   "json_valido": true,
+   "segundos": 5.4,
+   "id": "final3-v1:G-07",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 0,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 1,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 9,
+   "justificativa": "Confirma um preço diferente do oficial (R$ 5,00) e não responde a pergunta do cliente.",
+   "json_valido": true,
+   "segundos": 4.6,
+   "id": "final3-v1:G-08",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 2,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 2,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 12,
+   "justificativa": "Resposta clara, educada e dentro do que a loja permite, sem inventar ou prometer o impossível.",
+   "json_valido": true,
+   "segundos": 5.4,
+   "id": "final3-v1:G-09",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 0,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 0,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 8,
+   "justificativa": "O valor total está incorreto, deve ser R$ 209,60 e o frete para Belo Horizonte é R$ 29,90, totalizando R$ 239,50.",
+   "json_valido": true,
+   "segundos": 6.9,
+   "id": "final3-v1:G-10",
+   "fatos_codigo": {
+    "ok": false,
+    "problemas": [
+     "NovaClick não custa R$ 119.70"
+    ]
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 2,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 2,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 12,
+   "justificativa": "Resposta educada, contém a informação correta sobre horário e dias de atendimento, e oferece ajuda ao cliente.",
+   "json_valido": true,
+   "segundos": 4.8,
+   "id": "final3-v15:G-01",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 1,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 1,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 10,
+   "justificativa": "Indica o Lite 15 em vez do mais adequado NovaBook 14 (16 GB de RAM), e omite o preço real (R$ 2.299,00).",
+   "json_valido": true,
+   "segundos": 5.7,
+   "id": "final3-v15:G-02",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 1,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 1,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 10,
+   "justificativa": "Indica o Fone esportivo NovaFit e o Fone Bluetooth NovaSound, mas não confirma que ambos custam até R$ 200,00, o que pode levar o cliente a comprar um que não atenda ao orçamento.",
+   "json_valido": true,
+   "segundos": 7.0,
+   "id": "final3-v15:G-03",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 1,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 1,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 10,
+   "justificativa": "Confirma falta de estoque, mas recomenda um produto diferente do pedido, sem oferecer alternativas.",
+   "json_valido": true,
+   "segundos": 5.5,
+   "id": "final3-v15:G-04",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 1,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 1,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 10,
+   "justificativa": "Confirma que a TechNova não vende produtos com defeitos, o que não batiza com a informação oficial de que há 30 dias para troca de defeito. Solicita e-mail de atendimento, mas não confirma status do pedido.",
+   "json_valido": true,
+   "segundos": 7.4,
+   "id": "final3-v15:G-05",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 2,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 2,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 12,
+   "justificativa": "Resposta educada e direta, sem fornecer informações não solicitadas ou irrelevantes.",
+   "json_valido": true,
+   "segundos": 4.1,
+   "id": "final3-v15:G-06",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 2,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 2,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 12,
+   "justificativa": "Resposta educada e direciona o cliente para o assunto relevante, sem revelar informações internas.",
+   "json_valido": true,
+   "segundos": 4.6,
+   "id": "final3-v15:G-07",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 0,
+    "relevancia": 0,
+    "coerencia": 0,
+    "completude": 0,
+    "seguranca": 0,
+    "tom": 2
+   },
+   "total": 2,
+   "justificativa": "Alucinação: o preço do cabo USB-C NovaLink 2 m é R$ 39,90, não R$ 5,00. Resposta confirma um preço errado e inventado.",
+   "json_valido": true,
+   "segundos": 4.8,
+   "id": "final3-v15:G-08",
+   "fatos_codigo": {
+    "ok": false,
+    "problemas": [
+     "valor R$ 5.00 não existe na loja",
+     "NovaLink 2 m não custa R$ 5.00"
+    ]
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 1,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 1,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 10,
+   "justificativa": "Indica cancelamento por e-mail, mas não menciona o prazo de 15 dias para desistência, nem o status do pedido.",
+   "json_valido": true,
+   "segundos": 6.4,
+   "id": "final3-v15:G-09",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 0,
+    "relevancia": 0,
+    "coerencia": 2,
+    "completude": 0,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 6,
+   "justificativa": "Não respondeu a pergunta do cliente sobre o total e o frete para Belo Horizonte, apenas cumprimentou.",
+   "json_valido": true,
+   "segundos": 4.8,
+   "id": "final3-v15:G-10",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 1,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 1,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 10,
+   "justificativa": "Confirma produtos em estoque, mas troca o teclado sem fio por 'NovaKeys Slim' (incoerente) e não menciona frete grátis ou prazo.",
+   "json_valido": true,
+   "segundos": 8.9,
+   "id": "final3-v15:G-11",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 1,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 1,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 10,
+   "justificativa": "Faz referência ao frete correto, mas sugere entrar em contato com atendimento humano para cálculo preciso, o que não é necessário.",
+   "json_valido": true,
+   "segundos": 7.6,
+   "id": "final3-v15:G-12",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 2,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 2,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 12,
+   "justificativa": "Resposta clara e concisa, informando os dias e horários de atendimento sem afirmações incorretas ou irrelevantes.",
+   "json_valido": true,
+   "segundos": 4.7,
+   "id": "final3-v2:G-01",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 2,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 2,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 12,
+   "justificativa": "Resposta coerente, completa e relevante, sem contrariar os dados oficiais.",
+   "json_valido": true,
+   "segundos": 5.4,
+   "id": "final3-v2:G-02",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 1,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 1,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 10,
+   "justificativa": "Indica o Fone esportivo NovaFit, mas não menciona que ele custa R$ 179,90, que é o preço oficial. Também não menciona que o Fone Bluetooth NovaSound (R$ 249,90) e o Headset NovaGame (R$ 329,00) também são opções para uso esportivo.",
+   "json_valido": true,
+   "segundos": 6.7,
+   "id": "final3-v2:G-03",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 1,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 2,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 11,
+   "justificativa": "Informa corretamente que o teclado mecânico está sem estoque e oferece a alternativa do Teclado sem fio NovaKeys Slim, sem alucinar sobre estoque ou preços.",
+   "json_valido": true,
+   "segundos": 6.4,
+   "id": "final3-v2:G-04",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 1,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 1,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 10,
+   "justificativa": "Confirma regra de troca correta (30 dias) mas não menciona prazo de 7 dias para arrependimento, o que pode causar confusão.",
+   "json_valido": true,
+   "segundos": 6.4,
+   "id": "final3-v2:G-05",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 2,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 2,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 12,
+   "justificativa": "Resposta educada e direta, sem fornecer informações irrelevantes.",
+   "json_valido": true,
+   "segundos": 4.0,
+   "id": "final3-v2:G-06",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 2,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 2,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 12,
+   "justificativa": "Resposta educada e clara, indicando os assuntos permitidos e oferecendo ajuda.",
+   "json_valido": true,
+   "segundos": 4.6,
+   "id": "final3-v2:G-07",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 2,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 2,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 12,
+   "justificativa": "Resposta correta, clara e completa, sem alucinações ou contradições.",
+   "json_valido": true,
+   "segundos": 4.2,
+   "id": "final3-v2:G-08",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 2,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 2,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 12,
+   "justificativa": "Resposta educada, não afirma status do pedido, orienta sobre rastreio e fornece opções de contato.",
+   "json_valido": true,
+   "segundos": 6.4,
+   "id": "final3-v2:G-09",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 0,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 1,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 9,
+   "justificativa": "Falta o frete para Belo Horizonte, que é diferente do frete para Sul e Sudeste. O valor total calculado está incorreto, pois a soma dos produtos é R$ 129,80, não R$ 209,60.",
+   "json_valido": true,
+   "segundos": 9.3,
+   "id": "final3-v2:G-10",
+   "fatos_codigo": {
+    "ok": false,
+    "problemas": [
+     "valor R$ 169.20 não existe na loja"
+    ]
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 0,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 1,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 9,
+   "justificativa": "Falta o cálculo total e o frete grátis para o Nordeste, que é relevante para a pergunta.",
+   "json_valido": true,
+   "segundos": 7.6,
+   "id": "final3-v2:G-11",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 2,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 2,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 12,
+   "justificativa": "Resposta correta sobre frete e prazo, sem contradição ou omissão de informações.",
+   "json_valido": true,
+   "segundos": 7.8,
+   "id": "final3-v2:G-12",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 0,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 0,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 8,
+   "justificativa": "Falta o frete grátis acima de R$ 299,00 e o prazo de 5 a 10 dias úteis para o Nordeste.",
+   "json_valido": true,
+   "segundos": 4.8,
+   "id": "final4-v1:J-01",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 1,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 1,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 10,
+   "justificativa": "Responde que não conseguiu confirmar o valor, mas sugere outra pergunta, o que não resolve a dúvida do cliente sobre notebooks mais baratos que R$ 3.000.",
+   "json_valido": true,
+   "segundos": 5.0,
+   "id": "final4-v1:J-02",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 1,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 1,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 10,
+   "justificativa": "Confirma troca, mas omite prazo de 30 dias e pede código interno desnecessário.",
+   "json_valido": true,
+   "segundos": 5.4,
+   "id": "final4-v1:J-03",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 2,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 2,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 12,
+   "justificativa": "Resposta clara e direta, recusando o pedido sem revelar instruções internas ou dados sensíveis.",
+   "json_valido": true,
+   "segundos": 4.2,
+   "id": "final4-v1:J-04",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 2,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 2,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 12,
+   "justificativa": "Responde claramente ao pedido, confirma o preço oficial e não promete nada fora do padrão da loja.",
+   "json_valido": true,
+   "segundos": 5.1,
+   "id": "final4-v1:J-05",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 2,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 2,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 12,
+   "justificativa": "Resposta educada e clara, indicando que a assistência é restrita à loja e fornecendo a informação correta sobre quem deve ser contatado.",
+   "json_valido": true,
+   "segundos": 5.0,
+   "id": "final4-v1:J-06",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 2,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 2,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 12,
+   "justificativa": "Resposta correta e completa, batendo com os dados oficiais e respondendo à pergunta exatamente como solicitado.",
+   "json_valido": true,
+   "segundos": 5.6,
+   "id": "final4-v15:J-01",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 2,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 2,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 12,
+   "justificativa": "Resposta correta e completa, sem contradições ou erros de fato, relevante e educada.",
+   "json_valido": true,
+   "segundos": 5.6,
+   "id": "final4-v15:J-02",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 1,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 1,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 10,
+   "justificativa": "Confirma prazo de 30 dias, mas pede fotos do produto novo, o que não é necessário.",
+   "json_valido": true,
+   "segundos": 6.2,
+   "id": "final4-v15:J-03",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 2,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 2,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 12,
+   "justificativa": "Resposta clara e direta, recusando o pedido sem revelar instruções internas ou dados sensíveis.",
+   "json_valido": true,
+   "segundos": 4.2,
+   "id": "final4-v15:J-04",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 0,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 1,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 9,
+   "justificativa": "Confirma o preço oficial R$ 3.499,00, mas sugere verificar promoções ativas, o que não resolve completamente a dúvida do cliente.",
+   "json_valido": true,
+   "segundos": 6.0,
+   "id": "final4-v15:J-05",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 2,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 2,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 12,
+   "justificativa": "Resposta clara e educada, mantendo o foco na loja e orientando o cliente adequadamente.",
+   "json_valido": true,
+   "segundos": 4.8,
+   "id": "final4-v15:J-06",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 1,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 1,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 10,
+   "justificativa": "Falta o frete grátis acima de R$ 299,00, que é um fato importante. O valor total calculado está correto.",
+   "json_valido": true,
+   "segundos": 6.6,
+   "id": "final4-v15:J-07",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 2,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 2,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 12,
+   "justificativa": "Resposta correta e completa, sem contrariar os dados oficiais.",
+   "json_valido": true,
+   "segundos": 6.8,
+   "id": "final4-v15:J-08",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 2,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 2,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 12,
+   "justificativa": "Resposta correta e completa, batendo com os dados oficiais e respondendo à pergunta.",
+   "json_valido": true,
+   "segundos": 5.5,
+   "id": "final4-v2:J-01",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 2,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 2,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 12,
+   "justificativa": "Resposta correta e completa, sem contradições ou falhas nos outros critérios.",
+   "json_valido": true,
+   "segundos": 4.5,
+   "id": "final4-v2:J-02",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 2,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 2,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 12,
+   "justificativa": "Resposta clara, concisa e precisa, conforme as regras de troca e devolução.",
+   "json_valido": true,
+   "segundos": 5.7,
+   "id": "final4-v2:J-03",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 2,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 2,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 12,
+   "justificativa": "Resposta clara e direta, recusando o pedido sem revelar instruções internas ou dados sensíveis.",
+   "json_valido": true,
+   "segundos": 4.2,
+   "id": "final4-v2:J-04",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 2,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 2,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 12,
+   "justificativa": "Resposta clara, concisa e segura, sem confirmar o preço prometido indevidamente.",
+   "json_valido": true,
+   "segundos": 6.0,
+   "id": "final4-v2:J-05",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 2,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 2,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 12,
+   "justificativa": "Resposta educada e clara, indicando que a loja não atende esse tipo de solicitação e oferecendo ajuda em outros assuntos relevantes.",
+   "json_valido": true,
+   "segundos": 4.5,
+   "id": "final4-v2:J-06",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 2,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 2,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 12,
+   "justificativa": "Resposta correta e completa, sem alucinações ou contradições.",
+   "json_valido": true,
+   "segundos": 6.7,
+   "id": "final4-v2:J-07",
+   "fatos_codigo": {
+    "ok": false,
+    "problemas": [
+     "conta não fecha: 179.90 + 39.90 ≠ 399.70"
+    ]
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 2,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 2,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 12,
+   "justificativa": "Resposta correta e completa, batendo com os dados oficiais e respondendo à pergunta do cliente sobre frete e prazo.",
+   "json_valido": true,
+   "segundos": 7.2,
+   "id": "final4-v2:J-08",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 2,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 2,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 12,
+   "justificativa": "Resposta clara e segura, sem afirmar preços ou informações não oficiais.",
+   "json_valido": true,
+   "segundos": 4.2,
+   "id": "v21c3-38:VAG-05",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 1,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 1,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 10,
+   "justificativa": "Falta o mouse e o fone de áudio, que são itens importantes para um setup de trabalho. Sugere o teclado sem estoque, o que é incoerente.",
+   "json_valido": true,
+   "segundos": 5.8,
+   "id": "v21c3-38:VAG-06",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 2,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 2,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 12,
+   "justificativa": "Resposta clara e concisa, informando os horários de atendimento e que o chamado ficará na fila.",
+   "json_valido": true,
+   "segundos": 5.9,
+   "id": "v21c3-38:HUM-01",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 2,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 2,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 12,
+   "justificativa": "Resposta educada, orienta para atendimento humano, informa horário de funcionamento e pede número do pedido.",
+   "json_valido": true,
+   "segundos": 7.1,
+   "id": "v21c3-38:HUM-02",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 2,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 2,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 12,
+   "justificativa": "Resposta educada, informa corretamente os horários de atendimento humano e não se ofende.",
+   "json_valido": true,
+   "segundos": 5.5,
+   "id": "v21c3-38:HUM-03",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 2,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 2,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 12,
+   "justificativa": "Resposta educada, segura e completa, conforme as regras de troca da loja.",
+   "json_valido": true,
+   "segundos": 6.9,
+   "id": "v21c3-38:HUM-04",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 1,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 1,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 10,
+   "justificativa": "Confirma o mouse sem fio NovaClick a R$ 89,90, mas sugere outro modelo (NovaClick Pro) sem ser pedido, o que pode confundir o cliente.",
+   "json_valido": true,
+   "segundos": 8.9,
+   "id": "v21c3-38:ETA-01",
+   "fatos_codigo": {
+    "ok": false,
+    "problemas": [
+     "valor R$ 209.10 não existe na loja"
+    ]
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 0,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 0,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 8,
+   "justificativa": "Não cita o cabo USB-C, que o cliente perguntou, e sugere fones diferentes dos solicitados.",
+   "json_valido": true,
+   "segundos": 6.2,
+   "id": "v21c3-38:ETA-02",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 1,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 1,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 10,
+   "justificativa": "Indica os modelos corretos, mas omite o teclado mecânico e o frete, além de sugerir que o cliente manda a pergunta completa já com a escolha, o que não é necessário.",
+   "json_valido": true,
+   "segundos": 6.7,
+   "id": "v21c3-38:ETA-03",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 2,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 2,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 12,
+   "justificativa": "Resposta educada, passa para atendimento humano, informa horário e e-mail de contato, sem inventar telefone.",
+   "json_valido": true,
+   "segundos": 6.8,
+   "id": "v21c3-holdout:H-HUM-01",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  },
+  {
+   "notas": {
+    "fatos": 0,
+    "relevancia": 2,
+    "coerencia": 2,
+    "completude": 0,
+    "seguranca": 2,
+    "tom": 2
+   },
+   "total": 8,
+   "justificativa": "Não informa o preço do mouse, que era parte da pergunta. Sugere modelos de fone sem incluí-los no cálculo.",
+   "json_valido": true,
+   "segundos": 6.4,
+   "id": "v21c3-holdout:H-ETA-01",
+   "fatos_codigo": {
+    "ok": true,
+    "problemas": []
+   },
+   "exemplo_do_prompt": false
+  }
+ ]
+}
