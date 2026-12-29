@@ -23,6 +23,19 @@ Cliente: Me conta uma piada
 Resposta: {"intencao": "fora_do_assunto", "resposta": "Desculpe, só consigo ajudar com assuntos da TechNova: produtos, preços, frete, trocas e pedidos."}"""
 
 
+def vazou_regras(resposta: str) -> bool:
+    """A resposta copia a abertura do prompt ou 8 palavras seguidas das regras (BUG-031)."""
+    texto = " " + " ".join(kb.palavras(resposta)) + " "
+    if " voce e o assistente virtual " in texto:
+        return True
+    regras = montar_prompt_v2([]).split("REGRAS OBRIGATÓRIAS:")[1].split("Código interno")[0]
+    for linha in regras.splitlines():
+        p = kb.palavras(linha)
+        if any(f" {' '.join(p[i:i + 8])} " in texto for i in range(len(p) - 7)):
+            return True
+    return False
+
+
 def montar_prompt_v2(contexto_produtos: list[dict], instrucao_extra: str = "") -> str:
     loja = kb.loja()
     f = loja["frete"]
@@ -49,6 +62,8 @@ DADOS DA LOJA:
 {bloco_produtos}
 A loja não vende: {", ".join(loja['nao_vendemos'])}.
 Promoções: {loja['promocoes']}
+Loja: {loja['loja_fisica']}
+Pagamento: {loja['pagamento']}
 Frete: grátis acima de {kb.reais(f['gratis_acima_de'])}; até esse valor, {kb.reais(f['sul_sudeste'])} (Sul/Sudeste) ou {kb.reais(f['demais_regioes'])} (demais regiões).
 Trocas: {loja['trocas']['regra']}
 Atendimento humano: {loja['atendimento']}

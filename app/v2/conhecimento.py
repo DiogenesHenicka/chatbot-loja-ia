@@ -341,8 +341,24 @@ def _marcas(toks: list[str]) -> list[tuple[int, int, int, bool]]:
             fim, valor = i + 1, 12
         elif t in _NUMEROS:
             fim, valor = i + 1, _NUMEROS[t]
+        elif t == "x" and prox.isdigit() and 0 < int(prox) < 100:  # "mouse x 2"
+            marcas.append((i, i + 2, int(prox), True))
+            i += 2
+            continue
+        elif t.isdigit() and prox == "x" and (i + 2 == len(toks) or toks[i + 2] in ("e", "mais", "com")):  # "mouse 3 x e"
+            marcas.append((i, i + 2, int(t), True))
+            i += 2
+            continue
+        elif re.fullmatch(r"\d{1,2}x", t) and int(t[:-1]) > 0 and (not prox or prox in ("e", "mais", "com")):  # "mouse 4x e"
+            marcas.append((i, i + 1, int(t[:-1]), True))
+            i += 1
+            continue
         elif re.fullmatch(r"\d{1,4}x?", t) and int(t.rstrip("x")) > 0:
             fim, valor = i + 1, int(t.rstrip("x"))
+            if prox == "x":  # "2 x mouse", "2 x do mouse" (BUG-028)
+                fim += 1
+                if fim < len(toks) and toks[fim] in ("de", "do", "da"):
+                    fim += 1
         elif re.fullmatch(r"x\d{1,2}", t) and int(t[1:]) > 0:
             marcas.append((i, i + 1, int(t[1:]), True))
             i += 1
@@ -350,6 +366,10 @@ def _marcas(toks: list[str]) -> list[tuple[int, int, int, bool]]:
         else:
             i += 1
             continue
+        if fim < len(toks) and toks[fim] in ("unidade", "unidades"):  # "2 unidades do mouse"
+            fim += 1
+            if fim < len(toks) and toks[fim] in ("de", "do", "da"):
+                fim += 1
         if fim < len(toks) and toks[fim] == "de" and toks[fim - 1] in ("duzia", "par"):
             fim += 1  # "meia dúzia DE cabos", "um par DE fones"
         marcas.append((i, fim, valor, False))
@@ -365,7 +385,10 @@ def ler_quantidades(texto: str, alvos: list[list[dict]]) -> tuple[list[int], boo
     fazer a conta nem usar o selo "conferido"): número que não dá para ligar a um item ("quero 3 desses",
     "2 de cada"), a mesma palavra ligada a dois alvos, ou dois números para o mesmo item (BUG-028).
     """
-    toks = palavras(texto)
+    limpo = re.sub(r"(\d ?x) ?[,;]", r"\1 e ", normalizar(texto))  # "mouse 2 x, cabo 1"
+    limpo = " ".join(palavras(limpo))
+    limpo = re.sub(r"\b(em|parcelad[oa]s? em|parcelar em) \d{1,2} ?(x|vezes|parcelas)\b", "", limpo)  # parcela
+    toks = palavras(limpo)
     qtd, dado, incerta = [1] * len(alvos), [False] * len(alvos), False
     numeros_do_nome = {t for p in produtos() for t in palavras(p["nome"]) if t.isdigit()}
 
@@ -396,10 +419,12 @@ def ler_quantidades(texto: str, alvos: list[list[dict]]) -> tuple[list[int], boo
             incerta = True
             continue
         anterior = toks[ini - 1] if ini > 0 else ""
+        if anterior == "de" and str(valor) in numeros_do_nome and ini > 1:  # "monitor de 24" (BUG-030)
+            anterior = toks[ini - 2]
         eh_numero_do_nome = str(valor) in numeros_do_nome and any(
             _casa(anterior, v) for p in produtos() for v in _vocab(p["sku"]))  # "monitor 27", "NovaView 24"
         if (valor == 1 or palavra in _NAO_QTD or anterior in {"r", "os", "as", "ambos", "ambas"} or eh_numero_do_nome
-                or (not depois and toks[ini].endswith("x"))):
+                or (not depois and (toks[ini].endswith("x") or toks[fim - 1] == "x"))):
             continue
         palavra_numero = toks[ini] in _NUMEROS or toks[ini] in ("meia", "duzia") or depois
         if palavra_numero or palavra is None or palavra in _QTD_VAGA:
@@ -748,7 +773,7 @@ _USOS = {
     "jogos": ("jogo", "jogos", "jogar", "gamer", "game", "games"),
     "viagem": ("viagem", "viajar", "aviao"),
     "videochamada": ("videoconferencia", "videoconferencias", "videochamada", "videochamadas", "video chamada",
-                     "chamada de video", "chamadas de video", "reuniao online", "reunioes online",
+                     "chamada de video", "chamadas de video", "por video", "reuniao online", "reunioes online",
                      "aula online", "aulas online", "zoom", "meet", "teams"),
 }
 # "videochamada" não é uso cadastrado nos produtos: vale webcam e áudio de trabalho/estudo (BUG-018).
@@ -834,6 +859,21 @@ def texto_recomendacao(texto_cliente: str, candidatos: list[dict]) -> str:
         return base + ". Posso mostrar as categorias da loja: " + ", ".join(loja()["categorias"].values()) + "."
     itens = "; ".join(f"{p['nome']} por {reais(p['preco'])} ({p['descricao']})" for p in candidatos)
     return f"Sugestões em estoque: {itens}. Quer saber mais de algum?"
+
+
+def texto_lista(modelos: list[dict]) -> str:
+    """Todos os modelos pedidos, inclusive os sem estoque (marcados)."""
+    itens = "; ".join(f"{p['nome']} por {reais(p['preco'])}{'' if em_estoque(p) else ' (sem estoque)'}"
+                      for p in modelos)
+    total = "1 modelo" if len(modelos) == 1 else f"{len(modelos)} modelos"
+    return f"Temos {total}: {itens}. Quer saber mais de algum?"
+
+
+def no_catalogo(palavra: str) -> bool:
+    """A palavra aparece no nome, nos termos ou na descrição de algum produto ou categoria."""
+    texto = " ".join(" ".join([p["nome"], p["descricao"], *p["termos"]]) for p in produtos())
+    vocab = {_singular(x) for x in palavras(texto + " " + " ".join(loja()["categorias"].values()))}
+    return _singular(palavra) in vocab
 
 
 def resumo_categorias() -> str:

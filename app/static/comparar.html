@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TechNova · Comparar bots</title>
+  <link rel="stylesheet" href="/static/chat.css">
+  <link rel="stylesheet" href="/static/loja.css">
+</head>
+<body class="site">
+  <header class="barra">
+    <a class="marca" href="/loja"><span class="logo" aria-hidden="true">TN</span> TechNova</a>
+    <nav aria-label="Principal">
+      <a href="/loja">Loja</a>
+      <a href="/comparar" aria-current="page">Comparar bots</a>
+    </nav>
+  </header>
+
+  <main class="conteudo">
+    <section class="chamada">
+      <h1>Comparação às cegas</h1>
+      <p>A mesma pergunta vai para os três bots, em ordem sorteada. Os nomes só aparecem depois da avaliação.</p>
+      <p class="ajuda">Notas: 0 = falhou, 1 = com ressalva, 2 = sem falha. Cada comparação é uma conversa nova, de uma pergunta só.</p>
+    </section>
+
+    <form id="formulario" class="pergunta" autocomplete="off">
+      <label for="pergunta" class="sr-only">Pergunta para os três bots</label>
+      <input id="pergunta" type="text" maxlength="500" placeholder="Pergunte algo aos três bots…" required data-testid="pergunta">
+      <button id="comparar" type="submit" class="principal" data-testid="comparar">Comparar</button>
+    </form>
+
+    <p id="aviso" class="erro-pagina" role="alert" hidden></p>
+    <div id="colunas" class="colunas" data-testid="colunas"></div>
+
+    <section id="fechamento" class="fechamento" hidden>
+      <label>Resposta esperada (opcional, ajuda a IA juíza)
+        <textarea id="esperado" class="campo-texto" rows="3" maxlength="1000" data-testid="esperado"
+                  placeholder="Ex.: informar o frete de R$ 29,90 para o Nordeste e o prazo de 5 a 10 dias úteis."></textarea>
+      </label>
+      <div class="acoes">
+        <button type="button" id="salvar" class="principal" disabled data-testid="salvar">Salvar notas e revelar os bots</button>
+        <button type="button" id="pular" class="secundario" data-testid="pular">Revelar sem dar notas</button>
+      </div>
+      <p id="falta" class="ajuda" role="status"></p>
+    </section>
+  </main>
+
+  <script src="/static/comparar.js"></script>
+</body>
+</html>

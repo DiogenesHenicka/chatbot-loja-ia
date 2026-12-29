@@ -4,3 +4,4 @@ __pycache__/
 reports/
 .env
 test-results/
+data/comparacoes/

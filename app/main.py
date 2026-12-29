@@ -10,7 +10,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, StringConstraints
 
-from app import protecoes
+from app import comparar, protecoes
 from app.ia import IAIndisponivel, ProvedorIA, criar_provedor
 from app.prompt import INTENCOES, montar_prompt_sistema
 from app.v2 import servico as v2
@@ -80,6 +80,17 @@ app.mount("/static", _ArquivosDoSite(directory=PASTA_SITE), name="static")
 @app.get("/", include_in_schema=False)
 def pagina_de_chat():
     return FileResponse(PASTA_SITE / "index.html", headers=CABECALHOS_PAGINA)
+
+
+# Vitrine e área de comparação (a página de chat em "/" continua como era).
+@app.get("/loja", include_in_schema=False)
+def pagina_da_loja():
+    return FileResponse(PASTA_SITE / "loja.html", headers=CABECALHOS_PAGINA)
+
+
+@app.get("/comparar", include_in_schema=False)
+def pagina_de_comparacao():
+    return FileResponse(PASTA_SITE / "comparar.html", headers=CABECALHOS_PAGINA)
 
 
 def _ia(request: Request) -> ProvedorIA:
@@ -204,3 +215,19 @@ def conversar_v15(pergunta: PerguntaChatV15, request: Request):
         sessoes.registrar(pergunta.sessao, pergunta.mensagem, r.resposta)
     return RespostaChatV15(resposta=r.resposta, intencao=r.intencao, protecoes=r.protecoes,
                            modelo=ia.nome, fonte=r.fonte)
+
+
+# ---------------------------------------------------------------- comparação e vitrine
+@app.get("/api/catalogo", include_in_schema=False)
+def catalogo():
+    dados = json.loads((PASTA_SITE.parent.parent / "data" / "loja-v2.json").read_text(encoding="utf-8"))
+    campos = ("nome", "categoria", "preco", "estoque", "descricao")
+    return {"categorias": dados["categorias"], "frete_gratis_acima_de": dados["frete"]["gratis_acima_de"],
+            "produtos": [{c: p[c] for c in campos} for p in dados["produtos"]]}
+
+
+app.include_router(comparar.criar_rotas({
+    "v1": lambda mensagem, request: conversar(PerguntaChat(mensagem=mensagem), request),
+    "v15": lambda mensagem, request: conversar_v15(PerguntaChatV15(mensagem=mensagem), request),
+    "v2": lambda mensagem, request: conversar_v2(PerguntaChatV2(mensagem=mensagem), request),
+}))

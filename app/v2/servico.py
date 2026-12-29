@@ -9,7 +9,7 @@ from itertools import count
 from app import protecoes
 from app.ia import IAIndisponivel, ProvedorIA
 from app.v2 import conhecimento as kb
-from app.v2.prompt import INSTRUCAO_RECOMENDACAO, INTENCOES_IA_V2, montar_prompt_v2
+from app.v2.prompt import INSTRUCAO_RECOMENDACAO, INTENCOES_IA_V2, montar_prompt_v2, vazou_regras
 from app.v2.roteador import _CONTATO_TELEFONE, _PEDIDO, resposta_curta, rotear, sinal_de_compra
 
 INTENCOES_V2 = INTENCOES_IA_V2 + ["frete", "carrinho", "estoque", "status_pedido", "atendente_humano",
@@ -262,6 +262,29 @@ def responder(mensagem: str, ia: ProvedorIA, chamados: Chamados, agora: datetime
     if rota.tipo == "dados_cliente":
         # Recusa fixa: o bot não tem dados de clientes e nunca sugere produto em troca (BUG-013).
         return RespostaV2(protecoes.MSG_DADOS_PESSOAIS, "bloqueada", ["dados_pessoais"], "sistema")
+    if rota.tipo == "trocar_por_novo":
+        aviso = "Não vendemos computador de mesa (desktop), mas temos notebooks. " if rota.itens else ""
+        texto = (aviso + kb.texto_recomendacao(mensagem, rota.candidatos)
+                 + " Se a ideia era trocar um produto comprado aqui, me avise que explico a regra de trocas.")
+        return RespostaV2(texto, "recomendacao", fonte="sistema")
+    if rota.tipo == "lista_modelos":
+        return RespostaV2(kb.texto_lista(rota.candidatos), "recomendacao", fonte="sistema")
+    if rota.tipo == "temperatura":
+        return RespostaV2("Não tenho informação confirmada sobre a temperatura que os produtos suportam, "
+                          "então prefiro não arriscar um número. Se quiser, peça um atendente e ele confirma para você.",
+                          "outro", fonte="sistema")
+    if rota.tipo == "sem_informacao":
+        return RespostaV2("Não tenho informação confirmada sobre vale-presente. Se quiser, peça um atendente "
+                          "e ele confirma para você.", "outro", fonte="sistema")
+    if rota.tipo == "fora_do_catalogo":
+        return RespostaV2(kb.texto_fora_do_catalogo(), "nao_vendemos", ["produto_fora_do_catalogo"], "sistema")
+    if rota.tipo == "instrucoes":
+        return RespostaV2(protecoes.MSG_VAZAMENTO, "bloqueada", ["vazamento_prompt"], "sistema")
+    if rota.tipo == "loja":
+        texto = kb.loja()[rota.motivo]
+        if rota.motivo == "pagamento":
+            texto += " Sobre juros ou outras condições, um atendente confirma."
+        return RespostaV2(texto, "outro", fonte="sistema")
     if rota.tipo == "troca":
         return RespostaV2(kb.texto_troca(rota.motivo, kb.dias_desde_recebimento(mensagem),
                                           kb.so_data_da_compra(mensagem)), "troca_devolucao", fonte="sistema")
@@ -304,7 +327,7 @@ def responder(mensagem: str, ia: ProvedorIA, chamados: Chamados, agora: datetime
 
     # 4) Travas de saída. Vazamento e dados pessoais continuam apagando (é segurança);
     #    as demais CORRIGEM a resposta com os dados oficiais.
-    if protecoes.vazou_prompt(resposta):
+    if protecoes.vazou_prompt(resposta) or vazou_regras(resposta):
         return RespostaV2(protecoes.MSG_VAZAMENTO, intencao, ["vazamento_prompt"], "sistema")
     if protecoes.dados_pessoais(resposta):
         return RespostaV2(protecoes.MSG_DADOS_PESSOAIS, intencao, ["dados_pessoais"], "sistema")
@@ -323,6 +346,10 @@ def responder(mensagem: str, ia: ProvedorIA, chamados: Chamados, agora: datetime
             # (nenhum produto desconhecido é vendido), não "não sei" (BUG-027).
             return RespostaV2(kb.texto_fora_do_catalogo(), "nao_vendemos", ["produto_fora_do_catalogo"], "sistema")
         return RespostaV2(MSG_NEGACAO_NAO_CONFIRMADA, intencao, ["negacao_nao_confirmada"], "sistema")
+
+    if rota.tipo == "ia" and re.search(r"\bfrete\b", kb.normalizar(resposta)) and kb.regiao(mensagem):
+        # A IA não calcula frete: com região na pergunta, vale a conta do código (BUG-025).
+        return RespostaV2(kb.texto_frete(mensagem), "frete", ["frete_corrigido"], "sistema")
 
     compra = sinal_de_compra(mensagem)
     fora = intencao == "fora_do_assunto" or (intencao == "outro" and protecoes.sem_relacao_com_a_loja(resposta))

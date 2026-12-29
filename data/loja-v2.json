@@ -289,6 +289,8 @@
     "cadeira",
     "mesa"
   ],
+  "loja_fisica": "A TechNova é uma loja só online: não temos loja física para visita nem retirada.",
+  "pagamento": "Aceitamos Pix, boleto e cartão de crédito em até 12x.",
   "promocoes": "Não há promoções nem descontos ativos no momento (nem no Pix). Os preços do catálogo são os preços finais.",
   "frete": {
     "gratis_acima_de": 299.0,

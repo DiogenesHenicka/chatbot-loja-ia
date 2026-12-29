@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <title>TechNova · Loja</title>
+  <link rel="stylesheet" href="/static/chat.css">
+  <link rel="stylesheet" href="/static/loja.css">
+</head>
+<body class="site">
+  <header class="barra">
+    <a class="marca" href="/loja"><span class="logo" aria-hidden="true">TN</span> TechNova</a>
+    <nav aria-label="Principal">
+      <a href="/loja" aria-current="page">Loja</a>
+      <a href="/comparar">Comparar bots</a>
+    </nav>
+  </header>
+
+  <main class="conteudo">
+    <section class="chamada">
+      <h1>Tecnologia para estudar, trabalhar e jogar</h1>
+      <p>Loja fictícia de demonstração. Nada aqui é vendido de verdade.</p>
+      <p id="frete" class="frete"></p>
+    </section>
+
+    <div id="filtros" class="filtros" role="group" aria-label="Categorias" data-testid="filtros"></div>
+    <p id="erro-catalogo" class="erro-pagina" role="alert" hidden>Não foi possível carregar os produtos. Recarregue a página.</p>
+    <ul id="vitrine" class="vitrine" data-testid="vitrine"></ul>
+  </main>
+
+  <button type="button" id="abrir-chat" class="balao" aria-expanded="false" aria-controls="painel-chat"
+          data-testid="abrir-chat">💬 <span>Atendimento</span></button>
+
+  <section id="painel-chat" class="painel-chat" aria-labelledby="titulo" hidden data-testid="painel-chat">
+    <div class="janela">
+      <header class="topo">
+        <div class="logo" aria-hidden="true">TN</div>
+        <div>
+          <h2 id="titulo">TechNova · Atendimento</h2>
+          <p class="subtitulo">Assistente virtual com IA</p>
+        </div>
+        <button type="button" id="fechar-chat" class="fechar" aria-label="Fechar o chat">✕</button>
+      </header>
+
+      <div class="seletor" role="group" aria-label="Versão do bot" data-testid="seletor-versao">
+        <button type="button" class="versao" data-versao="v1" aria-pressed="true" data-testid="versao-v1">Bot básico</button>
+        <button type="button" class="versao" data-versao="v15" aria-pressed="false" data-testid="versao-v15">Bom de mercado</button>
+        <button type="button" class="versao" data-versao="v2" aria-pressed="false" data-testid="versao-v2">Bot aprimorado</button>
+      </div>
+
+      <section id="conversa" class="conversa" role="log" aria-live="polite"
+               aria-label="Conversa com o atendimento" data-testid="conversa">
+        <div class="msg bot" data-testid="msg-bot">Olá! Sou o assistente virtual da TechNova. Posso ajudar com produtos, preços, frete, trocas e pedidos. Como posso ajudar?</div>
+      </section>
+
+      <p id="digitando" class="digitando" role="status" data-testid="digitando" hidden>
+        Assistente digitando<span class="pontos" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span>
+      </p>
+
+      <div class="sugestoes" role="group" aria-label="Perguntas sugeridas" data-testid="sugestoes">
+        <button type="button" class="sugestao">Quanto custa o notebook?</button>
+        <button type="button" class="sugestao">Qual o valor do frete?</button>
+        <button type="button" class="sugestao">Como faço uma troca?</button>
+      </div>
+
+      <form id="formulario" class="formulario" autocomplete="off" data-testid="formulario">
+        <label for="mensagem" class="sr-only">Sua mensagem</label>
+        <input id="mensagem" name="mensagem" type="text" maxlength="500" placeholder="Digite sua dúvida…"
+               aria-describedby="contador" data-testid="campo-mensagem">
+        <button id="enviar" type="submit" disabled data-testid="botao-enviar">Enviar</button>
+        <span id="contador" class="contador" data-testid="contador">0/500</span>
+      </form>
+    </div>
+  </section>
+
+  <script src="/static/chat.js"></script>
+  <script src="/static/loja.js"></script>
+</body>
+</html>
