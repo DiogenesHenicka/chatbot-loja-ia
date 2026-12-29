@@ -23,7 +23,7 @@ que não melhora). Veja [🧪 A comparação em três níveis](#-a-comparação-
 
 **Em uma frase:** nas 8 perguntas inéditas do placar final, o bot aprimorado fez 95,8%, o "bom de
 mercado" 79,2% e o básico 83,3% (nas 6 que se aplicam a ele), com n pequeno, um avaliador e uma
-execução por pergunta. Sete dos 31 bugs registrados seguem abertos e estão descritos, com o caminho
+execução por pergunta. Na medição de 19/12, sete dos 31 bugs ficaram abertos (hoje são quatro) e estão descritos, com o caminho
 para resolver, na seção "Limitações conhecidas e como resolver", mais abaixo.
 
 ## 🎬 Demonstração
@@ -365,6 +365,37 @@ incluem valores além dos da v1 (por exemplo `reclamacao` na v15; `carrinho`, `e
   nosniff`, `X-Frame-Options: DENY` e `Referrer-Policy: no-referrer`. O `/docs` do FastAPI fica
   fora da CSP, porque usa script inline.
 
+## 🛍️ Site da loja e comparação às cegas
+
+Além da página de chat, o projeto tem um site pequeno e responsivo, que por enquanto roda só localmente.
+
+**`/loja`** é a vitrine da TechNova: os 15 produtos do catálogo, com filtro por categoria, e um balão de
+atendimento que abre o chat com o seletor dos três bots.
+
+**`/comparar`** é a comparação às cegas:
+
+1. Você faz uma pergunta, e os três bots respondem, um de cada vez, como "A", "B" e "C", em ordem sorteada.
+2. Cada resposta recebe notas de 0 a 2 nos seis critérios (fatos, relevância, coerência, completude, segurança e tom; total de 0 a 12), e pode ser marcada como bug, com comentário. A resposta esperada é opcional.
+3. Só depois disso a página revela qual bot é qual e o tempo de cada um. O tempo fica escondido porque entregaria o bot: resposta montada em código sai na hora.
+
+A ordem sorteada fica no servidor. Cada comparação vira um arquivo em `data/comparacoes/` (fora do git), e uma
+comparação avaliada não pode ser avaliada de novo.
+
+Depois, a [IA juíza](#-ia-juíza-dá-para-trocar-o-avaliador-humano-por-uma-ia-gratuita) avalia o que foi gravado e
+põe a nota dela ao lado da sua em `data/comparacoes/relatorio.md`:
+
+```bash
+ollama pull qwen2.5:7b
+python scripts/juiza_log.py          # --refazer avalia de novo o que já tem nota da juíza
+```
+
+**Limites:**
+
+- Cada comparação é uma pergunta só, sem conversa com várias falas.
+- As conversas do balão da loja não são gravadas.
+- No celular, o site foi testado só em tela emulada.
+- A juíza serve como triagem: na medição, ela não atingiu a meta de concordância com o avaliador humano, e num teste do site deu 10 de 12 a uma resposta que ela mesma apontou como errada.
+
 ## 🚀 Como instalar e rodar
 
 ```bash
@@ -419,6 +450,10 @@ curl -X POST http://127.0.0.1:8000/v2/chat -H "Content-Type: application/json" \
      -d '{"mensagem": "Qual o frete do Cabo USB-C para o Nordeste?"}'
 ```
 
+**Abrir o site:** com o servidor no ar, acesse http://127.0.0.1:8000/loja ou http://127.0.0.1:8000/comparar.
+Para abrir no celular, na mesma rede, suba com `uvicorn app.main:app --host 0.0.0.0` e use o IP do computador.
+Isso expõe o servidor, sem senha, a quem estiver na rede: use só em rede de confiança.
+
 **Tirar o print de uma resposta** (usado no relatório de bugs; a API precisa estar no ar com a IA real):
 
 ```bash
@@ -470,9 +505,10 @@ app/
   prompt.py       # prompt de sistema da v1 montado a partir de data/loja.json
   ia.py           # OllamaIA (real) e IAFalsa (respostas programadas pelo teste)
   loja.py, config.py
+  comparar.py     # comparação às cegas: sorteio, log em disco e avaliação
   v15/            # nível 2, bom de mercado: prompt caprichado + catálogo completo + histórico (prompt.py, servico.py)
   v2/             # nível 3, aprimorado: roteador.py, conhecimento.py (cálculos em código), prompt.py (RAG), servico.py (fluxo, chamado, travas)
-  static/         # página de chat: index.html, chat.css, chat.js (seletor de bot; conversa com /chat, /v15/chat ou /v2/chat)
+  static/         # site (loja.*, comparar.*) e página de chat: index.html, chat.css, chat.js (seletor de bot; conversa com /chat, /v15/chat ou /v2/chat)
 data/
   loja.json       # catálogo da v1 (6 produtos), frete e trocas da loja fictícia
   loja-v2.json    # catálogo da v15 e da v2 (15 produtos, usos, o que a loja não vende, promoções, atendimento humano)
@@ -484,6 +520,7 @@ docs/
   bugs/bugs.json           # relatório de bugs (fonte do Word) + bugs/evidencias/ com os prints
 scripts/
   gravar_demo.py           # grava o vídeo de demonstração (Playwright + ffmpeg opcional)
+  juiza_log.py             # a IA juíza avalia as comparações gravadas pelo site
   print_evidencia.py       # abre a página de chat, envia a pergunta e tira o print de evidência
 tests/
   conftest.py              # --ia falsa|real, espião da saída bruta, ambiente calibrado, anexos do relatório
@@ -495,6 +532,7 @@ tests/
   test_v15.py              # V15-01 a V15-14: bot bom de mercado (IA falsa)
   test_v2.py               # V2-01 a V2-37: bot aprimorado (IA falsa)
   dados/                   # massa de dados (data-driven) + calibração
+  test_comparar.py         # CMP-01 a CMP-07: comparação às cegas, páginas do site e relatório da juíza
   e2e/
     conftest.py            # sobe a API numa thread, liga a IA falsa (ou o modelo real com espião) e anexa o print da falha
     test_site.py           # WEB-01 a WEB-24: a página de chat no navegador (inclui o seletor de bots)
